@@ -25,20 +25,29 @@
 ## 核心特点
 
 - **点开即玩** — 无账号注册、无硬核提示词堆砌、无广告；首页只加载压缩 16:9 封面，进入详情才挂载实时画布，丝滑流畅。
-- **6 大分类 · 24 件可玩展品** — 涵盖经典基准题、3D 场景与交互、物理与动效实验、单页小游戏、创意 UI、自由脑洞，每类 4 件精选展品。
+- **6 大分类 · 33 件可玩展品** — 涵盖经典基准题、3D 场景与交互、物理与动效实验、单页小游戏、创意 UI、自由脑洞。
 - **多模型筛选与同题横评** — 按模型快速筛选（未标注模型的开源作品自动隐藏徽章），同考题（`topic`）详情页支持一键切换不同 AI 交卷。
 - **严格沙盒与纯静态零运维** — 展品统一隔离运行于 `sandbox="allow-scripts allow-pointer-lock"`；纯静态产物（`base: './'` + Hash 路由），一套 `dist/` 直接兼容 GitHub Pages、Cloudflare Pages、Vercel 或任意 Nginx 目录。
 - **双语与三态主题** — 内置 `i18next` 中/英切换，支持亮色 / 暗色 / 跟随系统无闪烁切换。
 
 ## 特别致谢 · 开源展品版权声明
 
-PlayBench 在展示 AI 生成交互作品的同时，也精选收录了以下广受喜爱的 **MIT 开源** 浏览器佳作。每个开源展品目录下均完整保留原作者版权声明与原始 `LICENSE` 文件，且刻意留空模型标签，绝不将人类开源精品误标为 AI 产物：
+PlayBench 在展示 AI 生成交互作品的同时，也精选收录了以下广受喜爱的 **宽松开源协议（MIT / BSD-3-Clause / CC0-1.0）** 浏览器佳作。每个开源展品目录下均完整保留原作者版权声明与原始 `LICENSE` 文件，且刻意留空模型标签，绝不将人类开源精品误标为 AI 产物：
 
 | 展品名称 | 所属分类 | 原作者与开源仓库 | 开源协议 |
 | :--- | :--- | :--- | :--- |
 | **WebGL 彩色流体模拟** | 物理与动效实验 | **Pavel Dobryakov** — [PavelDoGreat/WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation) | [MIT](./public/works/webgl-fluid/LICENSE) |
 | **经典数字合并 2048** | 单页小游戏 | **Gabriele Cirulli** — [gabrielecirulli/2048](https://github.com/gabrielecirulli/2048) | [MIT](./public/works/game-2048/LICENSE.txt) |
 | **星际像素弹幕街机** | 单页小游戏 | **Mauricio Moya** — [maumoya/boredom-blaster-play](https://github.com/maumoya/boredom-blaster-play) | [MIT](./public/works/boredom-blaster/LICENSE) |
+| **WebGL 3D 水面折射模拟** | 物理与动效实验 | **Evan Wallace** — [evanw/webgl-water](https://github.com/evanw/webgl-water) | [MIT](./public/works/webgl-water/LICENSE) |
+| **FFT 实时海洋波浪模拟** | 3D 场景与交互 | **David Li** — [dli/waves](https://github.com/dli/waves) | [MIT](./public/works/ocean-waves-3d/LICENSE) |
+| **3D 流体粒子模拟盒** | 物理与动效实验 | **David Li** — [dli/fluid](https://github.com/dli/fluid) | [MIT](./public/works/fluid-box-3d/LICENSE) |
+| **WebGL 仿真油画画板** | 创意 UI | **David Li** — [dli/paint](https://github.com/dli/paint) | [MIT](./public/works/fluid-paint/LICENSE) |
+| **UNDERRUN 赛博空间站** | 单页小游戏 | **Dominic Szablewski** — [phoboslab/underrun](https://github.com/phoboslab/underrun) | [MIT](./public/works/underrun-arcade/LICENSE.md) |
+| **Core 核心守护街机** | 单页小游戏 | **Hakim El Hattab** — [hakimel/Core](https://github.com/hakimel/Core) | [MIT](./public/works/core-arcade/LICENSE) |
+| **Chrome 经典小恐龙跑酷** | 单页小游戏 | **Chromium / wayou** — [wayou/t-rex-runner](https://github.com/wayou/t-rex-runner) | [BSD-3-Clause](./public/works/trex-runner/LICENSE) |
+| **ZzFX 8-bit 音效合成台** | 创意 UI | **Frank Force** — [KilledByAPixel/ZzFX](https://github.com/KilledByAPixel/ZzFX) | [MIT](./public/works/zzfx-synth/LICENSE) |
+| **LOOPY 系统反馈画板** | 自由脑洞 | **Nicky Case** — [ncase/loopy](https://github.com/ncase/loopy) | [CC0-1.0](./public/works/loopy-systems/LICENSE.txt) |
 
 > 衷心感谢以上开发者向社区分享如此纯粹、惊艳的 Web 作品！如原作者更倾向外链跳转或不希望在此镜像展示，请发邮件至 `zrannnnnl@gmail.com` 或提交 Issue，我们将第一时间配合调整或移除。
 
@@ -62,4 +71,4 @@ npm run check
 
 ## 开源协议
 
-PlayBench 主体框架与自建展品采用 [MIT License](./LICENSE)；收录的第三方开源展品各自沿用上表所列 MIT 协议。
+PlayBench 主体框架与自建展品采用 [MIT License](./LICENSE)；收录的第三方开源展品各自沿用上表所列开源协议。

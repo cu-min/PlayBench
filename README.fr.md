@@ -25,19 +25,28 @@
 ## Points forts
 
 - **Jouable en 3 secondes** — Aucun compte, aucune publicité, uniquement des œuvres web vivantes.
-- **24 œuvres dans 6 catégories** — Benchmarks classiques, Mondes 3D, Physique & FX, Mini-jeux, UI créative et Cartes blanches.
+- **33 œuvres dans 6 catégories** — Benchmarks classiques, Mondes 3D, Physique & FX, Mini-jeux, UI créative et Cartes blanches.
 - **Filtre par modèle & comparaison par sujet** — Comparez plusieurs modèles sur un même défi en un clic.
 - **Isolation Sandbox & 100 % statique** — Déploiement immédiat sur GitHub Pages, Cloudflare Pages, Vercel ou Nginx.
 
 ## Remerciements Open Source
 
-PlayBench met à l'honneur ces œuvres web **open-source sous licence MIT**, en conservant leurs fichiers `LICENSE` d'origine et sans badge de modèle IA :
+PlayBench met à l'honneur ces œuvres web **open-source (MIT / BSD-3-Clause / CC0-1.0)**, en conservant leurs fichiers `LICENSE` d'origine et sans badge de modèle IA :
 
 | Œuvre | Catégorie | Auteur & dépôt | Licence |
 | :--- | :--- | :--- | :--- |
 | **WebGL Fluid Simulation** | Physique & FX | **Pavel Dobryakov** — [PavelDoGreat/WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation) | [MIT](./public/works/webgl-fluid/LICENSE) |
 | **2048** | Mini-jeux | **Gabriele Cirulli** — [gabrielecirulli/2048](https://github.com/gabrielecirulli/2048) | [MIT](./public/works/game-2048/LICENSE.txt) |
 | **Boredom Blaster** | Mini-jeux | **Mauricio Moya** — [maumoya/boredom-blaster-play](https://github.com/maumoya/boredom-blaster-play) | [MIT](./public/works/boredom-blaster/LICENSE) |
+| **WebGL Water Simulation** | Physique & FX | **Evan Wallace** — [evanw/webgl-water](https://github.com/evanw/webgl-water) | [MIT](./public/works/webgl-water/LICENSE) |
+| **Ocean Wave Simulation** | Mondes 3D | **David Li** — [dli/waves](https://github.com/dli/waves) | [MIT](./public/works/ocean-waves-3d/LICENSE) |
+| **3D Fluid Particles** | Physique & FX | **David Li** — [dli/fluid](https://github.com/dli/fluid) | [MIT](./public/works/fluid-box-3d/LICENSE) |
+| **Fluid Paint Canvas** | UI créative | **David Li** — [dli/paint](https://github.com/dli/paint) | [MIT](./public/works/fluid-paint/LICENSE) |
+| **UNDERRUN (js13k Winner)** | Mini-jeux | **Dominic Szablewski** — [phoboslab/underrun](https://github.com/phoboslab/underrun) | [MIT](./public/works/underrun-arcade/LICENSE.md) |
+| **Core Minimalist Arcade** | Mini-jeux | **Hakim El Hattab** — [hakimel/Core](https://github.com/hakimel/Core) | [MIT](./public/works/core-arcade/LICENSE) |
+| **T-Rex Dino Runner** | Mini-jeux | **Chromium / wayou** — [wayou/t-rex-runner](https://github.com/wayou/t-rex-runner) | [BSD-3-Clause](./public/works/trex-runner/LICENSE) |
+| **ZzFX Retro Sound Designer** | UI créative | **Frank Force** — [KilledByAPixel/ZzFX](https://github.com/KilledByAPixel/ZzFX) | [MIT](./public/works/zzfx-synth/LICENSE) |
+| **LOOPY Systems Toy** | Cartes blanches | **Nicky Case** — [ncase/loopy](https://github.com/ncase/loopy) | [CC0-1.0](./public/works/loopy-systems/LICENSE.txt) |
 
 > Un grand merci à ces auteurs pour leur contribution à la communauté web ! Pour toute demande de retrait ou d'ajustement, contactez `zrannnnnl@gmail.com`.
 

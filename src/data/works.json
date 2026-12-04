@@ -317,6 +317,123 @@
       "entry": "works/game-of-life-lab/index.html",
       "cover": "works/game-of-life-lab/cover.jpg",
       "addedAt": "2026-11-11"
+    },
+    {
+      "id": "webgl-water",
+      "title": {
+        "zh": "WebGL 3D 水面折射模拟",
+        "en": "WebGL Water Simulation"
+      },
+      "category": "physics",
+      "author": "Evan Wallace",
+      "authorUrl": "https://github.com/evanw/webgl-water",
+      "entry": "works/webgl-water/index.html",
+      "cover": "works/webgl-water/cover.jpg",
+      "addedAt": "2026-12-05"
+    },
+    {
+      "id": "ocean-waves-3d",
+      "title": {
+        "zh": "FFT 实时海洋波浪模拟",
+        "en": "Ocean Wave Simulation"
+      },
+      "category": "3d",
+      "author": "David Li",
+      "authorUrl": "https://github.com/dli/waves",
+      "entry": "works/ocean-waves-3d/index.html",
+      "cover": "works/ocean-waves-3d/cover.jpg",
+      "addedAt": "2026-12-05"
+    },
+    {
+      "id": "fluid-box-3d",
+      "title": {
+        "zh": "3D 流体粒子模拟盒",
+        "en": "3D Fluid Particles"
+      },
+      "category": "physics",
+      "author": "David Li",
+      "authorUrl": "https://github.com/dli/fluid",
+      "entry": "works/fluid-box-3d/index.html",
+      "cover": "works/fluid-box-3d/cover.jpg",
+      "addedAt": "2026-12-05"
+    },
+    {
+      "id": "fluid-paint",
+      "title": {
+        "zh": "WebGL 仿真油画画板",
+        "en": "Fluid Paint Canvas"
+      },
+      "category": "ui",
+      "author": "David Li",
+      "authorUrl": "https://github.com/dli/paint",
+      "entry": "works/fluid-paint/index.html",
+      "cover": "works/fluid-paint/cover.jpg",
+      "addedAt": "2026-12-05"
+    },
+    {
+      "id": "underrun-arcade",
+      "title": {
+        "zh": "UNDERRUN 赛博空间站",
+        "en": "UNDERRUN (js13k Winner)"
+      },
+      "category": "games",
+      "author": "Dominic Szablewski",
+      "authorUrl": "https://github.com/phoboslab/underrun",
+      "entry": "works/underrun-arcade/index.html",
+      "cover": "works/underrun-arcade/cover.jpg",
+      "addedAt": "2026-12-05"
+    },
+    {
+      "id": "core-arcade",
+      "title": {
+        "zh": "Core 核心守护街机",
+        "en": "Core Minimalist Arcade"
+      },
+      "category": "games",
+      "author": "Hakim El Hattab",
+      "authorUrl": "https://github.com/hakimel/Core",
+      "entry": "works/core-arcade/index.html",
+      "cover": "works/core-arcade/cover.jpg",
+      "addedAt": "2026-12-05"
+    },
+    {
+      "id": "trex-runner",
+      "title": {
+        "zh": "Chrome 经典小恐龙跑酷",
+        "en": "T-Rex Dino Runner"
+      },
+      "category": "games",
+      "author": "Chromium / wayou",
+      "authorUrl": "https://github.com/wayou/t-rex-runner",
+      "entry": "works/trex-runner/index.html",
+      "cover": "works/trex-runner/cover.jpg",
+      "addedAt": "2026-12-05"
+    },
+    {
+      "id": "zzfx-synth",
+      "title": {
+        "zh": "ZzFX 8-bit 音效合成台",
+        "en": "ZzFX Retro Sound Designer"
+      },
+      "category": "ui",
+      "author": "Frank Force",
+      "authorUrl": "https://github.com/KilledByAPixel/ZzFX",
+      "entry": "works/zzfx-synth/index.html",
+      "cover": "works/zzfx-synth/cover.jpg",
+      "addedAt": "2026-12-05"
+    },
+    {
+      "id": "loopy-systems",
+      "title": {
+        "zh": "LOOPY 系统反馈画板",
+        "en": "LOOPY Systems Toy"
+      },
+      "category": "wildcards",
+      "author": "Nicky Case",
+      "authorUrl": "https://github.com/ncase/loopy",
+      "entry": "works/loopy-systems/index.html",
+      "cover": "works/loopy-systems/cover.jpg",
+      "addedAt": "2026-12-05"
     }
   ]
 }

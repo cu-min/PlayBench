@@ -25,19 +25,28 @@
 ## 主な特徴
 
 - **3 秒ですぐプレイ** — アカウント登録・広告・煩雑なプロンプト表示を排除し、作品そのものに集中できる美術館スタイル。
-- **6 カテゴリ × 全 24 作品** — 定番ベンチマーク、3D ワールド、物理・シェーダー、ミニゲーム、クリエイティブ UI、自由発想を網羅。
+- **6 カテゴリ × 全 33 作品** — 定番ベンチマーク、3D ワールド、物理・シェーダー、ミニゲーム、クリエイティブ UI、自由発想を網羅。
 - **モデル別フィルタ＆同一お題比較** — AI モデルごとに絞り込み可能（オープンソース人間作品はモデルバッジを自動非表示）。同一トピックの別モデル作品もワンクリックで切替。
 - **厳格なサンドボックス＆静的ホスティング** — `sandbox="allow-scripts allow-pointer-lock"` で安全に隔離。バックエンド不要で GitHub Pages / Cloudflare Pages / Vercel / Nginx へそのまま配置可能。
 
 ## オープンソース作品への謝辞（Credits）
 
-以下の素晴らしい **MIT ライセンス** 作品を、元の著作権表示と `LICENSE` ファイルをそのまま保持した形で展示しています（AI 生成と誤認されないようモデルタグは意図的に空欄にしています）：
+以下の素晴らしい **オープンソース（MIT / BSD-3-Clause / CC0-1.0）** 作品を、元の著作権表示と `LICENSE` ファイルをそのまま保持した形で展示しています（AI 生成と誤認されないようモデルタグは意図的に空欄にしています）：
 
 | 作品 | カテゴリ | 作者・リポジトリ | ライセンス |
 | :--- | :--- | :--- | :--- |
 | **WebGL Fluid Simulation** | 物理・エフェクト | **Pavel Dobryakov** — [PavelDoGreat/WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation) | [MIT](./public/works/webgl-fluid/LICENSE) |
 | **2048** | ミニゲーム | **Gabriele Cirulli** — [gabrielecirulli/2048](https://github.com/gabrielecirulli/2048) | [MIT](./public/works/game-2048/LICENSE.txt) |
 | **Boredom Blaster** | ミニゲーム | **Mauricio Moya** — [maumoya/boredom-blaster-play](https://github.com/maumoya/boredom-blaster-play) | [MIT](./public/works/boredom-blaster/LICENSE) |
+| **WebGL Water Simulation** | 物理・エフェクト | **Evan Wallace** — [evanw/webgl-water](https://github.com/evanw/webgl-water) | [MIT](./public/works/webgl-water/LICENSE) |
+| **Ocean Wave Simulation** | 3D ワールド | **David Li** — [dli/waves](https://github.com/dli/waves) | [MIT](./public/works/ocean-waves-3d/LICENSE) |
+| **3D Fluid Particles** | 物理・エフェクト | **David Li** — [dli/fluid](https://github.com/dli/fluid) | [MIT](./public/works/fluid-box-3d/LICENSE) |
+| **Fluid Paint Canvas** | クリエイティブ UI | **David Li** — [dli/paint](https://github.com/dli/paint) | [MIT](./public/works/fluid-paint/LICENSE) |
+| **UNDERRUN (js13k Winner)** | ミニゲーム | **Dominic Szablewski** — [phoboslab/underrun](https://github.com/phoboslab/underrun) | [MIT](./public/works/underrun-arcade/LICENSE.md) |
+| **Core Minimalist Arcade** | ミニゲーム | **Hakim El Hattab** — [hakimel/Core](https://github.com/hakimel/Core) | [MIT](./public/works/core-arcade/LICENSE) |
+| **T-Rex Dino Runner** | ミニゲーム | **Chromium / wayou** — [wayou/t-rex-runner](https://github.com/wayou/t-rex-runner) | [BSD-3-Clause](./public/works/trex-runner/LICENSE) |
+| **ZzFX Retro Sound Designer** | クリエイティブ UI | **Frank Force** — [KilledByAPixel/ZzFX](https://github.com/KilledByAPixel/ZzFX) | [MIT](./public/works/zzfx-synth/LICENSE) |
+| **LOOPY Systems Toy** | 自由発想 | **Nicky Case** — [ncase/loopy](https://github.com/ncase/loopy) | [CC0-1.0](./public/works/loopy-systems/LICENSE.txt) |
 
 > 素晴らしい作品を公開してくださった作者の皆様に心より感謝いたします。掲載方法の変更や削除をご希望の場合は `zrannnnnl@gmail.com` までご連絡ください。
 
