@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { ArrowUpRight, Heart, Play } from 'lucide-react';
+import { ArrowUpRight, Play } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import {
   CATEGORIES,
@@ -14,13 +14,11 @@ interface GalleryProps {
   works: WorkItem[];
   totalWorks: WorkItem[];
   allModels: string[];
-  likedIds: Set<string>;
   selectedCategory: CategoryId | 'all';
   selectedModel: string;
   onSelectCategory: (cat: CategoryId | 'all') => void;
   onSelectModel: (model: string) => void;
   onOpenWork: (workId: string) => void;
-  onToggleLike: (workId: string) => void;
   onResetFilters: () => void;
 }
 
@@ -102,24 +100,14 @@ function WorkCard({
   locale,
   categoryLabel,
   playLabel,
-  likeLabel,
-  unlikeLabel,
-  liked,
-  likeCount,
   onOpen,
-  onToggleLike,
 }: {
   work: WorkItem;
   index: number;
   locale: Locale;
   categoryLabel: string;
   playLabel: string;
-  likeLabel: string;
-  unlikeLabel: string;
-  liked: boolean;
-  likeCount: number;
   onOpen: (id: string) => void;
-  onToggleLike: (id: string) => void;
 }) {
   const [imgFailed, setImgFailed] = useState(false);
   const title = work.title[locale] || work.title.en || work.title.zh;
@@ -182,7 +170,7 @@ function WorkCard({
         </div>
       </a>
 
-      {/* Bottom meta rail: author link (left) + model pill & heart like button (right) */}
+      {/* Bottom meta rail: author link (left) + model pill (right) */}
       <div className="mt-auto flex min-h-[38px] items-center justify-between gap-2 px-4 pb-3.5 pt-2.5 text-xs text-[var(--ink-muted)]">
         <div className="min-w-0 flex-1">
           {author ? (
@@ -207,34 +195,11 @@ function WorkCard({
           ) : null}
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5">
-          {model ? (
-            <span className="shrink-0 rounded-full bg-[var(--surface-muted)] px-2.5 py-0.5 text-xs font-medium text-[var(--ink)]">
-              {model}
-            </span>
-          ) : null}
-
-          <button
-            type="button"
-            onClick={() => onToggleLike(work.id)}
-            aria-pressed={liked}
-            aria-label={liked ? unlikeLabel : likeLabel}
-            title={liked ? unlikeLabel : likeLabel}
-            className={`inline-flex h-6 shrink-0 items-center gap-1 rounded-full border px-2 text-xs font-medium tabular-nums transition-all duration-150 active:scale-90 cursor-pointer ${
-              liked
-                ? 'border-rose-500/35 bg-rose-500/10 text-rose-500'
-                : 'border-[var(--border)] bg-[var(--bg)]/60 text-[var(--ink-muted)] hover:border-rose-500/35 hover:text-rose-500'
-            }`}
-          >
-            <Heart
-              className={`h-3 w-3 transition-transform duration-200 ${
-                liked ? 'scale-110 fill-rose-500 text-rose-500' : ''
-              }`}
-              strokeWidth={2}
-            />
-            <span>{likeCount}</span>
-          </button>
-        </div>
+        {model ? (
+          <span className="shrink-0 rounded-full bg-[var(--surface-muted)] px-2.5 py-0.5 text-xs font-medium text-[var(--ink)]">
+            {model}
+          </span>
+        ) : null}
       </div>
     </article>
   );
@@ -244,13 +209,11 @@ export function Gallery({
   works,
   totalWorks,
   allModels,
-  likedIds,
   selectedCategory,
   selectedModel,
   onSelectCategory,
   onSelectModel,
   onOpenWork,
-  onToggleLike,
   onResetFilters,
 }: GalleryProps) {
   const { t, i18n } = useTranslation();
@@ -432,26 +395,17 @@ export function Gallery({
             aria-label="Exhibits"
             className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
           >
-            {gridWorks.map((work, index) => {
-              const liked = likedIds.has(work.id);
-              const likeCount = (work.likes ?? 0) + (liked ? 1 : 0);
-              return (
-                <WorkCard
-                  key={`${selectedCategory}-${selectedModel}-${work.id}`}
-                  work={work}
-                  index={index}
-                  locale={locale}
-                  categoryLabel={t(`categories.${work.category}`)}
-                  playLabel={t('brand.playBadge')}
-                  likeLabel={t('gallery.like')}
-                  unlikeLabel={t('gallery.unlike')}
-                  liked={liked}
-                  likeCount={likeCount}
-                  onOpen={onOpenWork}
-                  onToggleLike={onToggleLike}
-                />
-              );
-            })}
+            {gridWorks.map((work, index) => (
+              <WorkCard
+                key={`${selectedCategory}-${selectedModel}-${work.id}`}
+                work={work}
+                index={index}
+                locale={locale}
+                categoryLabel={t(`categories.${work.category}`)}
+                playLabel={t('brand.playBadge')}
+                onOpen={onOpenWork}
+              />
+            ))}
           </section>
         ) : (
           <div className="mt-20 flex flex-col items-center justify-center text-center">

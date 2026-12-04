@@ -23,7 +23,6 @@ export interface WorkItem {
   model?: string;
   author?: string;
   authorUrl?: string;
-  likes?: number;
   entry: string;
   cover: string;
   addedAt: string;

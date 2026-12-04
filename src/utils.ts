@@ -2,7 +2,6 @@ import type { ThemeMode } from './types';
 
 export const THEME_STORAGE_KEY = 'playbench.theme';
 export const LANG_STORAGE_KEY = 'playbench.lang';
-export const LIKES_STORAGE_KEY = 'playbench.likes';
 
 export type AppRoute =
   | { kind: 'home' }
@@ -70,26 +69,4 @@ export function applyTheme(mode: ThemeMode): void {
   const isDark = resolveEffectiveTheme(mode) === 'dark';
   document.documentElement.classList.toggle('dark', isDark);
   document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-}
-
-export function readLikedIds(): Set<string> {
-  try {
-    const raw = localStorage.getItem(LIKES_STORAGE_KEY);
-    if (!raw) return new Set();
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) {
-      return new Set(parsed.filter((id): id is string => typeof id === 'string' && id.length > 0));
-    }
-  } catch {
-    // Storage may be blocked or malformed
-  }
-  return new Set();
-}
-
-export function writeLikedIds(ids: Set<string>): void {
-  try {
-    localStorage.setItem(LIKES_STORAGE_KEY, JSON.stringify(Array.from(ids)));
-  } catch {
-    // Storage may be blocked in restricted contexts
-  }
 }

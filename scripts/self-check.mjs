@@ -60,9 +60,6 @@ test('works.json manifest integrity & strict public asset checks', async () => {
     if (w.authorUrl !== undefined) {
       assert.match(w.authorUrl, /^https?:\/\//i, `authorUrl must be http(s) URL: ${w.authorUrl}`);
     }
-    if (w.likes !== undefined) {
-      assert.ok(Number.isInteger(w.likes) && w.likes >= 0, `likes must be non-negative integer: ${w.likes}`);
-    }
     if (w.featured !== undefined) {
       assert.equal(typeof w.featured, 'boolean', `featured must be boolean when present`);
     }

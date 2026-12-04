@@ -33,8 +33,6 @@ const resources = {
         emptyTitle: '当前筛选下暂无展品',
         emptyHint: '试试切换分类或重置筛选条件。',
         resetFilters: '重置筛选',
-        like: '点赞',
-        unlike: '取消点赞',
       },
       stage: {
         back: '返回画廊',
@@ -102,8 +100,6 @@ const resources = {
         emptyTitle: 'No exhibits match your filter',
         emptyHint: 'Try switching categories or clearing the model filter.',
         resetFilters: 'Reset filters',
-        like: 'Like',
-        unlike: 'Unlike',
       },
       stage: {
         back: 'Gallery',

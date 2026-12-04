@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowUpRight, Heart, Maximize2, Minimize2, RotateCw } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Maximize2, Minimize2, RotateCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { Locale, WorkItem } from '../types';
 import { buildWorkHash, resolveAssetUrl } from '../utils';
@@ -9,11 +9,8 @@ interface StageProps {
   sameTopicWorks: WorkItem[];
   prevWorkId: string | null;
   nextWorkId: string | null;
-  liked: boolean;
-  likeCount: number;
   onBack: () => void;
   onSwitchWork: (workId: string) => void;
-  onToggleLike: (workId: string) => void;
 }
 
 export function Stage({
@@ -21,11 +18,8 @@ export function Stage({
   sameTopicWorks,
   prevWorkId,
   nextWorkId,
-  liked,
-  likeCount,
   onBack,
   onSwitchWork,
-  onToggleLike,
 }: StageProps) {
   const { t, i18n } = useTranslation();
   const locale: Locale = i18n.language.startsWith('zh') ? 'zh' : 'en';
@@ -245,27 +239,6 @@ export function Stage({
         )}
 
         <div className="flex shrink-0 items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => onToggleLike(work.id)}
-            aria-pressed={liked}
-            aria-label={liked ? t('gallery.unlike') : t('gallery.like')}
-            title={liked ? t('gallery.unlike') : t('gallery.like')}
-            className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium tabular-nums transition-all duration-150 active:scale-95 cursor-pointer ${
-              liked
-                ? 'border-rose-500/35 bg-rose-500/10 text-rose-500'
-                : 'border-[var(--border)] bg-[var(--bg)] text-[var(--ink-muted)] hover:border-rose-500/35 hover:text-rose-500'
-            }`}
-          >
-            <Heart
-              className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                liked ? 'scale-110 fill-rose-500 text-rose-500' : ''
-              }`}
-              strokeWidth={2}
-            />
-            <span>{likeCount}</span>
-          </button>
-
           <button
             type="button"
             onClick={() => {
