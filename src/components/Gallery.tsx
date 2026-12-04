@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Play } from 'lucide-react';
+import { ArrowUpRight, Heart, Play } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import {
   CATEGORIES,
@@ -14,11 +14,13 @@ interface GalleryProps {
   works: WorkItem[];
   totalWorks: WorkItem[];
   allModels: string[];
+  likedIds: Set<string>;
   selectedCategory: CategoryId | 'all';
   selectedModel: string;
   onSelectCategory: (cat: CategoryId | 'all') => void;
   onSelectModel: (model: string) => void;
   onOpenWork: (workId: string) => void;
+  onToggleLike: (workId: string) => void;
   onResetFilters: () => void;
 }
 
@@ -100,78 +102,141 @@ function WorkCard({
   locale,
   categoryLabel,
   playLabel,
+  likeLabel,
+  unlikeLabel,
+  liked,
+  likeCount,
   onOpen,
+  onToggleLike,
 }: {
   work: WorkItem;
   index: number;
   locale: Locale;
   categoryLabel: string;
   playLabel: string;
+  likeLabel: string;
+  unlikeLabel: string;
+  liked: boolean;
+  likeCount: number;
   onOpen: (id: string) => void;
+  onToggleLike: (id: string) => void;
 }) {
   const [imgFailed, setImgFailed] = useState(false);
   const title = work.title[locale] || work.title.en || work.title.zh;
   const model = work.model?.trim();
+  const author = work.author?.trim();
+  const authorUrl = work.authorUrl?.trim();
 
   return (
-    <a
-      href={buildWorkHash(work.id)}
-      onClick={(e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-        e.preventDefault();
-        onOpen(work.id);
-      }}
+    <article
       style={{ animationDelay: `${Math.min(index * 30, 180)}ms` }}
-      className="apple-card gallery-card-enter group block overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+      className="apple-card gallery-card-enter group flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]"
     >
-      <div className="relative aspect-video w-full overflow-hidden bg-[var(--surface-muted)]">
-        {!imgFailed ? (
-          <img
-            src={resolveAssetUrl(work.cover)}
-            alt={title}
-            loading="lazy"
-            decoding="async"
-            onError={() => setImgFailed(true)}
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center gap-1.5 text-xs tracking-wide text-[var(--ink-muted)]">
-            <CategoryIcon category={work.category} className="h-3.5 w-3.5" />
-            <span>{title}</span>
-          </div>
-        )}
+      <a
+        href={buildWorkHash(work.id)}
+        onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          onOpen(work.id);
+        }}
+        className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
+      >
+        <div className="relative aspect-video w-full overflow-hidden bg-[var(--surface-muted)]">
+          {!imgFailed ? (
+            <img
+              src={resolveAssetUrl(work.cover)}
+              alt={title}
+              loading="lazy"
+              decoding="async"
+              onError={() => setImgFailed(true)}
+              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center gap-1.5 text-xs tracking-wide text-[var(--ink-muted)]">
+              <CategoryIcon category={work.category} className="h-3.5 w-3.5" />
+              <span>{title}</span>
+            </div>
+          )}
 
-        {/* Hover play pill */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-black/68 px-3 py-1 text-xs font-medium text-white opacity-0 backdrop-blur-md transition-all duration-200 translate-y-1 group-hover:translate-y-0 group-hover:opacity-100"
-        >
-          <Play className="h-3 w-3 fill-current" />
-          {playLabel}
-        </span>
-      </div>
-
-      <div className="p-4">
-        <h2
-          title={title}
-          className="truncate text-[14px] font-semibold tracking-[-0.015em] text-[var(--ink)]"
-        >
-          {title}
-        </h2>
-
-        <div className="mt-2 flex items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
-          <span className="inline-flex min-w-0 items-center gap-1.5 truncate">
-            <CategoryIcon category={work.category} className="h-3.5 w-3.5 shrink-0" />
-            <span className="truncate">{categoryLabel}</span>
+          {/* Hover play pill */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-black/68 px-3 py-1 text-xs font-medium text-white opacity-0 backdrop-blur-md transition-all duration-200 translate-y-1 group-hover:translate-y-0 group-hover:opacity-100"
+          >
+            <Play className="h-3 w-3 fill-current" />
+            {playLabel}
           </span>
+        </div>
+
+        {/* Category icon directly before exhibit title */}
+        <div className="flex items-center gap-1.5 px-4 pt-3.5">
+          <span title={categoryLabel} className="inline-flex shrink-0">
+            <CategoryIcon category={work.category} className="h-4 w-4 shrink-0" />
+          </span>
+          <h2
+            title={title}
+            className="min-w-0 truncate text-[14px] font-semibold tracking-[-0.015em] text-[var(--ink)]"
+          >
+            {title}
+          </h2>
+        </div>
+      </a>
+
+      {/* Bottom meta rail: author link (left) + model pill & heart like button (right) */}
+      <div className="mt-auto flex min-h-[38px] items-center justify-between gap-2 px-4 pb-3.5 pt-2.5 text-xs text-[var(--ink-muted)]">
+        <div className="min-w-0 flex-1">
+          {author ? (
+            authorUrl ? (
+              <a
+                href={authorUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={author}
+                className="group/author inline-flex max-w-full items-center gap-0.5 text-xs text-[var(--ink-muted)] transition-colors hover:text-[var(--accent)] active:scale-[0.97]"
+              >
+                <span className="truncate underline-offset-2 group-hover/author:underline">
+                  by {author}
+                </span>
+                <ArrowUpRight className="h-3 w-3 shrink-0 opacity-60 transition-transform duration-150 group-hover/author:translate-x-[1px] group-hover/author:-translate-y-[1px] group-hover/author:opacity-100" />
+              </a>
+            ) : (
+              <span title={author} className="block truncate text-xs text-[var(--ink-muted)]">
+                by {author}
+              </span>
+            )
+          ) : null}
+        </div>
+
+        <div className="flex shrink-0 items-center gap-1.5">
           {model ? (
             <span className="shrink-0 rounded-full bg-[var(--surface-muted)] px-2.5 py-0.5 text-xs font-medium text-[var(--ink)]">
               {model}
             </span>
           ) : null}
+
+          <button
+            type="button"
+            onClick={() => onToggleLike(work.id)}
+            aria-pressed={liked}
+            aria-label={liked ? unlikeLabel : likeLabel}
+            title={liked ? unlikeLabel : likeLabel}
+            className={`inline-flex h-6 shrink-0 items-center gap-1 rounded-full border px-2 text-xs font-medium tabular-nums transition-all duration-150 active:scale-90 cursor-pointer ${
+              liked
+                ? 'border-rose-500/35 bg-rose-500/10 text-rose-500'
+                : 'border-[var(--border)] bg-[var(--bg)]/60 text-[var(--ink-muted)] hover:border-rose-500/35 hover:text-rose-500'
+            }`}
+          >
+            <Heart
+              className={`h-3 w-3 transition-transform duration-200 ${
+                liked ? 'scale-110 fill-rose-500 text-rose-500' : ''
+              }`}
+              strokeWidth={2}
+            />
+            <span>{likeCount}</span>
+          </button>
         </div>
       </div>
-    </a>
+    </article>
   );
 }
 
@@ -179,11 +244,13 @@ export function Gallery({
   works,
   totalWorks,
   allModels,
+  likedIds,
   selectedCategory,
   selectedModel,
   onSelectCategory,
   onSelectModel,
   onOpenWork,
+  onToggleLike,
   onResetFilters,
 }: GalleryProps) {
   const { t, i18n } = useTranslation();
@@ -365,17 +432,26 @@ export function Gallery({
             aria-label="Exhibits"
             className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
           >
-            {gridWorks.map((work, index) => (
-              <WorkCard
-                key={`${selectedCategory}-${selectedModel}-${work.id}`}
-                work={work}
-                index={index}
-                locale={locale}
-                categoryLabel={t(`categories.${work.category}`)}
-                playLabel={t('brand.playBadge')}
-                onOpen={onOpenWork}
-              />
-            ))}
+            {gridWorks.map((work, index) => {
+              const liked = likedIds.has(work.id);
+              const likeCount = (work.likes ?? 0) + (liked ? 1 : 0);
+              return (
+                <WorkCard
+                  key={`${selectedCategory}-${selectedModel}-${work.id}`}
+                  work={work}
+                  index={index}
+                  locale={locale}
+                  categoryLabel={t(`categories.${work.category}`)}
+                  playLabel={t('brand.playBadge')}
+                  likeLabel={t('gallery.like')}
+                  unlikeLabel={t('gallery.unlike')}
+                  liked={liked}
+                  likeCount={likeCount}
+                  onOpen={onOpenWork}
+                  onToggleLike={onToggleLike}
+                />
+              );
+            })}
           </section>
         ) : (
           <div className="mt-20 flex flex-col items-center justify-center text-center">

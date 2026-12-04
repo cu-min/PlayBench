@@ -1,7 +1,8 @@
-import { Moon, Monitor, Sun } from 'lucide-react';
+import { Moon, Plus, Sun } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { setLocale } from '../i18n';
 import type { Locale, ThemeMode } from '../types';
+import { resolveEffectiveTheme } from '../utils';
 
 interface HeaderProps {
   theme: ThemeMode;
@@ -9,12 +10,6 @@ interface HeaderProps {
   onLogoClick: () => void;
   onOpenSubmit: () => void;
 }
-
-const THEME_OPTIONS: { mode: ThemeMode; Icon: typeof Sun; key: string }[] = [
-  { mode: 'light', Icon: Sun, key: 'nav.themeLight' },
-  { mode: 'dark', Icon: Moon, key: 'nav.themeDark' },
-  { mode: 'system', Icon: Monitor, key: 'nav.themeSystem' },
-];
 
 /** Geometric P-Prism brand mark (Icon 3), auto-adapting to Light & Dark surfaces */
 function BrandMark() {
@@ -44,6 +39,8 @@ export function Header({
   const { t, i18n } = useTranslation();
   const locale: Locale = i18n.language.startsWith('zh') ? 'zh' : 'en';
   const nextLocale: Locale = locale === 'zh' ? 'en' : 'zh';
+  const isDark = resolveEffectiveTheme(theme) === 'dark';
+  const themeLabel = isDark ? t('nav.themeLight') : t('nav.themeDark');
 
   return (
     <header className="sticky top-0 z-30 h-14 border-b border-[var(--border)] bg-[var(--header-bg)] backdrop-blur-xl">
@@ -60,54 +57,42 @@ export function Header({
           <span className="text-[15px] font-semibold tracking-[-0.02em]">PlayBench</span>
         </a>
 
-        <div className="flex items-center gap-2 sm:gap-2.5">
-          {/* Language toggle */}
+        <div className="flex shrink-0 items-center gap-2">
+          {/* Fixed-width language toggle (zero shift between EN and 中) */}
           <button
             type="button"
             onClick={() => setLocale(nextLocale)}
             aria-label={t('nav.languageToggle')}
             title={t('nav.languageToggle')}
-            className="inline-flex h-8 min-w-[2.25rem] items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--border-strong)] cursor-pointer"
+            className="inline-flex h-8 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-xs font-medium text-[var(--ink)] transition-all hover:border-[var(--border-strong)] active:scale-95 cursor-pointer"
           >
             {locale === 'zh' ? 'EN' : '中'}
           </button>
 
-          {/* 3-state Theme segmented toggle */}
-          <div
-            role="group"
-            aria-label="Theme"
-            className="inline-flex h-8 items-center rounded-full border border-[var(--border)] bg-[var(--surface)] p-0.5"
+          {/* Single-button Light / Dark theme toggle */}
+          <button
+            type="button"
+            onClick={() => onThemeChange(isDark ? 'light' : 'dark')}
+            aria-pressed={isDark}
+            aria-label={themeLabel}
+            title={themeLabel}
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] transition-all hover:border-[var(--border-strong)] active:scale-95 cursor-pointer"
           >
-            {THEME_OPTIONS.map(({ mode, Icon, key }) => {
-              const active = theme === mode;
-              const label = t(key);
-              return (
-                <button
-                  key={mode}
-                  type="button"
-                  onClick={() => onThemeChange(mode)}
-                  aria-pressed={active}
-                  aria-label={label}
-                  title={label}
-                  className={`inline-flex h-7 w-7 items-center justify-center rounded-full transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[var(--ink)] text-[var(--bg)]'
-                      : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
-                  }`}
-                >
-                  <Icon className="h-3.5 w-3.5" strokeWidth={2} />
-                </button>
-              );
-            })}
-          </div>
+            {isDark ? (
+              <Sun className="h-3.5 w-3.5" strokeWidth={2} />
+            ) : (
+              <Moon className="h-3.5 w-3.5" strokeWidth={2} />
+            )}
+          </button>
 
-          {/* Subtle Apple-style submit trigger */}
+          {/* Fixed-width anchored submit button (prevents right-rail shift on locale toggle) */}
           <button
             type="button"
             onClick={onOpenSubmit}
-            className="inline-flex h-8 items-center rounded-full px-3 text-xs font-medium text-[var(--accent)] transition-colors hover:bg-[var(--accent-soft)] cursor-pointer whitespace-nowrap"
+            className="inline-flex h-8 w-[96px] shrink-0 items-center justify-center gap-1 rounded-full bg-[var(--ink)] text-xs font-medium text-[var(--bg)] shadow-xs transition-all hover:opacity-90 active:scale-[0.97] cursor-pointer whitespace-nowrap"
           >
-            {t('nav.submit')}
+            <Plus className="h-3.5 w-3.5 shrink-0" strokeWidth={2.25} />
+            <span>{t('nav.submit')}</span>
           </button>
         </div>
       </div>

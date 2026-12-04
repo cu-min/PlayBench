@@ -11,6 +11,7 @@ import { CategoryIcon } from './CategoryIcon';
 
 const VENDORS = modelsCatalog as VendorModels[];
 const CONTACT_EMAIL = 'zrannnnnl@gmail.com';
+const CUSTOM_OPTION = '__custom__';
 
 interface SubmitModalProps {
   open: boolean;
@@ -21,10 +22,12 @@ export function SubmitModal({ open, onClose }: SubmitModalProps) {
   const { t } = useTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const copyTimerRef = useRef<number | null>(null);
-  const [category, setCategory] = useState<CategoryId>('classics');
+  const [category, setCategory] = useState<CategoryId | ''>('');
   const [vendor, setVendor] = useState<string>('');
   const [model, setModel] = useState<string>('');
+  const [customModel, setCustomModel] = useState<string>('');
   const [workTitle, setWorkTitle] = useState('');
+  const [author, setAuthor] = useState('');
   const [sourceLink, setSourceLink] = useState('');
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
 
@@ -62,21 +65,29 @@ export function SubmitModal({ open, onClose }: SubmitModalProps) {
   const handleSelectVendor = (nextVendor: string) => {
     setVendor(nextVendor);
     setModel('');
+    setCustomModel('');
   };
+
+  const resolvedVendor = vendor === CUSTOM_OPTION ? '' : vendor;
+  const resolvedModel =
+    vendor === CUSTOM_OPTION || model === CUSTOM_OPTION
+      ? customModel.trim()
+      : model;
 
   const submissionSummary = useMemo(() => {
     const lines = [
       `[PlayBench Submission]`,
-      `Category: ${category}`,
-      ...(vendor ? [`Vendor: ${vendor}`] : []),
-      ...(model ? [`Model: ${model}`] : []),
+      `Category: ${category || 'Unspecified (to be categorized)'}`,
+      ...(resolvedVendor ? [`Vendor: ${resolvedVendor}`] : []),
+      ...(resolvedModel ? [`Model: ${resolvedModel}`] : []),
       ...(workTitle.trim() ? [`Title: ${workTitle.trim()}`] : []),
+      ...(author.trim() ? [`Author: ${author.trim()}`] : []),
       ...(sourceLink.trim() ? [`Source/Notes: ${sourceLink.trim()}`] : []),
     ];
     return lines.join('\n');
-  }, [category, vendor, model, workTitle, sourceLink]);
+  }, [category, resolvedVendor, resolvedModel, workTitle, author, sourceLink]);
 
-  const subject = `[PlayBench] ${workTitle.trim() || category}${model ? ` (${model})` : ''}`;
+  const subject = `[PlayBench] ${workTitle.trim() || category || 'New Exhibit'}${resolvedModel ? ` (${resolvedModel})` : ''}`;
   const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(submissionSummary + '\n\n(Attach .html or .zip here)')}`;
 
   const handleCopy = async () => {
@@ -157,12 +168,24 @@ export function SubmitModal({ open, onClose }: SubmitModalProps) {
         </div>
 
         <div className="mt-5 space-y-4">
-          {/* Category pills */}
+          {/* Category pills (optional; can leave unspecified for curator to categorize) */}
           <div>
             <p className="mb-2 text-xs font-medium text-[var(--ink)]">
               {t('submit.categoryLabel')}
             </p>
             <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setCategory('')}
+                aria-pressed={category === ''}
+                className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                  category === ''
+                    ? 'bg-[var(--ink)] text-[var(--bg)]'
+                    : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]'
+                }`}
+              >
+                {t('submit.categoryUnspecified')}
+              </button>
               {CATEGORIES.map((cat) => {
                 const active = category === cat;
                 return (
@@ -221,7 +244,31 @@ export function SubmitModal({ open, onClose }: SubmitModalProps) {
                   </button>
                 );
               })}
+              <button
+                type="button"
+                onClick={() => handleSelectVendor(CUSTOM_OPTION)}
+                aria-pressed={vendor === CUSTOM_OPTION}
+                className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                  vendor === CUSTOM_OPTION
+                    ? 'bg-[var(--ink)] text-[var(--bg)]'
+                    : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]'
+                }`}
+              >
+                {t('submit.customVendor')}
+              </button>
             </div>
+
+            {vendor === CUSTOM_OPTION && (
+              <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
+                <input
+                  type="text"
+                  value={customModel}
+                  onChange={(e) => setCustomModel(e.target.value)}
+                  placeholder={t('submit.customOtherPlaceholder')}
+                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--ink)] focus:outline-none"
+                />
+              </div>
+            )}
 
             {activeVendorModels.length > 0 && (
               <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
@@ -235,7 +282,10 @@ export function SubmitModal({ open, onClose }: SubmitModalProps) {
                       <button
                         key={m}
                         type="button"
-                        onClick={() => setModel(active ? '' : m)}
+                        onClick={() => {
+                          setModel(active ? '' : m);
+                          if (!active) setCustomModel('');
+                        }}
                         aria-pressed={active}
                         className={`rounded-full px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                           active
@@ -247,12 +297,38 @@ export function SubmitModal({ open, onClose }: SubmitModalProps) {
                       </button>
                     );
                   })}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const next = model === CUSTOM_OPTION ? '' : CUSTOM_OPTION;
+                      setModel(next);
+                      if (!next) setCustomModel('');
+                    }}
+                    aria-pressed={model === CUSTOM_OPTION}
+                    className={`rounded-full px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                      model === CUSTOM_OPTION
+                        ? 'bg-[var(--ink)] text-[var(--bg)]'
+                        : 'border border-dashed border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink-muted)] hover:border-[var(--ink)] hover:text-[var(--ink)]'
+                    }`}
+                  >
+                    + {t('submit.customModel')}
+                  </button>
                 </div>
+
+                {model === CUSTOM_OPTION && (
+                  <input
+                    type="text"
+                    value={customModel}
+                    onChange={(e) => setCustomModel(e.target.value)}
+                    placeholder={t('submit.customModelPlaceholder')}
+                    className="mt-2.5 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--ink)] focus:outline-none"
+                  />
+                )}
               </div>
             )}
           </div>
 
-          {/* Optional title & source link */}
+          {/* Optional title, author & source link */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="block">
               <span className="mb-1 block text-xs font-medium text-[var(--ink)]">
@@ -268,6 +344,19 @@ export function SubmitModal({ open, onClose }: SubmitModalProps) {
             </label>
 
             <label className="block">
+              <span className="mb-1 block text-xs font-medium text-[var(--ink)]">
+                {t('submit.authorLabel')}
+              </span>
+              <input
+                type="text"
+                value={author}
+                onChange={(e) => setAuthor(e.target.value)}
+                placeholder={t('submit.authorPlaceholder')}
+                className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--ink)] focus:outline-none"
+              />
+            </label>
+
+            <label className="block sm:col-span-2">
               <span className="mb-1 block text-xs font-medium text-[var(--ink)]">
                 {t('submit.linkLabel')}
               </span>

@@ -52,10 +52,16 @@ test('works.json manifest integrity & strict public asset checks', async () => {
     assert.ok(VALID_CATEGORIES.has(w.category), `invalid category: ${w.category}`);
     assert.match(String(w.addedAt), /^\d{4}-\d{2}-\d{2}$/, `addedAt must be YYYY-MM-DD: ${w.addedAt}`);
 
-    for (const optKey of ['topic', 'vendor', 'model']) {
+    for (const optKey of ['topic', 'vendor', 'model', 'author', 'authorUrl']) {
       if (w[optKey] !== undefined) {
         assert.equal(typeof w[optKey], 'string', `${optKey} must be string when present`);
       }
+    }
+    if (w.authorUrl !== undefined) {
+      assert.match(w.authorUrl, /^https?:\/\//i, `authorUrl must be http(s) URL: ${w.authorUrl}`);
+    }
+    if (w.likes !== undefined) {
+      assert.ok(Number.isInteger(w.likes) && w.likes >= 0, `likes must be non-negative integer: ${w.likes}`);
     }
     if (w.featured !== undefined) {
       assert.equal(typeof w.featured, 'boolean', `featured must be boolean when present`);

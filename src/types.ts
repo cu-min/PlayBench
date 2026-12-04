@@ -21,6 +21,9 @@ export interface WorkItem {
   topic?: string;
   vendor?: string;
   model?: string;
+  author?: string;
+  authorUrl?: string;
+  likes?: number;
   entry: string;
   cover: string;
   addedAt: string;

@@ -23,6 +23,8 @@
         "en": "WebGL Fluid Simulation"
       },
       "category": "physics",
+      "author": "Pavel Dobryakov",
+      "authorUrl": "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation",
       "entry": "works/webgl-fluid/index.html",
       "cover": "works/webgl-fluid/cover.jpg",
       "addedAt": "2026-12-03"
@@ -218,6 +220,8 @@
         "en": "Boredom Blaster Arcade"
       },
       "category": "games",
+      "author": "Mauricio Alonso Moya Tapia",
+      "authorUrl": "https://github.com/maumoya",
       "entry": "works/boredom-blaster/index.html",
       "cover": "works/boredom-blaster/cover.jpg",
       "addedAt": "2026-11-18"
@@ -229,6 +233,8 @@
         "en": "Classic 2048 Puzzle"
       },
       "category": "games",
+      "author": "Gabriele Cirulli",
+      "authorUrl": "https://github.com/gabrielecirulli/2048",
       "entry": "works/game-2048/index.html",
       "cover": "works/game-2048/cover.jpg",
       "addedAt": "2026-11-17"

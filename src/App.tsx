@@ -9,8 +9,10 @@ import {
   applyTheme,
   buildWorkHash,
   parseRouteFromHash,
+  readLikedIds,
   readStoredTheme,
   THEME_STORAGE_KEY,
+  writeLikedIds,
   type AppRoute,
 } from './utils';
 
@@ -23,6 +25,7 @@ export function App() {
   );
   const [selectedCategory, setSelectedCategory] = useState<CategoryId | 'all'>('all');
   const [selectedModel, setSelectedModel] = useState<string>('all');
+  const [likedIds, setLikedIds] = useState<Set<string>>(() => readLikedIds());
   const [submitOpen, setSubmitOpen] = useState(false);
 
   const savedScrollYRef = useRef<number | null>(null);
@@ -74,11 +77,28 @@ export function App() {
     }
   }, [route.kind]);
 
+  const handleToggleLike = (workId: string) => {
+    setLikedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(workId)) {
+        next.delete(workId);
+      } else {
+        next.add(workId);
+      }
+      writeLikedIds(next);
+      return next;
+    });
+  };
+
+  // Default sort: likes count descending, tie-breaker newest addedAt first
   const sortedWorks = useMemo(() => {
-    return [...MANIFEST.works].sort((a, b) =>
-      String(b.addedAt || '').localeCompare(String(a.addedAt || ''))
-    );
-  }, []);
+    return [...MANIFEST.works].sort((a, b) => {
+      const aLikes = (a.likes ?? 0) + (likedIds.has(a.id) ? 1 : 0);
+      const bLikes = (b.likes ?? 0) + (likedIds.has(b.id) ? 1 : 0);
+      if (bLikes !== aLikes) return bLikes - aLikes;
+      return String(b.addedAt || '').localeCompare(String(a.addedAt || ''));
+    });
+  }, [likedIds]);
 
   // Only extract non-empty models so untagged works never produce placeholder options
   const allModels = useMemo(() => {
@@ -153,14 +173,19 @@ export function App() {
   };
 
   if (route.kind !== 'home') {
+    const activeLiked = activeWork ? likedIds.has(activeWork.id) : false;
+    const activeLikeCount = activeWork ? (activeWork.likes ?? 0) + (activeLiked ? 1 : 0) : 0;
     return (
       <Stage
         work={activeWork}
         sameTopicWorks={sameTopicWorks}
         prevWorkId={prevWorkId}
         nextWorkId={nextWorkId}
+        liked={activeLiked}
+        likeCount={activeLikeCount}
         onBack={() => navigateHome(false)}
         onSwitchWork={navigateWork}
+        onToggleLike={handleToggleLike}
       />
     );
   }
@@ -177,11 +202,13 @@ export function App() {
         works={filteredWorks}
         totalWorks={sortedWorks}
         allModels={allModels}
+        likedIds={likedIds}
         selectedCategory={selectedCategory}
         selectedModel={selectedModel}
         onSelectCategory={setSelectedCategory}
         onSelectModel={setSelectedModel}
         onOpenWork={navigateWork}
+        onToggleLike={handleToggleLike}
         onResetFilters={() => {
           setSelectedCategory('all');
           setSelectedModel('all');
