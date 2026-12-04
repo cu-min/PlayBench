@@ -1,0 +1,55 @@
+<h1 align="center">PlayBench</h1>
+
+<p align="center">
+  <b>미니멀한 2D/3D AI 인터랙티브 갤러리 & 멀티 토픽 쇼케이스.</b><br/>
+  프롬프트 없음 · 로그인 없음 · 카드를 클릭하면 샌드박스 무대에서 바로 플레이할 수 있습니다.
+</p>
+
+<p align="center">
+  <a href="./README.md">English</a> ·
+  <a href="./README.zh-CN.md">简体中文</a> ·
+  <a href="./README.ja.md">日本語</a> ·
+  <b>한국어</b> ·
+  <a href="./README.es.md">Español</a> ·
+  <a href="./README.fr.md">Français</a>
+</p>
+
+<p align="center">
+  <a href="https://cu-min.github.io/PlayBench/"><b>라이브 데모 → cu-min.github.io/PlayBench</b></a>
+</p>
+
+<p align="center">
+  <img src="./docs/preview.png" alt="PlayBench 갤러리 미리보기" width="880" />
+</p>
+
+## 주요 특징
+
+- **3초 만에 바로 플레이** — 계정, 광고, 복잡한 프롬프트 없이 순수하게 웹 인터랙션 작품만 감상하고 즐길 수 있습니다.
+- **6개 카테고리 · 24개 전시 작품** — 클래식 벤치마크, 3D 월드, 물리 & 셰이더, 미니 게임, 크리에이티브 UI, 와일드카드.
+- **모델 필터링 & 동일 주제 비교** — AI 모델별 필터 및 동일 `topic` 작품 간 원클릭 전환 지원.
+- **엄격한 Iframe 샌드박스 & 순수 정적 배포** — 백엔드 없이 GitHub Pages, Cloudflare Pages, Vercel, Nginx 어디서나 즉시 배포 가능.
+
+## 오픈소스 전시 작품 감사 인사
+
+아래의 훌륭한 **MIT 라이선스** 오픈소스 작품들을 원저작자 표기 및 원본 `LICENSE` 파일과 함께 전시하고 있습니다(AI 생성물로 오인되지 않도록 모델 배지는 비워 두었습니다):
+
+| 작품 | 카테고리 | 원저작자 & 저장소 | 라이선스 |
+| :--- | :--- | :--- | :--- |
+| **WebGL Fluid Simulation** | 물리 & FX | **Pavel Dobryakov** — [PavelDoGreat/WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation) | [MIT](./public/works/webgl-fluid/LICENSE) |
+| **2048** | 미니 게임 | **Gabriele Cirulli** — [gabrielecirulli/2048](https://github.com/gabrielecirulli/2048) | [MIT](./public/works/game-2048/LICENSE.txt) |
+| **Boredom Blaster** | 미니 게임 | **Mauricio Moya** — [maumoya/boredom-blaster-play](https://github.com/maumoya/boredom-blaster-play) | [MIT](./public/works/boredom-blaster/LICENSE) |
+
+> 멋진 웹 작품을 공개해 주신 개발자분들께 깊이 감사드립니다. 삭제 또는 링크 방식 변경을 원하시면 `zrannnnnl@gmail.com`으로 연락해 주세요.
+
+## 빠른 시작
+
+```bash
+git clone https://github.com/cu-min/PlayBench.git
+cd PlayBench
+npm install
+npm run dev
+```
+
+## 라이선스
+
+[MIT](./LICENSE)

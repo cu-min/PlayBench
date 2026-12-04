@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murmuration</title>
+<style>
+*{box-sizing:border-box}html,body{width:100vw;height:100vh;margin:0;overflow:hidden}body{font:14px system-ui,sans-serif;color:var(--ink,#e6eeff);background:var(--bg,#090d17);color-scheme:dark}canvas{display:block;touch-action:none}button,input{font:inherit}button{cursor:pointer;color:inherit;background:#ffffff0b;border:1px solid #ffffff29;border-radius:8px;padding:8px 11px;touch-action:manipulation}button:hover,button[aria-pressed=true]{background:#ffffff24;border-color:var(--accent,#fff)}button:focus-visible,input:focus-visible{outline:2px solid var(--accent,#fff);outline-offset:2px}input[type=range]{width:100%;accent-color:var(--accent,#fff);margin:4px 0}h1,p{margin:0}.eyebrow{font:11px ui-monospace,monospace;letter-spacing:.19em;text-transform:uppercase;color:var(--accent,#a6c9fa)}.muted{color:#a4afc2;font-size:12px}.mono{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+
+:root{--bg:#080d17;--accent:#8beaff}canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}header{position:absolute;top:clamp(14px,4vw,45px);left:clamp(14px,4vw,50px);pointer-events:none;text-shadow:0 3px 25px #000}h1{font-size:clamp(29px,5vw,66px);line-height:1.05;letter-spacing:-.065em;margin:5px 0}aside{position:absolute;right:clamp(8px,3vw,34px);bottom:clamp(8px,3vw,34px);width:245px;background:#101b2de8;backdrop-filter:blur(12px);border:1px solid #9bd9ff30;border-radius:14px;padding:14px;display:grid;gap:10px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px}.sliders{display:grid;gap:7px}label{display:grid;grid-template-columns:1fr auto;gap:2px;color:#d6e4f5;font-size:12px}input{grid-column:1/-1}output{color:var(--accent)}@media(max-width:550px){aside{left:8px;width:auto;padding:8px;gap:5px}.sliders{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.modes button{padding:5px}aside p{display:none}}
+
+</style>
+</head>
+<body>
+
+<canvas id="sky" aria-label="Animated flock. Move a pointer here to influence the birds."></canvas><header><p class="eyebrow">Reynolds flocking · 500 boids</p><h1>Murmuration</h1></header>
+<aside aria-label="Simulation controls"><div class="modes"><button data-mode="attract" aria-pressed="true">Attractor</button><button data-mode="repel" aria-pressed="false">Predator</button></div><p class="muted">Move your pointer through the flock.</p><div class="sliders">
+<label>Cohesion <output id="coValue">1.0</output><input id="co" type="range" min="0" max="2.5" step=".1" value="1"></label>
+<label>Separation <output id="seValue">1.2</output><input id="se" type="range" min="0" max="3" step=".1" value="1.2"></label>
+<label>Speed <output id="spValue">1.0</output><input id="sp" type="range" min=".3" max="2" step=".1" value="1"></label>
+</div></aside>
+
+<script>
+"use strict";
+
+const canvas=document.getElementById("sky"), ctx=canvas.getContext("2d");
+const birds=[], bucketSize=64, count=500, tau=Math.PI*2;
+const settings={co:1,se:1.2,sp:1};
+const palette=Array.from({length:24},(_,i)=>"hsl("+(181+i*5)+", 92%, "+(65+i%4*4)+"%)");
+let width,height,cols,rows,buckets,background,mode="attract",pointer=null,last=0;
+for(const id of Object.keys(settings)){
+  document.getElementById(id).oninput=e=>{
+    settings[id]=Number(e.target.value);document.getElementById(id+"Value").value=settings[id].toFixed(1);
+  };
+}
+for(const button of document.querySelectorAll("[data-mode]"))button.onclick=()=>{
+  mode=button.dataset.mode;
+  for(const other of document.querySelectorAll("[data-mode]"))other.setAttribute("aria-pressed",other===button);
+};
+function wrap(value,limit){return (value%limit+limit)%limit;}
+function resize(){
+  const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);
+  if(width)for(const bird of birds){bird.x*=w/width;bird.y*=h/height;}
+  width=w;height=h;
+  cols=Math.max(1,Math.floor(width/bucketSize));rows=Math.max(1,Math.floor(height/bucketSize));
+  buckets=Array.from({length:cols*rows},()=>[]);
+  const d=Math.min(devicePixelRatio||1,2);canvas.width=width*d;canvas.height=height*d;ctx.setTransform(d,0,0,d,0,0);
+  background=ctx.createRadialGradient(width*.54,height*.46,0,width*.54,height*.46,Math.max(width*.68,height*.8));
+  background.addColorStop(0,"rgba(18,34,56,.22)");background.addColorStop(1,"rgba(5,10,21,.25)");
+  ctx.fillStyle="#0b1425";ctx.fillRect(0,0,width,height);
+}
+function init(){
+  for(let i=0;i<count;i++){
+    const group=i%5, angle=group*tau/5, orbit=Math.random()*tau, radius=Math.sqrt(Math.random());
+    const heading=angle+1.35+(Math.random()-.5)*.8,speed=1.5+Math.random()*1.8;
+    birds.push({x:wrap(width*(.5+.25*Math.cos(angle)+.22*radius*Math.cos(orbit)),width),
+      y:wrap(height*(.52+.25*Math.sin(angle)+.23*radius*Math.sin(orbit)),height),
+      vx:speed*Math.cos(heading),vy:speed*Math.sin(heading),ax:0,ay:0});
+  }
+}
+function update(dt){
+  for(const bucket of buckets)bucket.length=0;
+  const bw=width/cols,bh=height/rows;
+  for(const bird of birds)buckets[Math.floor(bird.y/bh)*cols+Math.floor(bird.x/bw)].push(bird);
+  for(const bird of birds){
+    const ix=Math.floor(bird.x/bw),iy=Math.floor(bird.y/bh);
+    let px=0,py=0,vx=0,vy=0,sx=0,sy=0,n=0;
+    for(let oy=0;oy<Math.min(3,rows);oy++)for(let ox=0;ox<Math.min(3,cols);ox++){
+      const bucket=buckets[wrap(iy+oy-1,rows)*cols+wrap(ix+ox-1,cols)];
+      for(const neighbor of bucket){
+        if(neighbor===bird)continue;
+        let dx=neighbor.x-bird.x,dy=neighbor.y-bird.y;
+        if(Math.abs(dx)>width/2)dx-=Math.sign(dx)*width;
+        if(Math.abs(dy)>height/2)dy-=Math.sign(dy)*height;
+        const d2=dx*dx+dy*dy;
+        if(d2>3200)continue;
+        px+=dx;py+=dy;vx+=neighbor.vx;vy+=neighbor.vy;n++;
+        if(d2<420){sx-=dx/(d2+10);sy-=dy/(d2+10);}
+      }
+    }
+    bird.ax=settings.se*sx*.94;bird.ay=settings.se*sy*.94;
+    if(n){
+      bird.ax+=px/n*.0048*settings.co+(vx/n-bird.vx)*.075;
+      bird.ay+=py/n*.0048*settings.co+(vy/n-bird.vy)*.075;
+    }
+    if(pointer){
+      const dx=pointer.x-bird.x,dy=pointer.y-bird.y,d=Math.hypot(dx,dy),r=mode==="repel"?170:250;
+      const force=Math.max(0,1-d/r)*(mode==="repel"?-.58:.23);
+      bird.ax+=dx/(d||1)*force;bird.ay+=dy/(d||1)*force;
+    }
+  }
+  for(const bird of birds){
+    bird.vx+=Math.max(-.45,Math.min(.45,bird.ax))*dt;bird.vy+=Math.max(-.45,Math.min(.45,bird.ay))*dt;
+    const speed=Math.hypot(bird.vx,bird.vy), cap=Math.max(1.3*settings.sp,Math.min(3.9*settings.sp,speed));
+    if(speed){bird.vx*=cap/speed;bird.vy*=cap/speed;}else bird.vx=cap;
+    bird.x=wrap(bird.x+bird.vx*dt,width);bird.y=wrap(bird.y+bird.vy*dt,height);
+  }
+}
+function draw(now){
+  const dt=Math.min(2,(now-(last||now-16.7))/16.7);last=now;
+  update(dt);
+  ctx.fillStyle=background;ctx.fillRect(0,0,width,height);
+  ctx.globalCompositeOperation="lighter";
+  for(const {x,y,vx,vy} of birds){
+    const speed=Math.hypot(vx,vy),ux=vx/speed,uy=vy/speed;
+    const hue=Math.floor((Math.atan2(vy,vx)+Math.PI)/tau*23);
+    ctx.fillStyle=palette[hue];ctx.globalAlpha=.66+Math.min(.28,speed*.045);
+    ctx.beginPath();ctx.moveTo(x+ux*(4+speed*.54),y+uy*(4+speed*.54));
+    ctx.lineTo(x-ux*3-uy*2,y-uy*3+ux*2);ctx.lineTo(x-ux*1.1,y-uy*1.1);
+    ctx.lineTo(x-ux*3+uy*2,y-uy*3-ux*2);ctx.closePath();ctx.fill();
+  }
+  ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
+  if(pointer){
+    ctx.strokeStyle=mode==="repel"?"#ff8d9eb0":"#8beaffb0";ctx.lineWidth=1;
+    ctx.beginPath();ctx.arc(pointer.x,pointer.y,12+3*Math.sin(now/180),0,tau);ctx.stroke();
+  }
+  requestAnimationFrame(draw);
+}
+canvas.onpointermove=e=>{pointer={x:e.offsetX,y:e.offsetY};};
+canvas.onpointerdown=e=>{pointer={x:e.offsetX,y:e.offsetY};};
+canvas.onpointerleave=canvas.onpointercancel=()=>{pointer=null;};
+canvas.onpointerup=e=>{if(e.pointerType!=="mouse")pointer=null;};
+resize();init();new ResizeObserver(resize).observe(canvas);requestAnimationFrame(draw);
+
+</script>
+</body>
+</html>

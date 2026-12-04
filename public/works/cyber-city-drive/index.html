@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Afterglow Drive</title><style>
+*{box-sizing:border-box}html,body{margin:0;width:100vw;height:100vh;overflow:hidden}body{background:#0b1017;color:#f4f1e9;font:14px Arial,sans-serif;--accent:#ffa48a}canvas{display:block;width:100%;height:100%;touch-action:none}header{position:absolute;left:4vw;top:4vh;pointer-events:none;text-shadow:0 2px 16px #070911}small,.mono,label,button,select{font:11px/1.4 Consolas,monospace;letter-spacing:.085em}small{color:var(--accent)}h1{font-size:clamp(28px,4.5vw,74px);line-height:.95;letter-spacing:-.065em;margin:10px 0}p{color:#c6cbd1;margin:0;font-size:13px}aside{position:absolute;right:4vw;top:5vh;color:var(--accent);white-space:pre;text-align:right}footer{position:absolute;bottom:3vh;left:50%;transform:translateX(-50%);width:max-content;max-width:96vw;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 20px;padding:12px 18px;background:#10141deb;border:1px solid #ffffff32;border-radius:8px;box-shadow:0 8px 30px #0005}label{display:flex;align-items:center;gap:8px}input{width:85px;accent-color:var(--accent)}button,select{background:#242933;color:#fff;border:1px solid #ffffff38;border-radius:4px;padding:7px 9px;cursor:pointer}button:active,button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}@media(max-width:600px){aside{top:2vh;font-size:9px}header{top:6vh}footer{gap:6px;padding:8px}input{width:57px}}
+</style></head><body><canvas id="view" aria-label="Afterglow Drive"></canvas><header><small>NIGHT HIGHWAY   /   ARCADE</small><h1>Afterglow Drive</h1><p>Steer with ← → or pointer. Hold Space for turbo.</p></header><aside class="mono" id="status"></aside><footer><button id="boost">Hold for turbo ↑</button></footer><script>
+'use strict';
+const el=id=>document.getElementById(id),canvas=el('view'),g=canvas.getContext('2d'),statusEl=el('status'),tau=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let W=0,H=0,t=0,prev=0;
+function size(){W=innerWidth;H=innerHeight;let d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0)}
+function line(x,y,u,v,c,w=1){g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+function disc(x,y,r,c){g.beginPath();g.arc(x,y,r,0,tau);g.fillStyle=c;g.fill()}
+function poly(points,c){g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=c;g.fill()}
+function grad(y,z,colors){let a=g.createLinearGradient(0,y,0,z);colors.forEach((c,i)=>a.addColorStop(i/(colors.length-1),c));return a}
+size();
+
+let steer=0,target=0,dist=0,speed=168,keys=new Set(),boost=false;
+onkeydown=e=>{if(['Space','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();keys.add(e.code)}};onkeyup=e=>keys.delete(e.code);onblur=()=>{keys.clear();boost=false};canvas.onpointermove=canvas.onpointerdown=e=>target=clamp(e.clientX/W*2-1,-1,1);el('boost').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);boost=true};el('boost').onlostpointercapture=()=>boost=false;
+function draw(dt){speed+=((boost||keys.has('Space')?312:168)-speed)*dt*3;dist+=dt*speed/190;if(keys.has('ArrowLeft')||keys.has('ArrowRight'))target=clamp(target+dt*2*(Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft'))),-1,1);steer+=(target-steer)*(1-Math.exp(-7*dt));let h=H*.49,c=W*(.5-.03*steer);g.fillStyle=grad(0,h,['#100f37','#55255d','#fa856f']);g.fillRect(0,0,W,H);for(let i=0;i<100;i++)disc((i*937.3)%W,(i*i*17.2)%(h*.7),i%3===0?1:.55,'#ffdcdf');
+let r=Math.min(W*.18,H*.183),sy=h-r*.8;g.save();g.beginPath();g.arc(c,sy,r,0,tau);g.clip();g.fillStyle=grad(sy-r,sy+r,['#ffed9d','#ffb46e','#ff487c']);for(let k=0;k<24;k++){let y=sy-r+2*r*k/24;g.fillRect(c-r,y,2*r,2*r/24*(k<11?1.06:1-(k-10)*.045))}g.restore();
+for(let layer=0;layer<2;layer++)for(let j=-28;j<29;j++){let q=Math.abs(j),width=W/(36+layer*9),x=c+j*width-steer*layer*10,height=H*(.02+Math.abs(Math.sin(j*42+layer*7))*.23)*Math.min(1,q/8);g.fillStyle=layer?'#201a3b':'#513453';g.fillRect(x,h-height,width*.86,height);if(layer)for(let y=h-height+5;y<h;y+=8)line(x+3,y,x+width*.5,y,'#e6809966',1)}
+g.fillStyle=grad(h,H,['#74345e','#261633','#111326']);g.fillRect(0,h,W,H-h);
+function pt(x,z){return [c+(x-steer*.43)*W*.72/z,h+H*.56/z]}
+for(let j=-24;j<=24;j++)line(...pt(j*.4,120),...pt(j*.4,.75),'#ef51bf77');for(let j=1;j<75;j++){let z=j-dist%1;line(0,pt(0,z)[1],W,pt(0,z)[1],'#ed52a986')}
+poly([pt(-1,180),pt(1,180),pt(1,.6),pt(-1,.6)],grad(h,H,['#65394b','#221e38','#101625']));for(let j of [-1,1]){g.shadowColor='#ff49ae';g.shadowBlur=10;line(...pt(j,160),...pt(j,.6),'#ff7fc2',3);g.shadowBlur=0}
+for(let k=1;k<40;k++){let z=k-dist%1;if(z<.65)continue;for(let j of [-.34,.34])poly([pt(j-.009,z),pt(j+.009,z),pt(j+.009,z+.45),pt(j-.009,z+.45)],'#ffd6ad')}
+for(let k=24;k>=1;k--){let z=k*1.6-dist%1.6;if(z<.7)continue;for(let j of [-1,1]){let [x,y]=pt(j*1.15,z),len=H*.35/z;line(x,y,x,y-len,'#35243a',Math.max(1,5/z));line(x,y-len,x-j*len*.24,y-len*.96,'#ffcf96',Math.max(1,6/z))}}
+statusEl.textContent=Math.round(speed)+'  KM/H'}
+function frame(now){if(W!==innerWidth||H!==innerHeight)size();let dt=Math.min(.035,(now-prev)/1000)||.016;prev=now;t+=dt;draw(dt);requestAnimationFrame(frame)}frame(performance.now());
+</script></body></html>

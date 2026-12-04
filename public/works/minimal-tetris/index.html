@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Block Stacker</title>
+<style>
+*{box-sizing:border-box}html,body{width:100vw;height:100vh;margin:0;overflow:hidden}body{font:14px system-ui,sans-serif;color:var(--ink,#e6eeff);background:var(--bg,#090d17);color-scheme:dark}canvas{display:block;touch-action:none}button,input{font:inherit}button{cursor:pointer;color:inherit;background:#ffffff0b;border:1px solid #ffffff29;border-radius:8px;padding:8px 11px;touch-action:manipulation}button:hover,button[aria-pressed=true]{background:#ffffff24;border-color:var(--accent,#fff)}button:focus-visible,input:focus-visible{outline:2px solid var(--accent,#fff);outline-offset:2px}input[type=range]{width:100%;accent-color:var(--accent,#fff);margin:4px 0}h1,p{margin:0}.eyebrow{font:11px ui-monospace,monospace;letter-spacing:.19em;text-transform:uppercase;color:var(--accent,#a6c9fa)}.muted{color:#a4afc2;font-size:12px}.mono{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+
+:root{--bg:#111420;--accent:#ffcb69}body{background:radial-gradient(ellipse at 47% 42%,#242c42,#0b0e19 75%);display:grid;place-items:center;padding:9px}.arcade{width:min(720px,100%);height:min(668px,100%);min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px}header{display:flex;justify-content:space-between;align-items:end;gap:8px}h1{font-size:clamp(22px,5vw,47px);letter-spacing:-.06em;line-height:1.02;margin-top:3px}main{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px}.stage{min-width:0;min-height:0;display:grid;place-items:center;border:1px solid #a4afce30;border-radius:16px;background:#0b1020aa;position:relative;overflow:hidden}#board{max-width:100%;max-height:100%;outline:1px solid #ffffff21;box-shadow:0 0 34px #5964ff22}aside{display:flex;flex-direction:column;gap:9px;min-height:0;overflow:auto}.card{background:#171e30;border:1px solid #ffffff20;border-radius:10px;padding:9px 12px;display:grid;gap:3px}.card strong{font-size:19px;font-variant-numeric:tabular-nums}#preview{width:100%;height:66px}.controls{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.controls button{font-size:12px;font-weight:650;touch-action:none}.notice{position:absolute;text-align:center;background:#151a2bf0;border:1px solid #a1aff055;padding:16px;border-radius:12px}.notice[hidden]{display:none}@media(max-width:550px){main{grid-template-columns:minmax(0,1fr) 88px;gap:6px}.card{padding:6px}.card strong{font-size:16px}aside{gap:5px}#preview{height:46px}.hint{display:none}.controls button{padding:6px 1px}}@media(max-height:480px){.arcade{gap:5px}aside{gap:4px}.card{padding:3px 8px}#preview{height:41px}.controls button{padding:4px}}
+
+</style>
+</head>
+<body>
+
+<div class="arcade"><header><div><p class="eyebrow">Falling-block arcade</p><h1>Block Stacker</h1></div><p class="hint muted">← → Move · ↓ Soft drop · ↑ Rotate · Space Drop</p></header>
+<main><div class="stage" id="stage"><canvas id="board" aria-label="Block stacking playfield"></canvas><div class="notice" id="notice" hidden><strong id="message"></strong></div></div><aside aria-label="Game statistics"><div class="card"><span class="eyebrow">Next</span><canvas id="preview" aria-label="Next piece"></canvas></div><div class="card"><span class="eyebrow">Score</span><strong id="score">0</strong></div><div class="card"><span class="eyebrow">Level</span><strong id="level">1</strong></div><div class="card"><span class="eyebrow">Lines</span><strong id="lines">0</strong></div><button id="pause">Pause</button><button id="restart">Restart</button></aside></main>
+<div class="controls" aria-label="Touch controls"><button data-action="left">← Left</button><button data-action="right">Right →</button><button data-action="rotate">↻ Rotate</button><button data-action="down">↓ Soft</button><button data-action="drop">⇊ Drop</button></div></div>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id), board=$("board"), preview=$("preview"), stage=$("stage");
+const ctx=board.getContext("2d"), nextCtx=preview.getContext("2d");
+const shapes={
+  I:[[0,1,0,0],[0,1,0,0],[0,1,0,0],[0,1,0,0]],O:[[1,1],[1,1]],
+  T:[[0,1,0],[1,1,1],[0,0,0]],S:[[0,1,1],[1,1,0],[0,0,0]],Z:[[1,1,0],[0,1,1],[0,0,0]],
+  J:[[1,0,0],[1,1,1],[0,0,0]],L:[[0,0,1],[1,1,1],[0,0,0]]
+};
+const colors={I:"#62e8fa",O:"#ffe174",T:"#c297ff",S:"#69eca5",Z:"#ff738a",J:"#729aff",L:"#ffab67"};
+let grid,bag,piece,next,score,lines,level,paused,over,fall,lock,last=0,size=1,dirty=true;
+const cols=10,rows=20;
+const row=()=>Array(cols).fill("");
+function take(){
+  if(!bag.length){
+    bag=Object.keys(shapes);
+    for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}
+  }
+  return bag.pop();
+}
+function spawn(){
+  const type=next;next=take();const matrix=shapes[type];
+  piece={type,matrix,x:Math.floor((cols-matrix.length)/2),y:0};fall=0;lock=0;
+  over=collision(piece.matrix,piece.x,piece.y);dirty=true;
+}
+function sync(){
+  $("score").textContent=score;$("level").textContent=level;$("lines").textContent=lines;
+  $("pause").textContent=paused?"Resume":"Pause";$("pause").disabled=over;
+  $("notice").hidden=!paused&&!over;$("message").textContent=over?"Game over · Restart to play":"Paused";
+}
+function reset(){
+  grid=Array.from({length:rows},row);bag=[];next=take();
+  score=lines=0;level=1;paused=over=false;spawn();sync();
+}
+function cells(matrix,fn){
+  for(let y=0;y<matrix.length;y++)for(let x=0;x<matrix[y].length;x++)if(matrix[y][x]&&fn(x,y))return true;
+  return false;
+}
+function collision(matrix,x,y){
+  return cells(matrix,(dx,dy)=>x+dx<0||x+dx>=cols||y+dy>=rows||(y+dy>=0&&Boolean(grid[y+dy][x+dx])));
+}
+function place(){
+  if(cells(piece.matrix,(_x,y)=>piece.y+y<0)){over=true;sync();return;}
+  cells(piece.matrix,(x,y)=>{grid[piece.y+y][piece.x+x]=piece.type;});
+  const remaining=grid.filter(line=>line.some(cell=>!cell));
+  const cleared=rows-remaining.length;
+  if(cleared){
+    grid=[...Array.from({length:cleared},row),...remaining];
+    score+=[0,100,300,500,800][cleared]*level;lines+=cleared;level=1+Math.floor(lines/10);
+  }
+  spawn();sync();
+}
+function move(dx,dy){
+  if(collision(piece.matrix,piece.x+dx,piece.y+dy))return false;
+  piece.x+=dx;piece.y+=dy;dirty=true;return true;
+}
+function landing(){
+  let y=piece.y;
+  while(!collision(piece.matrix,piece.x,y+1))y++;
+  return y;
+}
+function action(name){
+  if(paused||over)return;
+  if(name==="left")move(-1,0);
+  if(name==="right")move(1,0);
+  if(name==="down"&&move(0,1)){score++;fall=0;lock=0;sync();}
+  if(name==="drop"){const y=landing();score+=(y-piece.y)*2;piece.y=y;place();}
+  if(name==="rotate"&&piece.type!=="O"){
+    const m=piece.matrix, rotated=m.map((line,y)=>line.map((_,x)=>m[m.length-1-x][y]));
+    for(const [x,y] of [[0,0],[-1,0],[1,0],[-2,0],[2,0],[0,-1],[0,-2]]){
+      if(!collision(rotated,piece.x+x,piece.y+y)){
+        piece.matrix=rotated;piece.x+=x;piece.y+=y;dirty=true;break;
+      }
+    }
+  }
+}
+function block(context,x,y,s,type,ghost=false){
+  const margin=Math.max(.5,s*.065);
+  context.beginPath();context.roundRect(x+margin,y+margin,s-2*margin,s-2*margin,s*.15);
+  context.fillStyle=colors[type];context.strokeStyle=colors[type];
+  if(ghost){context.globalAlpha=.35;context.lineWidth=1.4;context.stroke();context.globalAlpha=1;return;}
+  context.fill();context.fillStyle="#ffffff53";context.fillRect(x+s*.23,y+s*.18,s*.54,Math.max(1,s*.055));
+}
+function render(){
+  const w=size*cols,h=size*rows;
+  ctx.fillStyle="#10182a";ctx.fillRect(0,0,w,h);ctx.beginPath();ctx.strokeStyle="#25314a";ctx.lineWidth=.6;
+  for(let x=1;x<cols;x++){ctx.moveTo(x*size,0);ctx.lineTo(x*size,h);}
+  for(let y=1;y<rows;y++){ctx.moveTo(0,y*size);ctx.lineTo(w,y*size);}ctx.stroke();
+  grid.forEach((line,y)=>line.forEach((type,x)=>{if(type)block(ctx,x*size,y*size,size,type);}));
+  if(!over){
+    const ghost=landing();
+    cells(piece.matrix,(x,y)=>{block(ctx,(piece.x+x)*size,(ghost+y)*size,size,piece.type,true);});
+    cells(piece.matrix,(x,y)=>{block(ctx,(piece.x+x)*size,(piece.y+y)*size,size,piece.type);});
+  }
+  const pw=preview.clientWidth,ph=preview.clientHeight,m=shapes[next],coords=[];
+  cells(m,(x,y)=>{coords.push([x,y]);});
+  const xs=coords.map(([x])=>x),ys=coords.map(([,y])=>y);
+  const s=Math.min(pw/4.5,ph/4.5,18);
+  const ox=pw/2-(Math.min(...xs)+Math.max(...xs)+1)*s/2, oy=ph/2-(Math.min(...ys)+Math.max(...ys)+1)*s/2;
+  nextCtx.clearRect(0,0,pw,ph);for(const [x,y] of coords)block(nextCtx,ox+x*s,oy+y*s,s,next);
+}
+function resize(){
+  size=Math.max(.1,Math.min((stage.clientWidth-4)/cols,(stage.clientHeight-4)/rows));
+  const d=Math.min(devicePixelRatio||1,2);
+  board.style.width=size*cols+"px";board.style.height=size*rows+"px";
+  board.width=Math.round(size*cols*d);board.height=Math.round(size*rows*d);ctx.setTransform(d,0,0,d,0,0);
+  preview.width=Math.round(preview.clientWidth*d);preview.height=Math.round(preview.clientHeight*d);nextCtx.setTransform(d,0,0,d,0,0);
+  dirty=true;
+}
+function frame(now){
+  const dt=Math.min(50,now-(last||now));last=now;
+  if(!paused&&!over){
+    fall+=dt;
+    if(fall>=Math.max(90,780-(level-1)*64)){move(0,1);fall=0;}
+    if(collision(piece.matrix,piece.x,piece.y+1)){lock+=dt;if(lock>=440)place();}
+    else lock=0;
+  }
+  if(dirty){render();dirty=false;}
+  requestAnimationFrame(frame);
+}
+const keys={ArrowLeft:"left",ArrowRight:"right",ArrowDown:"down",ArrowUp:"rotate",Space:"drop"};
+window.addEventListener("keydown",e=>{
+  const name=keys[e.code];if(!name||(e.code==="Space"&&e.target instanceof HTMLButtonElement))return;
+  e.preventDefault();if(!e.repeat||["left","right","down"].includes(name))action(name);
+});
+for(const button of document.querySelectorAll("[data-action]")){
+  let delay,timer;const name=button.dataset.action;
+  const stop=()=>{clearTimeout(delay);clearInterval(timer);};
+  button.onpointerdown=e=>{
+    if(e.button!==0)return;
+    e.preventDefault();button.setPointerCapture(e.pointerId);stop();action(name);
+    if(["left","right","down"].includes(name))delay=setTimeout(()=>{timer=setInterval(()=>action(name),75);},240);
+  };
+  button.onlostpointercapture=stop;
+  button.onclick=e=>{if(e.detail===0)action(name);};
+}
+$("pause").onclick=()=>{if(!over){paused=!paused;sync();}};
+$("restart").onclick=reset;
+reset();resize();new ResizeObserver(resize).observe(stage);requestAnimationFrame(frame);
+
+</script>
+</body>
+</html>

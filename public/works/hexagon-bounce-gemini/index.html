@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>旋转六边形重力弹球 · Spinning Hexagon</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #07090f; color: #f4f4f5; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+  .hud {
+    position: fixed; left: 16px; top: 16px; padding: 7px 13px; border-radius: 999px;
+    background: rgba(15, 20, 32, 0.72); border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px); font-size: 12px; color: #e2e8f0; pointer-events: none;
+  }
+  .bar {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+    padding: 8px 12px; border-radius: 999px; max-width: calc(100% - 24px);
+    background: rgba(15, 20, 32, 0.78); border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(16px); font-size: 12px;
+  }
+  button {
+    border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.07); color: #f8fafc;
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; cursor: pointer; transition: all .15s;
+  }
+  button:hover { background: rgba(255,255,255,0.16); }
+  button.primary { background: #38bdf8; color: #050811; border-color: #38bdf8; font-weight: 600; }
+  label { display: inline-flex; align-items: center; gap: 6px; color: #94a3b8; }
+  input[type="range"] { width: 76px; accent-color: #38bdf8; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud" id="hud">⬡ 点击画布投放弹球 · 球数: 5</div>
+<div class="bar">
+  <button id="btnAdd" class="primary">+ 投球</button>
+  <button id="btnClear">重置</button>
+  <button id="btnSound">🔇 音效关</button>
+  <label>转速 <input id="spin" type="range" min="-2.5" max="2.5" step="0.1" value="0.7" /></label>
+  <label>重力 <input id="grav" type="range" min="150" max="1400" step="50" value="680" /></label>
+</div>
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const hud = document.getElementById('hud');
+  const spinEl = document.getElementById('spin');
+  const gravEl = document.getElementById('grav');
+  const btnSound = document.getElementById('btnSound');
+
+  let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function resize() {
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  let soundOn = false, audioCtx = null;
+  const scale = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3];
+  function ping(speed) {
+    if (!soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+      const now = audioCtx.currentTime;
+      osc.type = 'triangle';
+      osc.frequency.value = scale[Math.floor(Math.random() * scale.length)];
+      g.gain.setValueAtTime(Math.min(0.14, speed / 2600), now);
+      g.gain.exponentialRampToValueAtTime(0.0005, now + 0.16);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.17);
+    } catch {}
+  }
+
+  const palette = ['#38bdf8', '#fb7185', '#fbbf24', '#34d399', '#a78bfa', '#f97316'];
+  let balls = [], sparks = [], angle = 0;
+
+  function spawnBall(x, y) {
+    if (balls.length >= 28) balls.shift();
+    const color = palette[balls.length % palette.length];
+    balls.push({
+      x: x ?? w / 2 + (Math.random() - 0.5) * 90,
+      y: y ?? h / 2 - 60 + (Math.random() - 0.5) * 70,
+      vx: (Math.random() - 0.5) * 260,
+      vy: (Math.random() - 0.5) * 140,
+      r: 11 + Math.random() * 5,
+      color,
+      trail: [],
+    });
+    hud.textContent = `⬡ 点击画布投放弹球 · 球数: ${balls.length}`;
+  }
+
+  function reset() {
+    balls = []; sparks = [];
+    for (let i = 0; i < 5; i++) spawnBall();
+  }
+  reset();
+
+  document.getElementById('btnAdd').onclick = () => spawnBall();
+  document.getElementById('btnClear').onclick = reset;
+  btnSound.onclick = () => {
+    soundOn = !soundOn;
+    btnSound.textContent = soundOn ? '🔊 音效开' : '🔇 音效关';
+  };
+  canvas.addEventListener('pointerdown', e => spawnBall(e.clientX, e.clientY));
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.032, (now - last) / 1000);
+    last = now;
+
+    const cx = w * 0.5, cy = h * 0.48;
+    const hexR = Math.min(w, h) * 0.36;
+    const omega = parseFloat(spinEl.value);
+    const gravity = parseFloat(gravEl.value);
+    angle += omega * dt;
+
+    // Subtle trail clear
+    const bg = ctx.createRadialGradient(cx, cy, 40, cx, cy, Math.max(w, h) * 0.72);
+    bg.addColorStop(0, '#0f172a');
+    bg.addColorStop(1, '#05070d');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Compute rotated hexagon vertices
+    const verts = [];
+    for (let i = 0; i < 6; i++) {
+      const a = angle + (i * Math.PI) / 3;
+      verts.push({ x: cx + Math.cos(a) * hexR, y: cy + Math.sin(a) * hexR });
+    }
+
+    // Physics substeps for rock-solid wall & ball collisions
+    const sub = 4, sdt = dt / sub;
+    for (let s = 0; s < sub; s++) {
+      for (const b of balls) {
+        b.vy += gravity * sdt;
+        b.vx *= 0.9994; b.vy *= 0.9994;
+        b.x += b.vx * sdt; b.y += b.vy * sdt;
+
+        // Wall collision against each of 6 edges
+        for (let i = 0; i < 6; i++) {
+          const a = verts[i], v2 = verts[(i + 1) % 6];
+          const ex = v2.x - a.x, ey = v2.y - a.y;
+          const len = Math.hypot(ex, ey);
+          // Inward normal
+          const nx = -ey / len, ny = ex / len;
+          const dist = (b.x - a.x) * nx + (b.y - a.y) * ny;
+          if (dist < b.r) {
+            const pen = b.r - dist;
+            b.x += nx * pen; b.y += ny * pen;
+            // Wall tangential velocity from rotation
+            const rx = b.x - cx, ry = b.y - cy;
+            const wvx = -omega * ry, wvy = omega * rx;
+            const rvx = b.vx - wvx, rvy = b.vy - wvy;
+            const vn = rvx * nx + rvy * ny;
+            if (vn < 0) {
+              const e = 0.86;
+              b.vx -= (1 + e) * vn * nx;
+              b.vy -= (1 + e) * vn * ny;
+              // Add slight spin friction
+              b.vx += (wvx - b.vx) * 0.04;
+              b.vy += (wvy - b.vy) * 0.04;
+              if (Math.abs(vn) > 130) {
+                ping(Math.abs(vn));
+                for (let k = 0; k < 5; k++) {
+                  sparks.push({
+                    x: b.x - nx * b.r, y: b.y - ny * b.r,
+                    vx: (nx + (Math.random() - 0.5) * 1.4) * (90 + Math.random() * 140),
+                    vy: (ny + (Math.random() - 0.5) * 1.4) * (90 + Math.random() * 140),
+                    life: 1, color: b.color
+                  });
+                }
+              }
+            }
+          }
+        }
+      }
+
+      // Ball-to-ball elastic collisions
+      for (let i = 0; i < balls.length; i++) {
+        for (let j = i + 1; j < balls.length; j++) {
+          const a = balls[i], b = balls[j];
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const d = Math.hypot(dx, dy);
+          const minD = a.r + b.r;
+          if (d > 0 && d < minD) {
+            const nx = dx / d, ny = dy / d;
+            const ov = (minD - d) * 0.5;
+            a.x -= nx * ov; a.y -= ny * ov;
+            b.x += nx * ov; b.y += ny * ov;
+            const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+            const vn = rvx * nx + rvy * ny;
+            if (vn < 0) {
+              const imp = -0.92 * vn;
+              a.vx -= imp * nx; a.vy -= imp * ny;
+              b.vx += imp * nx; b.vy += imp * ny;
+            }
+          }
+        }
+      }
+    }
+
+    // Draw outer glowing hexagon
+    ctx.save();
+    ctx.beginPath();
+    verts.forEach((v, i) => (i === 0 ? ctx.moveTo(v.x, v.y) : ctx.lineTo(v.x, v.y)));
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.45)';
+    ctx.fill();
+    ctx.shadowColor = '#38bdf8';
+    ctx.shadowBlur = 22;
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = 'rgba(125, 211, 252, 0.9)';
+    ctx.stroke();
+    ctx.restore();
+
+    // Draw corner rivets
+    for (const v of verts) {
+      ctx.beginPath(); ctx.arc(v.x, v.y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#e0f2fe'; ctx.fill();
+    }
+
+    // Update & draw trails + balls
+    for (const b of balls) {
+      b.trail.push({ x: b.x, y: b.y });
+      if (b.trail.length > 22) b.trail.shift();
+      for (let i = 1; i < b.trail.length; i++) {
+        const p0 = b.trail[i - 1], p1 = b.trail[i];
+        ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y);
+        ctx.strokeStyle = b.color;
+        ctx.globalAlpha = (i / b.trail.length) * 0.42;
+        ctx.lineWidth = b.r * (i / b.trail.length) * 1.1;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      const g = ctx.createRadialGradient(b.x - b.r * 0.3, b.y - b.r * 0.3, 2, b.x, b.y, b.r);
+      g.addColorStop(0, '#ffffff');
+      g.addColorStop(0.35, b.color);
+      g.addColorStop(1, '#0f172a');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Sparks
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const sp = sparks[i];
+      sp.x += sp.vx * dt; sp.y += sp.vy * dt; sp.life -= dt * 2.4;
+      if (sp.life <= 0) { sparks.splice(i, 1); continue; }
+      ctx.globalAlpha = sp.life;
+      ctx.fillStyle = sp.color;
+      ctx.beginPath(); ctx.arc(sp.x, sp.y, 2.2, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

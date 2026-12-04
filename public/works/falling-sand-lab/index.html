@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>元素落沙物理沙盒 · Falling Sand Lab</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0c0d12; color: #f4f4f5; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; }
+  canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; touch-action: none; cursor: crosshair; }
+  .bar {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;
+    padding: 8px 12px; border-radius: 999px; max-width: calc(100% - 20px);
+    background: rgba(16, 18, 26, 0.82); border: 1px solid rgba(255,255,255,0.14);
+    backdrop-filter: blur(14px);
+  }
+  button {
+    border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06); color: #e4e4e7;
+    padding: 5px 11px; border-radius: 999px; font-size: 12px; cursor: pointer; transition: all .14s;
+  }
+  button:hover { background: rgba(255,255,255,0.16); }
+  button.active { background: #fff; color: #09090b; border-color: #fff; font-weight: 600; }
+  .hud {
+    position: fixed; left: 16px; top: 16px; padding: 7px 13px; border-radius: 999px;
+    background: rgba(16, 18, 26, 0.72); border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px); font-size: 12px; color: #e4e4e7; pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">⏳ 拖动涂抹元素 · 沙/水/火/木/酸实时化学反应</div>
+<div class="bar" id="bar">
+  <button class="active" data-m="1">🏜️ 沙子</button>
+  <button data-m="2">💧 水流</button>
+  <button data-m="3">🔥 火焰</button>
+  <button data-m="4">🪵 木块</button>
+  <button data-m="5">🪨 岩石</button>
+  <button data-m="6">🧪 强酸</button>
+  <button data-m="0">橡皮</button>
+  <button id="btnClear">清空</button>
+</div>
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const GW = 240, GH = 135;
+  canvas.width = GW; canvas.height = GH;
+
+  // Materials: 0 empty, 1 sand, 2 water, 3 fire, 4 wood, 5 stone, 6 acid, 7 smoke
+  const grid = new Uint8Array(GW * GH);
+  const tint = new Uint8Array(GW * GH);
+  const img = ctx.createImageData(GW, GH);
+  const buf = new Uint32Array(img.data.buffer);
+
+  const baseRGB = [
+    [12, 13, 18],     // 0 empty
+    [235, 192, 95],   // 1 sand
+    [56, 178, 248],   // 2 water
+    [255, 110, 36],   // 3 fire
+    [146, 92, 52],    // 4 wood
+    [118, 126, 142],  // 5 stone
+    [132, 245, 76],   // 6 acid
+    [95, 102, 115],   // 7 smoke
+  ];
+
+  const idx = (x, y) => y * GW + x;
+  const inB = (x, y) => x >= 0 && x < GW && y >= 0 && y < GH;
+  function setCell(x, y, m) {
+    if (!inB(x, y)) return;
+    const i = idx(x, y);
+    grid[i] = m;
+    tint[i] = Math.floor(Math.random() * 28);
+  }
+
+  // Seed an eye-catching miniature hourglass / waterfall / campfire scene on startup
+  function seedScene() {
+    grid.fill(0);
+    // Stone bowl & shelves
+    for (let x = 42; x <= 96; x++) setCell(x, 78 + Math.floor((x - 69) ** 2 / 140), 5);
+    for (let x = 142; x <= 198; x++) setCell(x, 72 + Math.floor((x - 170) ** 2 / 140), 5);
+    // Wooden bridge in middle
+    for (let x = 102; x <= 138; x++) { setCell(x, 94, 4); setCell(x, 95, 4); }
+    // Pour initial sand, water, and glowing fire embers
+    for (let y = 18; y < 56; y++) {
+      for (let x = 58; x < 82; x++) if (Math.random() < 0.72) setCell(x, y, 1);
+      for (let x = 158; x < 182; x++) if (Math.random() < 0.68) setCell(x, y, 2);
+    }
+    for (let x = 112; x <= 128; x++) setCell(x, 92, 3);
+  }
+  seedScene();
+
+  let curMat = 1, drawing = false, px = 0, py = 0;
+  document.getElementById('bar').addEventListener('click', e => {
+    const b = e.target.closest('button[data-m]');
+    if (!b) return;
+    curMat = +b.dataset.m;
+    document.querySelectorAll('button[data-m]').forEach(x => x.classList.toggle('active', x === b));
+  });
+  document.getElementById('btnClear').onclick = () => grid.fill(0);
+
+  function toGrid(e) {
+    const r = canvas.getBoundingClientRect();
+    px = Math.floor(((e.clientX - r.left) / r.width) * GW);
+    py = Math.floor(((e.clientY - r.top) / r.height) * GH);
+  }
+  canvas.addEventListener('pointerdown', e => { drawing = true; toGrid(e); canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => { if (drawing) toGrid(e); });
+  canvas.addEventListener('pointerup', () => { drawing = false; });
+
+  function paint() {
+    if (!drawing) return;
+    const rad = curMat === 0 ? 6 : 4;
+    for (let dy = -rad; dy <= rad; dy++) {
+      for (let dx = -rad; dx <= rad; dx++) {
+        if (dx * dx + dy * dy <= rad * rad && (curMat === 0 || curMat >= 4 || Math.random() < 0.65)) {
+          setCell(px + dx, py + dy, curMat);
+        }
+      }
+    }
+  }
+
+  function swap(a, b) {
+    const gm = grid[a], gt = tint[a];
+    grid[a] = grid[b]; tint[a] = tint[b];
+    grid[b] = gm; tint[b] = gt;
+  }
+
+  let tick = 0;
+  function step() {
+    tick++;
+    paint();
+    // Gentle continuous sand & water fountains for first 120 frames
+    if (tick < 90) {
+      setCell(69 + Math.floor(Math.random() * 5 - 2), 16, 1);
+      setCell(170 + Math.floor(Math.random() * 5 - 2), 16, 2);
+    }
+
+    const dir = tick % 2 === 0 ? 1 : -1;
+    for (let y = GH - 2; y >= 1; y--) {
+      for (let k = 1; k < GW - 1; k++) {
+        const x = dir > 0 ? k : GW - 1 - k;
+        const i = idx(x, y);
+        const m = grid[i];
+        if (m === 0 || m === 4 || m === 5) continue;
+
+        if (m === 1) { // Sand
+          const down = idx(x, y + 1);
+          if (grid[down] === 0 || grid[down] === 2) { swap(i, down); continue; }
+          const dl = idx(x - dir, y + 1), dr = idx(x + dir, y + 1);
+          if (grid[dl] === 0 || grid[dl] === 2) swap(i, dl);
+          else if (grid[dr] === 0 || grid[dr] === 2) swap(i, dr);
+        } else if (m === 2) { // Water
+          const down = idx(x, y + 1);
+          if (grid[down] === 0) { swap(i, down); continue; }
+          const dl = idx(x - dir, y + 1), dr = idx(x + dir, y + 1);
+          if (grid[dl] === 0) { swap(i, dl); continue; }
+          if (grid[dr] === 0) { swap(i, dr); continue; }
+          const sl = idx(x - dir, y), sr = idx(x + dir, y);
+          if (grid[sl] === 0) swap(i, sl);
+          else if (grid[sr] === 0) swap(i, sr);
+        } else if (m === 3) { // Fire
+          if (Math.random() < 0.08) { grid[i] = Math.random() < 0.35 ? 7 : 0; continue; }
+          const up = idx(x + Math.floor(Math.random() * 3 - 1), y - 1);
+          if (grid[up] === 0) swap(i, up);
+          // Ignite adjacent wood or extinguish on water
+          for (const [nx, ny] of [[x+1,y],[x-1,y],[x,y+1],[x,y-1]]) {
+            const ni = idx(nx, ny);
+            if (grid[ni] === 4 && Math.random() < 0.07) grid[ni] = 3;
+            else if (grid[ni] === 2) { grid[i] = 7; }
+          }
+        } else if (m === 6) { // Acid
+          const down = idx(x, y + 1);
+          if (grid[down] === 0) { swap(i, down); continue; }
+          if (grid[down] !== 6 && grid[down] !== 5 && Math.random() < 0.2) { grid[down] = 0; grid[i] = 0; continue; }
+          const sl = idx(x - dir, y), sr = idx(x + dir, y);
+          if (grid[sl] === 0) swap(i, sl);
+          else if (grid[sr] === 0) swap(i, sr);
+        } else if (m === 7) { // Smoke
+          if (Math.random() < 0.05) { grid[i] = 0; continue; }
+          const up = idx(x + Math.floor(Math.random() * 3 - 1), y - 1);
+          if (grid[up] === 0) swap(i, up);
+        }
+      }
+    }
+
+    for (let i = 0; i < grid.length; i++) {
+      const m = grid[i];
+      const [r0, g0, b0] = baseRGB[m];
+      const t = m === 0 ? 0 : (m === 3 ? Math.floor(Math.random() * 70) : tint[i] - 14);
+      const r = Math.max(0, Math.min(255, r0 + t));
+      const g = Math.max(0, Math.min(255, g0 + (m === 3 ? t : t * 0.7)));
+      const b = Math.max(0, Math.min(255, b0 + t * 0.4));
+      buf[i] = (255 << 24) | (b << 16) | (g << 8) | r;
+    }
+    ctx.putImageData(img, 0, 0);
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>

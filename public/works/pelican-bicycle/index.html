@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鹈鹕骑车 3D · 跨海大桥环拍展示</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --card-border: #e5e5e7;
+      --border: #e5e5e7;
+      --foreground: #111113;
+      --muted-foreground: #64646c;
+      --primary: #111113;
+      --primary-foreground: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a0a0b;
+        --card: #131316;
+        --card-border: #232329;
+        --border: #27272e;
+        --foreground: #f4f4f5;
+        --muted-foreground: #a1a1aa;
+        --primary: #f4f4f5;
+        --primary-foreground: #0a0a0b;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      padding: 10px 12px 12px;
+      gap: 10px;
+    }
+    #stageWrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #glCanvas { cursor: grab; }
+    #glCanvas:active { cursor: grabbing; }
+    #hudCanvas {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+    }
+    .ctrl-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ctrl-speed {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .ctrl-speed label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted-foreground);
+      white-space: nowrap;
+    }
+    #speedSlider {
+      width: 88px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    #speedReadout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      color: var(--foreground);
+      width: 44px;
+      text-align: right;
+    }
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      font-size: 12px;
+      line-height: 1.25;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+    .ctrl-btn:hover { border-color: var(--primary); }
+    .ctrl-btn:active { transform: scale(0.95); }
+    .ctrl-btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .ctrl-btn-primary:hover { opacity: 0.92; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 3D Interactive Cinema Stage -->
+    <div id="stageWrap">
+      <canvas id="glCanvas"></canvas>
+      <canvas id="hudCanvas"></canvas>
+    </div>
+
+    <!-- Single Compact Control Row -->
+    <div class="ctrl-bar">
+      <div class="ctrl-group">
+        <button id="btnPlay" class="ctrl-btn ctrl-btn-primary" title="播放 / 暂停 (P)">
+          <span id="playIcon">⏸</span><span id="playText">暂停</span>
+        </button>
+        <button id="btnJump" class="ctrl-btn" title="翘头跳跃 (Space / 轻点画面)">
+          🚲 翘头跳
+        </button>
+        <button id="btnFish" class="ctrl-btn" title="抛小鱼给鹈鹕接住 (F)">
+          🐟 喂小鱼
+        </button>
+        <button id="btnBell" class="ctrl-btn" title="按车铃 (B)">
+          🔔 响铃
+        </button>
+        <button id="btnScene" class="ctrl-btn" title="切换 5 个场景 (T)">
+          <span id="sceneLabel">🌅 黄金日落</span>
+        </button>
+      </div>
+
+      <div class="ctrl-speed">
+        <label>
+          <span>速度</span>
+          <input id="speedSlider" type="range" min="0.2" max="2.6" step="0.1" value="1.0" />
+        </label>
+        <span id="speedReadout">1.0×</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    const stageWrap = document.getElementById('stageWrap');
+    const glCanvas = document.getElementById('glCanvas');
+    const hudCanvas = document.getElementById('hudCanvas');
+    const hud = hudCanvas.getContext('2d');
+
+    const btnPlay = document.getElementById('btnPlay');
+    const playIcon = document.getElementById('playIcon');
+    const playText = document.getElementById('playText');
+    const btnJump = document.getElementById('btnJump');
+    const btnFish = document.getElementById('btnFish');
+    const btnBell = document.getElementById('btnBell');
+    const btnScene = document.getElementById('btnScene');
+    const sceneLabel = document.getElementById('sceneLabel');
+    const speedSlider = document.getElementById('speedSlider');
+    const speedReadout = document.getElementById('speedReadout');
+
+    const gl = glCanvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' });
+    if (!gl) {
+      hud.fillStyle = '#ef4444';
+      hud.font = '14px sans-serif';
+      hud.fillText('当前环境不支持 WebGL 3D 渲染', 20, 40);
+      return;
+    }
+
+    // ==================== 5 REFINED COASTAL SCENES ====================
+    const SCENES = [
+      {
+        name: '🌅 黄金日落',
+        skyTop: [0.14, 0.20, 0.40],
+        skyMid: [0.76, 0.36, 0.30],
+        skyBot: [0.96, 0.72, 0.40],
+        sunDir: [0.34, 0.20, -0.92],
+        sunColor: [1.0, 0.88, 0.56],
+        lightColor: [1.0, 0.82, 0.60],
+        ambSky: [0.54, 0.43, 0.58],
+        ambGround: [0.30, 0.22, 0.20],
+        rimColor: [1.0, 0.76, 0.42],
+        fogColor: [0.84, 0.56, 0.42],
+        seaDeep: [0.08, 0.18, 0.32],
+        seaShallow: [0.18, 0.34, 0.48],
+        roadColor: [0.22, 0.24, 0.28],
+        laneAccent: [0.68, 0.34, 0.26],
+        lineColor: [0.96, 0.78, 0.42],
+        woodColor: [0.52, 0.34, 0.23],
+        stoneColor: [0.64, 0.58, 0.54],
+        hillRock: [0.32, 0.26, 0.36],
+        hillTop: [0.24, 0.32, 0.30],
+        lampGlow: 1.0,
+        stars: 0.25,
+        aurora: 0.0,
+        mode: 'sunset'
+      },
+      {
+        name: '☀️ 清晨海风',
+        skyTop: [0.17, 0.52, 0.88],
+        skyMid: [0.48, 0.76, 0.96],
+        skyBot: [0.86, 0.94, 0.99],
+        sunDir: [0.44, 0.54, -0.72],
+        sunColor: [1.0, 0.97, 0.84],
+        lightColor: [1.0, 0.96, 0.88],
+        ambSky: [0.56, 0.74, 0.94],
+        ambGround: [0.34, 0.38, 0.36],
+        rimColor: [0.80, 0.92, 1.0],
+        fogColor: [0.74, 0.88, 0.96],
+        seaDeep: [0.06, 0.34, 0.58],
+        seaShallow: [0.12, 0.62, 0.74],
+        roadColor: [0.28, 0.31, 0.36],
+        laneAccent: [0.18, 0.54, 0.54],
+        lineColor: [0.95, 0.96, 0.98],
+        woodColor: [0.64, 0.46, 0.31],
+        stoneColor: [0.78, 0.77, 0.74],
+        hillRock: [0.42, 0.48, 0.52],
+        hillTop: [0.26, 0.52, 0.40],
+        lampGlow: 0.0,
+        stars: 0.0,
+        aurora: 0.0,
+        mode: 'morning'
+      },
+      {
+        name: '🌙 星夜灯塔',
+        skyTop: [0.03, 0.05, 0.14],
+        skyMid: [0.08, 0.14, 0.28],
+        skyBot: [0.15, 0.23, 0.40],
+        sunDir: [0.36, 0.52, -0.77],
+        sunColor: [0.90, 0.94, 1.0],
+        lightColor: [0.68, 0.80, 1.0],
+        ambSky: [0.22, 0.30, 0.52],
+        ambGround: [0.14, 0.16, 0.24],
+        rimColor: [0.58, 0.78, 1.0],
+        fogColor: [0.12, 0.18, 0.32],
+        seaDeep: [0.03, 0.08, 0.18],
+        seaShallow: [0.08, 0.17, 0.30],
+        roadColor: [0.15, 0.18, 0.23],
+        laneAccent: [0.16, 0.32, 0.42],
+        lineColor: [0.64, 0.74, 0.88],
+        woodColor: [0.30, 0.24, 0.22],
+        stoneColor: [0.40, 0.44, 0.50],
+        hillRock: [0.10, 0.14, 0.24],
+        hillTop: [0.09, 0.18, 0.22],
+        lampGlow: 1.0,
+        stars: 1.0,
+        aurora: 0.0,
+        mode: 'night'
+      },
+      {
+        name: '🌸 樱花海岸',
+        skyTop: [0.42, 0.60, 0.90],
+        skyMid: [0.94, 0.72, 0.80],
+        skyBot: [0.99, 0.88, 0.90],
+        sunDir: [0.38, 0.44, -0.81],
+        sunColor: [1.0, 0.95, 0.90],
+        lightColor: [1.0, 0.91, 0.90],
+        ambSky: [0.82, 0.70, 0.80],
+        ambGround: [0.42, 0.35, 0.38],
+        rimColor: [1.0, 0.78, 0.86],
+        fogColor: [0.93, 0.80, 0.84],
+        seaDeep: [0.12, 0.40, 0.58],
+        seaShallow: [0.24, 0.64, 0.74],
+        roadColor: [0.30, 0.31, 0.36],
+        laneAccent: [0.76, 0.46, 0.54],
+        lineColor: [0.98, 0.92, 0.94],
+        woodColor: [0.62, 0.45, 0.38],
+        stoneColor: [0.80, 0.76, 0.76],
+        hillRock: [0.48, 0.46, 0.56],
+        hillTop: [0.82, 0.60, 0.70],
+        lampGlow: 0.45,
+        stars: 0.0,
+        aurora: 0.0,
+        mode: 'sakura'
+      },
+      {
+        name: '❄️ 极光雪岸',
+        skyTop: [0.03, 0.10, 0.20],
+        skyMid: [0.08, 0.24, 0.36],
+        skyBot: [0.22, 0.40, 0.52],
+        sunDir: [0.26, 0.48, -0.84],
+        sunColor: [0.85, 0.98, 1.0],
+        lightColor: [0.74, 0.92, 1.0],
+        ambSky: [0.30, 0.56, 0.62],
+        ambGround: [0.42, 0.50, 0.58],
+        rimColor: [0.42, 0.98, 0.80],
+        fogColor: [0.18, 0.33, 0.44],
+        seaDeep: [0.05, 0.14, 0.24],
+        seaShallow: [0.12, 0.28, 0.40],
+        roadColor: [0.38, 0.44, 0.52],
+        laneAccent: [0.28, 0.52, 0.62],
+        lineColor: [0.92, 0.97, 1.0],
+        woodColor: [0.46, 0.48, 0.54],
+        stoneColor: [0.74, 0.80, 0.86],
+        hillRock: [0.30, 0.38, 0.48],
+        hillTop: [0.82, 0.90, 0.96],
+        lampGlow: 1.0,
+        stars: 0.85,
+        aurora: 1.0,
+        mode: 'aurora'
+      }
+    ];
+
+    // ==================== MAT4 / VEC3 MATH ====================
+    const m4 = {
+      mul(a, b) {
+        const o = new Float32Array(16);
+        for (let i = 0; i < 4; i++) {
+          const b0=b[i*4], b1=b[i*4+1], b2=b[i*4+2], b3=b[i*4+3];
+          o[i*4]   = a[0]*b0 + a[4]*b1 + a[8]*b2  + a[12]*b3;
+          o[i*4+1] = a[1]*b0 + a[5]*b1 + a[9]*b2  + a[13]*b3;
+          o[i*4+2] = a[2]*b0 + a[6]*b1 + a[10]*b2 + a[14]*b3;
+          o[i*4+3] = a[3]*b0 + a[7]*b1 + a[11]*b2 + a[15]*b3;
+        }
+        return o;
+      },
+      persp(fovY, aspect, near, far) {
+        const f = 1 / Math.tan(fovY / 2), nf = 1 / (near - far);
+        return new Float32Array([
+          f/aspect, 0, 0, 0,
+          0, f, 0, 0,
+          0, 0, (far+near)*nf, -1,
+          0, 0, 2*far*near*nf, 0
+        ]);
+      },
+      lookAt(eye, tgt, up) {
+        let zx = eye[0]-tgt[0], zy = eye[1]-tgt[1], zz = eye[2]-tgt[2];
+        let zl = Math.hypot(zx, zy, zz) || 1; zx/=zl; zy/=zl; zz/=zl;
+        let xx = up[1]*zz - up[2]*zy, xy = up[2]*zx - up[0]*zz, xz = up[0]*zy - up[1]*zx;
+        let xl = Math.hypot(xx, xy, xz) || 1; xx/=xl; xy/=xl; xz/=xl;
+        const yx = zy*xz - zz*xy, yy = zz*xx - zx*xz, yz = zx*xy - zy*xx;
+        return new Float32Array([
+          xx, yx, zx, 0,
+          xy, yy, zy, 0,
+          xz, yz, zz, 0,
+          -(xx*eye[0]+xy*eye[1]+xz*eye[2]),
+          -(yx*eye[0]+yy*eye[1]+yz*eye[2]),
+          -(zx*eye[0]+zy*eye[1]+zz*eye[2]),
+          1
+        ]);
+      },
+      trans(x, y, z) { return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]); },
+      scale(x, y, z) { return new Float32Array([x,0,0,0, 0,y,0,0, 0,0,z,0, 0,0,0,1]); },
+      rotX(a) { const c=Math.cos(a), s=Math.sin(a); return new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]); },
+      rotY(a) { const c=Math.cos(a), s=Math.sin(a); return new Float32Array([c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]); },
+      rotZ(a) { const c=Math.cos(a), s=Math.sin(a); return new Float32Array([c,s,0,0, -s,c,0,0, 0,0,1,0, 0,0,0,1]); },
+      project(vp, p, w, h) {
+        const x = vp[0]*p[0]+vp[4]*p[1]+vp[8]*p[2]+vp[12];
+        const y = vp[1]*p[0]+vp[5]*p[1]+vp[9]*p[2]+vp[13];
+        const z = vp[2]*p[0]+vp[6]*p[1]+vp[10]*p[2]+vp[14];
+        const pw = vp[3]*p[0]+vp[7]*p[1]+vp[11]*p[2]+vp[15];
+        if (pw <= 0.01) return null;
+        return [(x/pw * 0.5 + 0.5) * w, (0.5 - y/pw * 0.5) * h, z/pw];
+      }
+    };
+    function vnorm(v) { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0]/l, v[1]/l, v[2]/l]; }
+    function vcross(a, b) { return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]; }
+    function vsub(a, b) { return [a[0]-b[0], a[1]-b[1], a[2]-b[2]]; }
+
+    // ==================== SHADERS ====================
+    function compileShader(type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      return s;
+    }
+    function createProg(vs, fs) {
+      const p = gl.createProgram();
+      gl.attachShader(p, compileShader(gl.VERTEX_SHADER, vs));
+      gl.attachShader(p, compileShader(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+      return p;
+    }
+
+    // 1. Atmospheric 3D Sky Dome Shader
+    const skyProg = createProg(
+      `attribute vec2 aPos;
+       varying vec2 vUv;
+       void main() { vUv = aPos; gl_Position = vec4(aPos, 0.9999, 1.0); }`,
+      `precision mediump float;
+       varying vec2 vUv;
+       uniform vec3 uCamRight, uCamUp, uCamFwd;
+       uniform float uAspect, uTanHalfFov, uTime;
+       uniform vec3 uSkyTop, uSkyMid, uSkyBot, uSunDir, uSunColor;
+       uniform float uStars, uAurora;
+
+       float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+
+       void main() {
+         vec3 dir = normalize(uCamFwd + uCamRight * (vUv.x * uAspect * uTanHalfFov) + uCamUp * (vUv.y * uTanHalfFov));
+         float h = clamp(dir.y, -0.25, 1.0);
+         vec3 col = h >= 0.0
+           ? mix(mix(uSkyBot, uSkyMid, smoothstep(0.0, 0.26, h)), uSkyTop, smoothstep(0.22, 0.80, h))
+           : mix(uSkyBot, uSkyBot * 0.62, clamp(-h * 3.5, 0.0, 1.0));
+
+         float sDot = max(dot(dir, normalize(uSunDir)), 0.0);
+         col += uSunColor * pow(sDot, 10.0) * 0.34;
+         col += uSunColor * smoothstep(0.9955, 0.9985, sDot) * 1.15;
+
+         if (uStars > 0.01 && dir.y > 0.02) {
+           vec2 sp = vec2(atan(dir.z, dir.x) * 28.0, asin(clamp(dir.y, -1.0, 1.0)) * 28.0);
+           vec2 id = floor(sp);
+           vec2 f = fract(sp) - 0.5;
+           float rnd = hash(id);
+           if (rnd > 0.92) {
+             float tw = 0.55 + 0.45 * sin(uTime * 2.8 + rnd * 50.0);
+             col += vec3(0.92, 0.96, 1.0) * (1.0 - smoothstep(0.02, 0.18, length(f))) * tw * smoothstep(0.02, 0.25, dir.y) * uStars;
+           }
+         }
+         if (uAurora > 0.01 && dir.y > 0.04) {
+           float ax = atan(dir.x, -dir.z);
+           float wave = sin(ax * 3.2 + uTime * 0.65) * 0.14 + sin(ax * 7.0 - uTime * 0.4) * 0.06;
+           float band = exp(-pow((dir.y - (0.30 + wave)) * 7.5, 2.0));
+           float curtains = 0.55 + 0.45 * sin(ax * 18.0 + uTime * 1.2 + dir.y * 8.0);
+           vec3 aCol = mix(vec3(0.18, 0.98, 0.68), vec3(0.55, 0.38, 0.98), smoothstep(0.22, 0.52, dir.y));
+           col += aCol * band * curtains * 0.55 * uAurora;
+         }
+         gl_FragColor = vec4(col, 1.0);
+       }`
+    );
+
+    // 2. Cinema Stylized + Procedural Surface Detail 3D Shader
+    // uMatType: 0 = Standard Mesh, 1 = Asphalt Road & Bike Lane, 2 = Wooden Boardwalk Planks, 3 = Animated Sparkling Ocean, 4 = Architectural Stone/Concrete
+    const meshProg = createProg(
+      `attribute vec3 aPos;
+       attribute vec3 aNorm;
+       attribute vec3 aCol;
+       uniform mat4 uVP;
+       uniform mat4 uModel;
+       varying vec3 vNorm;
+       varying vec3 vWorldPos;
+       varying vec3 vCol;
+       void main() {
+         vec4 wp = uModel * vec4(aPos, 1.0);
+         vWorldPos = wp.xyz;
+         vNorm = normalize(mat3(uModel) * aNorm);
+         vCol = aCol;
+         gl_Position = uVP * wp;
+       }`,
+      `precision mediump float;
+       varying vec3 vNorm;
+       varying vec3 vWorldPos;
+       varying vec3 vCol;
+
+       uniform vec3 uLightDir, uLightColor, uAmbSky, uAmbGround, uRimColor, uFogColor, uCamPos, uTint;
+       uniform vec3 uColorA, uColorB, uLineCol;
+       uniform float uEmissive, uShininess, uSpecStrength, uAlpha, uFogNear, uFogFar;
+       uniform float uMatType, uScrollX, uTime, uLampGlow;
+
+       float hash21(vec2 p) {
+         p = fract(p * vec2(234.34, 435.345));
+         p += dot(p, p + 34.23);
+         return fract(p.x * p.y);
+       }
+
+       float noise2(vec2 p) {
+         vec2 i = floor(p), f = fract(p);
+         f = f * f * (3.0 - 2.0 * f);
+         float a = hash21(i);
+         float b = hash21(i + vec2(1.0, 0.0));
+         float c = hash21(i + vec2(0.0, 1.0));
+         float d = hash21(i + vec2(1.0, 1.0));
+         return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+       }
+
+       vec3 aces(vec3 x) {
+         return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+       }
+
+       void main() {
+         vec3 N = normalize(vNorm);
+         if (!gl_FrontFacing) N = -N;
+         vec3 L = normalize(uLightDir);
+         vec3 V = normalize(uCamPos - vWorldPos);
+         vec3 baseCol = vCol * uTint;
+         float shininess = uShininess;
+         float specStr = uSpecStrength;
+         float wx = vWorldPos.x + uScrollX;
+         float wz = vWorldPos.z;
+         float extraLamp = 0.0;
+
+         // === MAT 1: REALISTIC ASPHALT BRIDGE ROAD & DEDICATED CYCLING LANE ===
+         if (uMatType > 0.5 && uMatType < 1.5) {
+           float grain = noise2(vec2(wx * 18.0, wz * 18.0)) * 0.6 + noise2(vec2(wx * 48.0, wz * 48.0)) * 0.4;
+           float patchN = noise2(vec2(wx * 0.7, wz * 0.9));
+           baseCol = uColorA * (0.86 + grain * 0.26) * (0.92 + patchN * 0.16);
+
+           // Subtle darker bike tire wear tracks along z = 0
+           float track = exp(-pow((wz - 0.0) * 3.2, 2.0)) * 0.10;
+           baseCol *= (1.0 - track);
+
+           // Dedicated seaside cycling shoulder stripe (terracotta/teal) on z in [-1.18, -0.78]
+           float bikeStrip = smoothstep(-1.20, -1.16, wz) * (1.0 - smoothstep(-0.80, -0.76, wz));
+           baseCol = mix(baseCol, uColorB * (0.88 + grain * 0.22), bikeStrip * 0.85);
+
+           // Crisp painted white/gold road edge lines (both sides of road)
+           float edgeL = smoothstep(-0.77, -0.75, wz) * (1.0 - smoothstep(-0.70, -0.68, wz));
+           float edgeR = smoothstep(1.38, 1.40, wz) * (1.0 - smoothstep(1.45, 1.47, wz));
+           // Dashed center line at z = 0.34
+           float dashMask = step(0.42, fract(wx / 2.8)) * smoothstep(0.30, 0.32, wz) * (1.0 - smoothstep(0.38, 0.40, wz));
+           float paint = clamp(edgeL + edgeR + dashMask, 0.0, 1.0) * (0.84 + grain * 0.16);
+           baseCol = mix(baseCol, uLineCol, paint * 0.88);
+
+           // Bridge concrete expansion joint every 6.0 meters
+           float joint = 1.0 - smoothstep(0.01, 0.045, abs(fract(wx / 6.0 + 0.5) - 0.5) * 6.0);
+           baseCol *= (1.0 - joint * 0.36);
+
+           // Curb ambient occlusion along left (-1.24) and right (+1.62) edges
+           float aoL = smoothstep(-1.25, -1.04, wz);
+           float aoR = 1.0 - smoothstep(1.40, 1.64, wz);
+           baseCol *= (0.70 + 0.30 * min(aoL, aoR));
+
+           // Perturb normal slightly for asphalt micro-roughness sheen
+           N = normalize(N + vec3((grain - 0.5) * 0.08, 0.0, (patchN - 0.5) * 0.06));
+           shininess = 24.0;
+           specStr = 0.16 + grain * 0.08;
+
+           // Warm pools of light under street lamps (spaced every 9m at z = -1.86)
+           float lx = (fract(wx / 9.0 + 0.5) - 0.5) * 9.0;
+           float lDist = length(vec2(lx, wz + 1.55));
+           extraLamp = exp(-lDist * lDist * 0.18) * uLampGlow;
+         }
+         // === MAT 2: REALISTIC WOODEN BOARDWALK PLANKS ===
+         else if (uMatType > 1.5 && uMatType < 2.5) {
+           float plankId = floor(wx / 0.28);
+           float plankF = fract(wx / 0.28);
+           float seam = (1.0 - smoothstep(0.0, 0.07, plankF)) + smoothstep(0.93, 1.0, plankF);
+           float vary = hash21(vec2(plankId, 3.7));
+           float grain = noise2(vec2(wx * 4.0, wz * 26.0 + vary * 12.0));
+           baseCol = uColorA * (0.80 + vary * 0.28) * (0.88 + grain * 0.22);
+
+           // Subtle longitudinal timber seam & tiny dark bolt dots near edges
+           float edgeBolt = step(0.42, abs(plankF - 0.5)) < 0.5
+             ? (1.0 - smoothstep(0.015, 0.032, length(vec2((plankF - 0.5) * 0.28, abs(wz + 1.76) - 0.36))))
+             : 0.0;
+           baseCol *= (1.0 - clamp(seam, 0.0, 1.0) * 0.45) * (1.0 - edgeBolt * 0.45);
+           N = normalize(N + vec3((plankF - 0.5) * 0.06, 0.0, (grain - 0.5) * 0.05));
+           shininess = 18.0;
+           specStr = 0.12;
+
+           float lx = (fract(wx / 9.0 + 0.5) - 0.5) * 9.0;
+           float lDist = length(vec2(lx, wz + 1.86));
+           extraLamp = exp(-lDist * lDist * 0.26) * uLampGlow;
+         }
+         // === MAT 3: ANIMATED SPARKLING 3D OCEAN WATER ===
+         else if (uMatType > 2.5 && uMatType < 3.5) {
+           vec2 wp = vec2(wx * 0.42, wz * 0.42);
+           float w1 = sin(wp.x * 2.1 + wp.y * 1.4 + uTime * 1.9);
+           float w2 = cos(wp.x * 1.5 - wp.y * 2.8 - uTime * 1.5);
+           float w3 = noise2(wp * 3.2 + vec2(uTime * 0.55, -uTime * 0.35));
+           float w4 = noise2(wp * 7.5 - vec2(uTime * 0.8, uTime * 0.6));
+
+           N = normalize(vec3((w1 * 0.08 + (w3 - 0.5) * 0.14), 1.0, (w2 * 0.08 + (w4 - 0.5) * 0.14)));
+
+           // Shallow turquoise near bridge piers, deeper blue further out
+           float nearBridge = exp(-abs(wz) * 0.08);
+           baseCol = mix(uColorA, uColorB, nearBridge * 0.72 + w3 * 0.28);
+
+           // Gentle foam crests & foam around bridge pier line (every 12m under bridge!)
+           float foam = smoothstep(0.76, 0.92, w3 * 0.65 + w4 * 0.45) * 0.38;
+           float px = (fract(wx / 12.0 + 0.5) - 0.5) * 12.0;
+           float pierFoam = ((1.0 - smoothstep(0.55, 1.15, length(vec2(px, wz + 1.75))))
+                           + (1.0 - smoothstep(0.55, 1.15, length(vec2(px, wz - 1.65))))) * (0.45 + 0.35 * sin(uTime * 3.0 + wx));
+           baseCol = mix(baseCol, vec3(0.92, 0.96, 1.0), clamp(foam + pierFoam * 0.55, 0.0, 0.85));
+
+           shininess = 92.0;
+           specStr = 0.95;
+         }
+         // === MAT 4: ARCHITECTURAL STONE / CONCRETE CURB & BRIDGE PIERS ===
+         else if (uMatType > 3.5) {
+           float st = noise2(vec2(wx * 5.0 + vWorldPos.y * 3.0, wz * 5.0 + vWorldPos.y * 4.0));
+           float blockSeam = (1.0 - smoothstep(0.0, 0.03, abs(fract(wx / 1.5) - 0.5) * 1.5)) * 0.22;
+           baseCol = baseCol * (0.88 + st * 0.20) * (1.0 - blockSeam);
+           // Damp waterline darkening near sea surface (y around -1.1)
+           float wet = 1.0 - smoothstep(-1.1, -0.55, vWorldPos.y);
+           baseCol *= (1.0 - wet * 0.32);
+           shininess = 14.0 + wet * 28.0;
+           specStr = 0.10 + wet * 0.25;
+         }
+
+         vec3 H = normalize(L + V);
+         float ndl = dot(N, L);
+         float halfLamb = pow(ndl * 0.5 + 0.5, 1.45);
+         vec3 amb = mix(uAmbGround, uAmbSky, N.y * 0.5 + 0.5);
+         float spec = pow(max(dot(N, H), 0.0), shininess) * specStr * smoothstep(-0.15, 0.25, ndl);
+         float rim = pow(1.0 - max(dot(N, V), 0.0), 3.4) * (0.20 + 0.30 * max(N.y, 0.0));
+
+         vec3 lit = baseCol * (amb * 0.58 + uLightColor * halfLamb * 0.74)
+                  + uLightColor * spec
+                  + uRimColor * rim
+                  + vec3(1.0, 0.78, 0.38) * extraLamp * 0.42;
+
+         // Filmic tone mapping prevents white pelican feathers from blowing out!
+         lit = aces(lit * 1.12);
+         lit = mix(lit, clamp(baseCol * 1.12, 0.0, 1.0), uEmissive);
+
+         float dist = length(uCamPos - vWorldPos);
+         float fog = clamp((dist - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);
+         vec3 finalCol = mix(lit, uFogColor, fog * fog);
+         gl_FragColor = vec4(finalCol, uAlpha);
+       }`
+    );
+
+    const skyLoc = {};
+    ['aPos','uCamRight','uCamUp','uCamFwd','uAspect','uTanHalfFov','uTime','uSkyTop','uSkyMid','uSkyBot','uSunDir','uSunColor','uStars','uAurora']
+      .forEach(k => skyLoc[k] = k.startsWith('a') ? gl.getAttribLocation(skyProg, k) : gl.getUniformLocation(skyProg, k));
+
+    const mLoc = {};
+    ['aPos','aNorm','aCol','uVP','uModel','uLightDir','uLightColor','uAmbSky','uAmbGround','uRimColor','uFogColor','uCamPos','uTint',
+     'uColorA','uColorB','uLineCol','uEmissive','uShininess','uSpecStrength','uAlpha','uFogNear','uFogFar','uMatType','uScrollX','uTime','uLampGlow']
+      .forEach(k => mLoc[k] = k.startsWith('a') ? gl.getAttribLocation(meshProg, k) : gl.getUniformLocation(meshProg, k));
+
+    const skyBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, skyBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+
+    // ==================== PROCEDURAL 3D MESH BUILDER ====================
+    class MeshBuilder {
+      constructor() { this.p = []; this.n = []; this.c = []; this.idx = []; }
+      vCount() { return this.p.length / 3; }
+      pushV(x, y, z, nx, ny, nz, col) {
+        this.p.push(x, y, z); this.n.push(nx, ny, nz); this.c.push(col[0], col[1], col[2]);
+      }
+      tri(a, b, c) { this.idx.push(a, b, c); }
+      quad(a, b, c, d) { this.idx.push(a, b, c, a, c, d); }
+
+      addSphere(cx, cy, cz, rx, ry, rz, col, su = 16, sv = 12, colFn = null) {
+        const base = this.vCount();
+        for (let j = 0; j <= sv; j++) {
+          const v = j / sv, phi = v * Math.PI, sp = Math.sin(phi), cp = Math.cos(phi);
+          for (let i = 0; i <= su; i++) {
+            const u = i / su, th = u * Math.PI * 2, ct = Math.cos(th), st = Math.sin(th);
+            const x = sp * ct, y = cp, z = sp * st;
+            const n = vnorm([x / (rx || 1), y / (ry || 1), z / (rz || 1)]);
+            const c = colFn ? colFn(x, y, z, u, v) : col;
+            this.pushV(cx + x * rx, cy + y * ry, cz + z * rz, n[0], n[1], n[2], c);
+          }
+        }
+        const stride = su + 1;
+        for (let j = 0; j < sv; j++)
+          for (let i = 0; i < su; i++) {
+            const a = base + j * stride + i;
+            this.quad(a, a + stride, a + stride + 1, a + 1);
+          }
+      }
+
+      addBox(cx, cy, cz, sx, sy, sz, col) {
+        const hx = sx/2, hy = sy/2, hz = sz/2;
+        const faces = [
+          [[0,0,1],  [-hx,-hy,hz], [hx,-hy,hz], [hx,hy,hz], [-hx,hy,hz]],
+          [[0,0,-1], [hx,-hy,-hz], [-hx,-hy,-hz], [-hx,hy,-hz], [hx,hy,-hz]],
+          [[0,1,0],  [-hx,hy,hz], [hx,hy,hz], [hx,hy,-hz], [-hx,hy,-hz]],
+          [[0,-1,0], [-hx,-hy,-hz], [hx,-hy,-hz], [hx,-hy,hz], [-hx,-hy,hz]],
+          [[1,0,0],  [hx,-hy,hz], [hx,-hy,-hz], [hx,hy,-hz], [hx,hy,hz]],
+          [[-1,0,0], [-hx,-hy,-hz], [-hx,-hy,hz], [-hx,hy,hz], [-hx,hy,-hz]],
+        ];
+        for (const [n, a, b, c, d] of faces) {
+          const base = this.vCount();
+          for (const pt of [a, b, c, d]) this.pushV(cx+pt[0], cy+pt[1], cz+pt[2], n[0], n[1], n[2], col);
+          this.quad(base, base+1, base+2, base+3);
+        }
+      }
+
+      addCylinder(p1, p2, r1, r2, col, segs = 12, caps = true) {
+        const axis = vsub(p2, p1), len = Math.hypot(axis[0], axis[1], axis[2]);
+        if (len < 1e-5) return;
+        const dir = [axis[0]/len, axis[1]/len, axis[2]/len];
+        const up = Math.abs(dir[1]) < 0.92 ? [0,1,0] : [1,0,0];
+        const u = vnorm(vcross(up, dir)), v = vcross(dir, u);
+        const base = this.vCount(), slope = (r1 - r2) / len;
+        for (let i = 0; i <= segs; i++) {
+          const a = (i / segs) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+          const rx = u[0]*ca + v[0]*sa, ry = u[1]*ca + v[1]*sa, rz = u[2]*ca + v[2]*sa;
+          const n = vnorm([rx + dir[0]*slope, ry + dir[1]*slope, rz + dir[2]*slope]);
+          this.pushV(p1[0]+rx*r1, p1[1]+ry*r1, p1[2]+rz*r1, n[0], n[1], n[2], col);
+          this.pushV(p2[0]+rx*r2, p2[1]+ry*r2, p2[2]+rz*r2, n[0], n[1], n[2], col);
+        }
+        for (let i = 0; i < segs; i++) { const a = base + i*2; this.quad(a, a+2, a+3, a+1); }
+        if (caps) {
+          for (const [pt, rad, sign] of [[p1, r1, -1], [p2, r2, 1]]) {
+            if (rad <= 1e-4) continue;
+            const cIdx = this.vCount();
+            this.pushV(pt[0], pt[1], pt[2], dir[0]*sign, dir[1]*sign, dir[2]*sign, col);
+            for (let i = 0; i <= segs; i++) {
+              const a = (i / segs) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+              const rx = u[0]*ca + v[0]*sa, ry = u[1]*ca + v[1]*sa, rz = u[2]*ca + v[2]*sa;
+              this.pushV(pt[0]+rx*rad, pt[1]+ry*rad, pt[2]+rz*rad, dir[0]*sign, dir[1]*sign, dir[2]*sign, col);
+            }
+            for (let i = 0; i < segs; i++) {
+              if (sign > 0) this.tri(cIdx, cIdx+1+i, cIdx+2+i); else this.tri(cIdx, cIdx+2+i, cIdx+1+i);
+            }
+          }
+        }
+      }
+
+      addTorus(R, r, col, maj = 28, min = 10, arc = Math.PI * 2, start = 0) {
+        const base = this.vCount();
+        for (let i = 0; i <= maj; i++) {
+          const u = start + (i / maj) * arc, cu = Math.cos(u), su = Math.sin(u);
+          for (let j = 0; j <= min; j++) {
+            const v = (j / min) * Math.PI * 2, cv = Math.cos(v), sv = Math.sin(v);
+            this.pushV((R + r*cv)*cu, (R + r*cv)*su, r*sv, cv*cu, cv*su, sv, col);
+          }
+        }
+        const stride = min + 1;
+        for (let i = 0; i < maj; i++)
+          for (let j = 0; j < min; j++) {
+            const a = base + i * stride + j;
+            this.quad(a, a + stride, a + stride + 1, a + 1);
+          }
+      }
+
+      addTubeSpline(pts, radii, col, radialSegs = 10, colFn = null) {
+        const rings = pts.length, base = this.vCount();
+        let prevU = null;
+        for (let i = 0; i < rings; i++) {
+          const p = pts[i];
+          const tang = vnorm(vsub(pts[Math.min(rings - 1, i + 1)], pts[Math.max(0, i - 1)]));
+          let u;
+          if (!prevU) {
+            const ref = Math.abs(tang[1]) < 0.9 ? [0,1,0] : [1,0,0];
+            u = vnorm(vcross(ref, tang));
+          } else {
+            const dot = prevU[0]*tang[0] + prevU[1]*tang[1] + prevU[2]*tang[2];
+            u = vnorm([prevU[0]-tang[0]*dot, prevU[1]-tang[1]*dot, prevU[2]-tang[2]*dot]);
+          }
+          prevU = u;
+          const v = vcross(tang, u);
+          const rad = Array.isArray(radii) ? radii[i] : radii;
+          const rx = Array.isArray(rad) ? rad[0] : rad;
+          const ry = Array.isArray(rad) ? rad[1] : rad;
+          const t = i / (rings - 1);
+          for (let j = 0; j <= radialSegs; j++) {
+            const a = (j / radialSegs) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+            const nx = u[0]*ca + v[0]*sa, ny = u[1]*ca + v[1]*sa, nz = u[2]*ca + v[2]*sa;
+            const c = colFn ? colFn(t, ca, sa) : col;
+            this.pushV(p[0]+u[0]*ca*rx+v[0]*sa*ry, p[1]+u[1]*ca*rx+v[1]*sa*ry, p[2]+u[2]*ca*rx+v[2]*sa*ry, nx, ny, nz, c);
+          }
+        }
+        const stride = radialSegs + 1;
+        for (let i = 0; i < rings - 1; i++)
+          for (let j = 0; j < radialSegs; j++) {
+            const a = base + i * stride + j;
+            this.quad(a, a + stride, a + stride + 1, a + 1);
+          }
+      }
+
+      build() {
+        const mk = (arr, target) => {
+          const b = gl.createBuffer();
+          gl.bindBuffer(target, b);
+          gl.bufferData(target, arr, gl.STATIC_DRAW);
+          return b;
+        };
+        return {
+          vboP: mk(new Float32Array(this.p), gl.ARRAY_BUFFER),
+          vboN: mk(new Float32Array(this.n), gl.ARRAY_BUFFER),
+          vboC: mk(new Float32Array(this.c), gl.ARRAY_BUFFER),
+          ibo: mk(new Uint16Array(this.idx), gl.ELEMENT_ARRAY_BUFFER),
+          count: this.idx.length
+        };
+      }
+    }
+
+    function drawMesh(mesh, model, opts = {}) {
+      gl.uniformMatrix4fv(mLoc.uModel, false, model);
+      gl.uniform3fv(mLoc.uTint, opts.tint ?? [1, 1, 1]);
+      gl.uniform1f(mLoc.uMatType, opts.mat ?? 0.0);
+      gl.uniform1f(mLoc.uEmissive, opts.emissive ?? 0.0);
+      gl.uniform1f(mLoc.uShininess, opts.shininess ?? 26.0);
+      gl.uniform1f(mLoc.uSpecStrength, opts.spec ?? 0.25);
+      gl.uniform1f(mLoc.uAlpha, opts.alpha ?? 1.0);
+      if (opts.colA) gl.uniform3fv(mLoc.uColorA, opts.colA);
+      if (opts.colB) gl.uniform3fv(mLoc.uColorB, opts.colB);
+      if (opts.lineCol) gl.uniform3fv(mLoc.uLineCol, opts.lineCol);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vboP); gl.vertexAttribPointer(mLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vboN); gl.vertexAttribPointer(mLoc.aNorm, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vboC); gl.vertexAttribPointer(mLoc.aCol, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ibo);
+      gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
+    }
+
+    // ==================== BUILD DETAILED 3D MODELS ====================
+    const WHEEL_R = 0.44;
+    const REAR_AXLE = [-0.78, WHEEL_R, 0];
+    const FRONT_AXLE = [0.82, WHEEL_R, 0];
+    const BB = [-0.14, 0.36, 0];
+    const SEAT_TOP = [-0.44, 1.08, 0];
+    const SADDLE = [-0.48, 1.24, 0];
+    const HEAD_TOP = [0.52, 1.12, 0];
+    const HEAD_BOT = [0.60, 0.84, 0];
+
+    // 1. 3D Wheel
+    const wheelMesh = (() => {
+      const b = new MeshBuilder();
+      b.addTorus(WHEEL_R - 0.04, 0.048, [0.13, 0.15, 0.18], 32, 10);
+      b.addTorus(WHEEL_R - 0.072, 0.017, [0.80, 0.61, 0.42], 28, 8);
+      b.addTorus(WHEEL_R - 0.088, 0.015, [0.84, 0.88, 0.92], 28, 8);
+      for (let i = 0; i < 12; i++) {
+        const a = (i * Math.PI) / 6;
+        const zOff = (i % 2 === 0 ? 1 : -1) * 0.032;
+        b.addCylinder([0, 0, zOff], [Math.cos(a)*(WHEEL_R-0.09), Math.sin(a)*(WHEEL_R-0.09), 0], 0.006, 0.006, [0.80, 0.84, 0.88], 6, false);
+      }
+      b.addCylinder([0,0,-0.075], [0,0,0.075], 0.042, 0.042, [0.66, 0.70, 0.75], 12);
+      b.addCylinder([0,0,-0.095], [0,0,0.095], 0.018, 0.018, [0.30, 0.34, 0.38], 10);
+      b.addCylinder([WHEEL_R-0.13, 0, 0], [WHEEL_R-0.085, 0, 0], 0.012, 0.01, [0.95, 0.72, 0.25], 8);
+      return b.build();
+    })();
+
+    // 2. 3D Bicycle Frame
+    const bikeFrameMesh = (() => {
+      const b = new MeshBuilder();
+      const teal = [0.08, 0.68, 0.62];
+      const tealDark = [0.05, 0.46, 0.42];
+      const chrome = [0.82, 0.86, 0.90];
+      const leather = [0.48, 0.29, 0.14];
+      const wicker = [0.80, 0.60, 0.40];
+      const wickerDark = [0.56, 0.37, 0.20];
+
+      b.addCylinder(BB, SEAT_TOP, 0.032, 0.028, teal, 12);
+      b.addCylinder(BB, HEAD_BOT, 0.034, 0.032, teal, 12);
+      b.addCylinder([SEAT_TOP[0]+0.02, SEAT_TOP[1]-0.05, 0], [HEAD_TOP[0]-0.01, HEAD_TOP[1]-0.04, 0], 0.027, 0.027, teal, 12);
+      b.addCylinder(HEAD_BOT, HEAD_TOP, 0.035, 0.035, tealDark, 12);
+
+      for (const s of [-1, 1]) {
+        b.addCylinder([BB[0], BB[1], s*0.04], [REAR_AXLE[0], REAR_AXLE[1], s*0.09], 0.02, 0.016, tealDark, 10);
+        b.addCylinder([SEAT_TOP[0], SEAT_TOP[1]-0.03, s*0.025], [REAR_AXLE[0], REAR_AXLE[1], s*0.09], 0.018, 0.015, tealDark, 10);
+        b.addTubeSpline([[HEAD_BOT[0], HEAD_BOT[1], s*0.035], [0.70, 0.64, s*0.08], [FRONT_AXLE[0], FRONT_AXLE[1], s*0.088]], [0.022, 0.02, 0.016], teal, 10);
+      }
+
+      b.addCylinder([BB[0], BB[1], -0.075], [BB[0], BB[1], 0.075], 0.046, 0.046, [0.24, 0.27, 0.32], 14);
+      b.addCylinder([REAR_AXLE[0], REAR_AXLE[1], 0.075], [REAR_AXLE[0], REAR_AXLE[1], 0.11], 0.085, 0.085, [0.74, 0.78, 0.82], 16);
+
+      for (const [ax, start, arc] of [[REAR_AXLE, 0.25, 2.3], [FRONT_AXLE, 0.22, 2.15]]) {
+        const pts = [];
+        for (let i = 0; i <= 14; i++) {
+          const a = start + (i / 14) * arc;
+          pts.push([ax[0] + Math.cos(a)*(WHEEL_R+0.05), ax[1] + Math.sin(a)*(WHEEL_R+0.05), 0]);
+        }
+        b.addTubeSpline(pts, [0.068, 0.014], tealDark, 10);
+      }
+
+      b.addCylinder(SEAT_TOP, [SADDLE[0], SADDLE[1]-0.04, 0], 0.02, 0.02, chrome, 10);
+      b.addSphere(SADDLE[0]-0.02, SADDLE[1], 0, 0.18, 0.052, 0.13, leather, 14, 10);
+      b.addSphere(SADDLE[0]+0.10, SADDLE[1]+0.008, 0, 0.10, 0.036, 0.055, leather, 10, 8);
+      for (const s of [-1, 1]) {
+        b.addCylinder([SADDLE[0]-0.08, SADDLE[1]-0.09, s*0.06], [SADDLE[0]-0.08, SADDLE[1]-0.02, s*0.06], 0.022, 0.022, chrome, 8);
+      }
+
+      const stemTop = [0.47, 1.34, 0];
+      b.addCylinder(HEAD_TOP, stemTop, 0.022, 0.022, chrome, 10);
+      for (const s of [-1, 1]) {
+        b.addTubeSpline([stemTop, [0.45, 1.35, s*0.16], [0.37, 1.32, s*0.29], [0.26, 1.30, s*0.35]], 0.018, chrome, 10);
+        b.addCylinder([0.34, 1.315, s*0.305], [0.23, 1.295, s*0.36], 0.026, 0.026, leather, 10);
+      }
+
+      b.addSphere(0.41, 1.375, 0.21, 0.042, 0.035, 0.042, [0.95, 0.72, 0.22], 12, 8);
+      b.addCylinder([0.41, 1.34, 0.21], [0.41, 1.37, 0.21], 0.016, 0.016, [0.28, 0.31, 0.35], 8);
+      b.addCylinder([0.60, 0.90, 0], [0.68, 0.90, 0], 0.042, 0.05, chrome, 12);
+      b.addSphere(0.685, 0.90, 0, 0.018, 0.044, 0.044, [1.0, 0.95, 0.74], 10, 8);
+
+      const bx = 0.74, by = 1.07;
+      b.addBox(bx, by, 0, 0.26, 0.22, 0.34, wicker);
+      b.addBox(bx, by + 0.11, 0, 0.28, 0.032, 0.36, wickerDark);
+      b.addBox(bx, by - 0.11, 0, 0.25, 0.028, 0.33, wickerDark);
+      for (const s of [-1, 1]) b.addCylinder([bx, by-0.11, s*0.11], [FRONT_AXLE[0], FRONT_AXLE[1], s*0.09], 0.009, 0.009, chrome, 6);
+      b.addSphere(bx+0.03, by+0.15, 0.05, 0.055, 0.11, 0.038, [0.55, 0.78, 0.98], 10, 8);
+      b.addCylinder([bx+0.04, by+0.23, 0.05], [bx+0.07, by+0.30, 0.09], 0.012, 0.045, [0.35, 0.62, 0.92], 6);
+
+      return b.build();
+    })();
+
+    const chainringMesh = (() => {
+      const b = new MeshBuilder();
+      b.addTorus(0.145, 0.016, [0.80, 0.84, 0.88], 24, 8);
+      b.addCylinder([0,0,-0.012], [0,0,0.012], 0.055, 0.055, [0.66, 0.70, 0.74], 12);
+      for (let i = 0; i < 5; i++) {
+        const a = (i * Math.PI * 2) / 5;
+        b.addCylinder([0,0,0], [Math.cos(a)*0.14, Math.sin(a)*0.14, 0], 0.018, 0.012, [0.74, 0.78, 0.82], 8);
+      }
+      return b.build();
+    })();
+
+    const linkMesh = (() => { const b = new MeshBuilder(); b.addBox(0,0,0, 0.048,0.018,0.016, [0.22,0.25,0.30]); return b.build(); })();
+    const pedalMesh = (() => {
+      const b = new MeshBuilder();
+      b.addBox(0,0,0, 0.14,0.036,0.095, [0.18,0.20,0.24]);
+      b.addBox(0,0, 0.048, 0.08,0.016,0.008, [1.0,0.72,0.12]);
+      b.addBox(0,0,-0.048, 0.08,0.016,0.008, [1.0,0.72,0.12]);
+      return b.build();
+    })();
+    const webbedFootMesh = (() => {
+      const b = new MeshBuilder();
+      const org = [0.92, 0.52, 0.18], orgD = [0.82, 0.42, 0.14];
+      b.addSphere(-0.02, 0.02, 0, 0.055, 0.024, 0.045, org, 10, 8);
+      b.addCylinder([-0.02, 0.018, 0], [0.11, 0.012, 0], 0.018, 0.012, org, 8);
+      b.addCylinder([-0.02, 0.018, 0.015], [0.095, 0.012, 0.065], 0.016, 0.011, org, 8);
+      b.addCylinder([-0.02, 0.018,-0.015], [0.095, 0.012,-0.065], 0.016, 0.011, org, 8);
+      b.addBox(0.042, 0.013, 0.026, 0.095, 0.012, 0.055, orgD);
+      b.addBox(0.042, 0.013,-0.026, 0.095, 0.012, 0.055, orgD);
+      return b.build();
+    })();
+    function makeUnitCyl(col, r1 = 1, r2 = 1) { const b = new MeshBuilder(); b.addCylinder([0,0,0],[0,1,0],r1,r2,col,10); return b.build(); }
+    const crankCylMesh = makeUnitCyl([0.74, 0.78, 0.82], 0.018, 0.015);
+    const thighCylMesh = makeUnitCyl([0.89, 0.90, 0.92], 0.075, 0.042);
+    const shinCylMesh = makeUnitCyl([0.92, 0.52, 0.19], 0.032, 0.024);
+
+    // 3. DETAILED 3D PELICAN (Slightly softer feather albedo so sculpted form & plumage pop under filmic tone mapping!)
+    const pelicanTorsoMesh = (() => {
+      const b = new MeshBuilder();
+      const white = [0.91, 0.92, 0.94];
+      const cream = [0.85, 0.84, 0.82];
+      const slate = [0.20, 0.24, 0.32];
+      const scarf = [0.90, 0.25, 0.38];
+
+      b.addSphere(0.0, 0.24, 0, 0.34, 0.26, 0.24, white, 22, 16, (x, y) => {
+        const belly = y < -0.15 ? 0.92 : 1.0;
+        const back = y > 0.3 ? 0.96 : 1.0;
+        return [white[0]*belly*back, white[1]*belly*back, white[2]*belly];
+      });
+      b.addSphere(0.20, 0.30, 0, 0.20, 0.18, 0.19, [0.93, 0.92, 0.90], 16, 12);
+      b.addSphere(-0.24, 0.18, 0, 0.18, 0.15, 0.17, cream, 14, 10);
+
+      for (let i = 0; i < 4; i++) {
+        const fx = -0.18 + i * 0.10, fy = 0.42 - Math.abs(i - 1.5) * 0.025;
+        b.addSphere(fx, fy, 0, 0.11, 0.045, 0.18 - i * 0.015, i % 2 === 0 ? [0.92, 0.93, 0.95] : [0.83, 0.86, 0.90], 12, 8);
+      }
+
+      for (let i = -2; i <= 2; i++) {
+        const z = i * 0.045, yOff = (2 - Math.abs(i)) * 0.022;
+        b.addTubeSpline([[-0.28,0.20,z*0.6], [-0.44,0.25+yOff,z], [-0.56,0.28+yOff,z*1.15]],
+          [[0.04,0.02], [0.036,0.014], [0.014,0.008]], white, 8, (t) => t > 0.62 ? slate : white);
+      }
+
+      b.addTubeSpline([[0.16,0.36,0],[0.24,0.48,0],[0.22,0.63,0],[0.29,0.76,0],[0.37,0.84,0]],
+        [[0.125,0.125],[0.102,0.105],[0.088,0.092],[0.084,0.088],[0.086,0.088]], white, 14);
+
+      b.addTubeSpline([[0.16,0.45,0.105],[0.27,0.46,0.08],[0.30,0.47,0],[0.27,0.46,-0.08],[0.16,0.45,-0.105],[0.10,0.44,0],[0.16,0.45,0.105]],
+        0.038, scarf, 10);
+
+      return b.build();
+    })();
+
+    const gulpMesh = (() => { const b = new MeshBuilder(); b.addSphere(0,0,0, 0.115,0.10,0.105, [0.90,0.91,0.93], 12, 10); return b.build(); })();
+
+    const pelicanHeadUpperMesh = (() => {
+      const b = new MeshBuilder();
+      const white = [0.92, 0.93, 0.95], cream = [0.88, 0.87, 0.84];
+      const billGold = [0.98, 0.76, 0.30], billCoral = [0.90, 0.42, 0.24];
+
+      b.addSphere(0, 0, 0, 0.145, 0.13, 0.125, white, 20, 14);
+      b.addSphere(0.05, -0.02, 0, 0.10, 0.09, 0.105, cream, 14, 10);
+
+      for (let i = -1; i <= 1; i++) {
+        b.addTubeSpline([[-0.08,0.05+(i===0?0.02:0),i*0.032], [-0.19,0.07+(i===0?0.025:0),i*0.048], [-0.27,0.03+(i===0?0.02:0),i*0.055]],
+          [[0.035,0.024],[0.024,0.015],[0.006,0.005]], white, 8);
+      }
+
+      for (const s of [-1, 1]) {
+        b.addSphere(0.055, 0.035, s * 0.098, 0.045, 0.044, 0.026, [0.98, 0.84, 0.46], 12, 10);
+        b.addSphere(0.068, 0.038, s * 0.114, 0.028, 0.030, 0.020, [0.06, 0.08, 0.12], 12, 10);
+        b.addSphere(0.079, 0.048, s * 0.127, 0.009, 0.009, 0.008, [1.0, 1.0, 1.0], 8, 6);
+        b.addTubeSpline([[0.01,0.078,s*0.095], [0.06,0.086,s*0.104], [0.10,0.072,s*0.092]], 0.015, [0.86, 0.88, 0.91], 6);
+      }
+
+      b.addTubeSpline([[-0.13,0.06,0],[-0.08,0.09,0.105],[0.03,0.12,0.095],[0.08,0.13,0],[0.03,0.12,-0.095],[-0.08,0.09,-0.105],[-0.13,0.06,0]],
+        0.014, [0.20, 0.23, 0.28], 8);
+      for (const s of [-1, 1]) {
+        b.addSphere(0.05, 0.125, s * 0.052, 0.046, 0.036, 0.042, [0.24, 0.28, 0.34], 12, 10);
+        b.addSphere(0.072, 0.130, s * 0.056, 0.032, 0.028, 0.034, [0.14, 0.68, 0.94], 12, 10);
+      }
+
+      b.addTubeSpline([[0.09,0.018,0],[0.24,0.022,0],[0.42,0.016,0],[0.58,0.005,0],[0.67,-0.012,0],[0.695,-0.052,0]],
+        [[0.068,0.044],[0.062,0.036],[0.054,0.028],[0.044,0.022],[0.030,0.016],[0.010,0.008]],
+        billGold, 12, (t, ca, sa) => {
+          const r = billGold[0]*(1-t)+billCoral[0]*t, g = billGold[1]*(1-t)+billCoral[1]*t, bl = billGold[2]*(1-t)+billCoral[2]*t;
+          const boost = sa > 0.6 ? 1.07 : 1.0;
+          return [Math.min(1, r*boost), Math.min(1, g*boost), Math.min(1, bl*boost)];
+        });
+      return b.build();
+    })();
+
+    const pelicanPouchMesh = (() => {
+      const b = new MeshBuilder();
+      for (const s of [-1, 1]) {
+        b.addTubeSpline([[0.06,-0.02,s*0.055],[0.34,-0.02,s*0.048],[0.63,-0.022,s*0.016],[0.66,-0.022,0]], 0.014, [0.88,0.42,0.24], 8);
+      }
+      const su = 20, sv = 14, base = b.vCount();
+      for (let j = 0; j <= sv; j++) {
+        const v = j / sv, x = 0.04 + v * 0.62, arch = Math.sin(v * Math.PI);
+        const depth = 0.21 * Math.pow(arch, 0.72) * (1.0 - 0.18 * v);
+        const halfW = 0.066 * (1 - v * 0.75) + 0.042 * arch;
+        for (let i = 0; i <= su; i++) {
+          const u = i / su, ang = Math.PI * u;
+          const rib = 1.0 + 0.045 * Math.sin(u * Math.PI * 10.0) * Math.sin(ang);
+          const z = Math.cos(ang) * halfW * rib, y = -0.022 - Math.sin(ang) * depth * rib;
+          const n = vnorm([(v - 0.45) * 0.25, -Math.sin(ang), Math.cos(ang)]);
+          const bellyT = Math.sin(ang);
+          b.pushV(x, y, z, n[0], n[1], n[2], [0.95 + 0.02*bellyT, 0.58 - 0.10*bellyT + 0.07*v, 0.37 + 0.05*bellyT]);
+        }
+      }
+      const stride = su + 1;
+      for (let j = 0; j < sv; j++)
+        for (let i = 0; i < su; i++) { const a = base + j*stride + i; b.quad(a, a+stride, a+stride+1, a+1); }
+      return b.build();
+    })();
+
+    function buildWingMesh(side) {
+      const b = new MeshBuilder();
+      const white = [0.90, 0.91, 0.93], coverts = [0.84, 0.87, 0.91], darkTip = [0.19, 0.23, 0.30];
+      b.addTubeSpline([[0,0,0],[0.18,-0.06,side*0.10],[0.36,-0.10,side*0.14],[0.54,-0.12,side*0.13]],
+        [[0.048,0.095],[0.042,0.088],[0.032,0.065],[0.022,0.036]], white, 10);
+      for (let i = 0; i < 5; i++) {
+        const t = i / 4, sx = 0.08 + t*0.36, sy = -0.06 - t*0.05, sz = side * (0.06 + t*0.08);
+        b.addTubeSpline([[sx,sy,sz],[sx+0.12-t*0.02,sy-0.07+t*0.015,sz+side*0.02],[sx+0.22-t*0.03,sy-0.10+t*0.03,sz+side*0.01]],
+          [[0.036,0.015],[0.028,0.012],[0.008,0.006]], coverts, 6, (u) => u > 0.55 ? darkTip : coverts);
+      }
+      return b.build();
+    }
+    const wingLeftMesh = buildWingMesh(-1);
+    const wingRightMesh = buildWingMesh(1);
+
+    const fishMesh = (() => {
+      const b = new MeshBuilder();
+      b.addSphere(0, 0, 0, 0.14, 0.062, 0.038, [0.68, 0.88, 1.0], 14, 10, (x, y) =>
+        y > 0.2 ? [0.22, 0.52, 0.88] : [0.88, 0.96, 1.0]);
+      b.addCylinder([-0.11, 0, 0], [-0.21, 0.065, 0], 0.012, 0.032, [0.30, 0.62, 0.94], 6);
+      b.addCylinder([-0.11, 0, 0], [-0.21,-0.065, 0], 0.012, 0.032, [0.30, 0.62, 0.94], 6);
+      b.addSphere(-0.01, 0.062, 0, 0.055, 0.028, 0.008, [0.36, 0.68, 0.96], 8, 6);
+      for (const s of [-1, 1]) b.addSphere(0.085, 0.015, s*0.028, 0.014, 0.014, 0.01, [0.06, 0.08, 0.12], 8, 6);
+      return b.build();
+    })();
+
+    // ==================== ARCHITECTURAL COASTAL BRIDGE & RICH PROPS ====================
+    function makeUnitBox() { const b = new MeshBuilder(); b.addBox(0,0,0, 1,1,1, [1,1,1]); return b.build(); }
+    const whiteBoxMesh = makeUnitBox();
+
+    const shadowDiscMesh = (() => {
+      const b = new MeshBuilder(), segs = 24;
+      b.pushV(0, 0.006, 0, 0, 1, 0, [0.04, 0.06, 0.10]);
+      for (let i = 0; i <= segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        b.pushV(Math.cos(a), 0.006, Math.sin(a), 0, 1, 0, [0.04, 0.06, 0.10]);
+      }
+      for (let i = 0; i < segs; i++) b.tri(0, 2+i, 1+i);
+      return b.build();
+    })();
+
+    // Architectural 6m Seaside Bridge Railing Bay (Stone Pier Bollard + Balusters + Double Rails + Timber Cap!)
+    const bridgeRailBayMesh = (() => {
+      const b = new MeshBuilder();
+      const stone = [0.80, 0.79, 0.76];
+      const stoneCap = [0.88, 0.87, 0.84];
+      const wood = [0.58, 0.40, 0.27];
+      const railMetal = [0.22, 0.26, 0.32];
+
+      // Main stone pier bollard at x = 0
+      b.addBox(0, 0.56, 0, 0.34, 0.96, 0.32, stone);
+      b.addBox(0, 1.07, 0, 0.42, 0.08, 0.40, stoneCap);
+      b.addBox(0, 0.14, 0, 0.40, 0.14, 0.38, stoneCap);
+
+      // Two intermediate timber posts at x = 2.0 and 4.0
+      for (const px of [2.0, 4.0]) {
+        b.addBox(px, 0.54, 0, 0.11, 0.90, 0.11, wood);
+        b.addBox(px, 1.01, 0, 0.15, 0.05, 0.15, wood);
+      }
+
+      // Continuous top wooden handrail + lower rail + middle steel cable bar across full 6.0m bay
+      b.addBox(3.0, 0.99, 0, 6.0, 0.07, 0.13, wood);
+      b.addBox(3.0, 0.24, 0, 6.0, 0.055, 0.08, wood);
+      b.addCylinder([0.15, 0.62, 0], [5.85, 0.62, 0], 0.015, 0.015, railMetal, 6, false);
+
+      // Refined slender vertical balusters every 0.40m!
+      for (let x = 0.40; x <= 5.65; x += 0.40) {
+        if (Math.abs(x - 2.0) < 0.12 || Math.abs(x - 4.0) < 0.12) continue;
+        b.addCylinder([x, 0.24, 0], [x, 0.97, 0], 0.016, 0.016, railMetal, 6, false);
+      }
+      return b.build();
+    })();
+
+    // Right-Side Low Architectural Sea-Bridge Guardrail Bay (6m: Low Stone Curb + Bollards + Sleek Steel Guardrails)
+    // Kept low (~0.58m) so it frames the right side solidly without blocking the hero camera!
+    const rightGuardBayMesh = (() => {
+      const b = new MeshBuilder();
+      const stone = [0.78, 0.77, 0.74];
+      const stoneCap = [0.87, 0.86, 0.83];
+      const steel = [0.68, 0.73, 0.78];
+
+      // Low stone pier bollard at x = 0
+      b.addBox(0, 0.34, 0, 0.28, 0.54, 0.26, stone);
+      b.addBox(0, 0.63, 0, 0.34, 0.06, 0.32, stoneCap);
+
+      // Low concrete safety curb base running full 6m
+      b.addBox(3.0, 0.17, 0, 6.0, 0.20, 0.18, stone);
+
+      // Intermediate steel stanchions + double horizontal brushed-steel rails
+      for (const px of [1.5, 3.0, 4.5]) {
+        b.addCylinder([px, 0.24, 0], [px, 0.57, 0], 0.022, 0.022, steel, 8, false);
+      }
+      b.addCylinder([0.12, 0.56, 0], [5.88, 0.56, 0], 0.022, 0.022, steel, 8, false);
+      b.addCylinder([0.12, 0.40, 0], [5.88, 0.40, 0], 0.014, 0.014, steel, 8, false);
+      return b.build();
+    })();
+
+    // Under-Bridge Concrete Support Pier & Cross-Beam (descends cleanly into the ocean water!)
+    const bridgePierMesh = (() => {
+      const b = new MeshBuilder();
+      const conc = [0.70, 0.71, 0.73];
+      const concDark = [0.56, 0.58, 0.61];
+      // Horizontal cross-beam supporting the bridge deck
+      b.addBox(0, -0.46, -0.05, 0.65, 0.32, 4.35, concDark);
+      // Twin massive fluted columns descending into ocean (z = -1.75 and +1.65)
+      for (const pz of [-1.75, 1.65]) {
+        b.addCylinder([0, -2.1, pz], [0, -0.48, pz], 0.34, 0.28, conc, 12);
+        b.addBox(0, -0.58, pz, 0.74, 0.18, 0.74, concDark); // capital block
+        b.addCylinder([0, -1.25, pz], [0, -0.92, pz], 0.44, 0.38, concDark, 12); // waterline plinth
+      }
+      return b.build();
+    })();
+
+    // Ornate Vintage Coastal Street Lamp (fluted base, scroll bracket, hexagonal lantern)
+    const lampPostMesh = (() => {
+      const b = new MeshBuilder();
+      const iron = [0.16, 0.20, 0.25], brass = [0.76, 0.60, 0.28];
+      b.addCylinder([0, 0.08, 0], [0, 0.48, 0], 0.11, 0.072, iron, 10);
+      b.addCylinder([0, 0.48, 0], [0, 2.80, 0], 0.056, 0.032, iron, 10);
+      b.addTorus(0.055, 0.016, brass, 12, 6); // base collar ring
+      b.addTubeSpline([[0, 2.74, 0], [0, 2.98, 0.18], [0, 2.88, 0.36]], 0.024, iron, 8);
+      // Decorative scroll brace
+      b.addTubeSpline([[0, 2.48, 0.03], [0, 2.66, 0.16], [0, 2.86, 0.24]], 0.012, iron, 6);
+      // Hexagonal lantern roof & cap
+      b.addCylinder([0, 2.88, 0.36], [0, 2.98, 0.36], 0.13, 0.02, iron, 6);
+      b.addCylinder([0, 2.64, 0.36], [0, 2.69, 0.36], 0.05, 0.10, iron, 6);
+      return b.build();
+    })();
+
+    const lampBulbMesh = (() => {
+      const b = new MeshBuilder();
+      b.addCylinder([0, 2.69, 0.36], [0, 2.88, 0.36], 0.075, 0.092, [1.0, 0.93, 0.68], 6);
+      return b.build();
+    })();
+
+    // Coastal Wooden Bench (sits on boardwalk facing road/sea!)
+    const benchMesh = (() => {
+      const b = new MeshBuilder();
+      const wood = [0.64, 0.42, 0.25], iron = [0.18, 0.21, 0.26];
+      // Slatted seat & backrest
+      for (let i = 0; i < 3; i++) {
+        b.addBox(0, 0.42, -0.10 + i * 0.10, 1.15, 0.035, 0.075, wood);
+        b.addBox(0, 0.56 + i * 0.095, -0.18 - i * 0.015, 1.15, 0.065, 0.032, wood);
+      }
+      // Cast-iron legs & armrests
+      for (const sx of [-0.46, 0.46]) {
+        b.addBox(sx, 0.21, -0.12, 0.05, 0.42, 0.05, iron);
+        b.addBox(sx, 0.21,  0.12, 0.05, 0.42, 0.05, iron);
+        b.addBox(sx, 0.58, -0.18, 0.045, 0.42, 0.045, iron);
+        b.addBox(sx, 0.56,  0.00, 0.045, 0.035, 0.34, iron);
+      }
+      return b.build();
+    })();
+
+    // Terracotta Planter Box with Coastal Shrub & Flowers!
+    const planterMesh = (() => {
+      const b = new MeshBuilder();
+      const pot = [0.76, 0.42, 0.28], potRim = [0.84, 0.48, 0.33];
+      const leaf1 = [0.20, 0.52, 0.30], leaf2 = [0.28, 0.62, 0.36];
+      b.addBox(0, 0.22, 0, 0.66, 0.36, 0.44, pot);
+      b.addBox(0, 0.41, 0, 0.72, 0.06, 0.50, potRim);
+      b.addSphere(-0.14, 0.54, 0, 0.20, 0.18, 0.19, leaf1, 10, 8);
+      b.addSphere( 0.12, 0.56, 0.02, 0.22, 0.20, 0.20, leaf2, 10, 8);
+      b.addSphere( 0.00, 0.64,-0.04, 0.17, 0.16, 0.16, leaf1, 10, 8);
+      // Tiny bright flower blossoms
+      for (const [fx, fy, fz, col] of [
+        [-0.18, 0.66, 0.10, [1.0, 0.78, 0.24]],
+        [ 0.14, 0.70, 0.11, [0.98, 0.44, 0.54]],
+        [ 0.02, 0.75,-0.02, [1.0, 0.90, 0.32]],
+        [ 0.22, 0.62,-0.08, [0.98, 0.52, 0.62]]
+      ]) b.addSphere(fx, fy, fz, 0.042, 0.042, 0.042, col, 6, 6);
+      return b.build();
+    })();
+
+    // Red-and-White Life Preserver Buoy (mounted on seaside railing pillar!)
+    const lifebuoyMesh = (() => {
+      const b = new MeshBuilder();
+      b.addTorus(0.18, 0.058, [0.96, 0.97, 0.98], 20, 8);
+      for (let i = 0; i < 4; i++) {
+        b.addTorus(0.18, 0.062, [0.90, 0.20, 0.22], 6, 8, Math.PI * 0.22, i * Math.PI * 0.5 - 0.34);
+      }
+      return b.build();
+    })();
+
+    // Floating Red Maritime Channel Buoy in the ocean
+    const seaBuoyMesh = (() => {
+      const b = new MeshBuilder();
+      b.addCylinder([0, -0.1, 0], [0, 0.28, 0], 0.34, 0.30, [0.88, 0.22, 0.22], 12);
+      b.addCylinder([0, 0.28, 0], [0, 0.78, 0], 0.16, 0.04, [0.95, 0.96, 0.98], 8);
+      b.addSphere(0, 0.82, 0, 0.06, 0.06, 0.06, [1.0, 0.86, 0.25], 8, 6);
+      return b.build();
+    })();
+
+    // Multi-Peak Sculpted Coastal Archipelago Mountain Range (Way richer than a smooth oval!)
+    function buildCoastRange(rockCol, topCol) {
+      const b = new MeshBuilder();
+      const peaks = [
+        { x: -3.6, y: 0.0, z: 0.2, rx: 3.4, ry: 2.3, rz: 2.4 },
+        { x: -0.6, y: 0.2, z: -0.5, rx: 4.2, ry: 3.6, rz: 3.0 },
+        { x:  2.8, y: 0.1, z: 0.4, rx: 3.6, ry: 2.7, rz: 2.6 },
+        { x:  5.6, y: -0.2, z: -0.2, rx: 2.8, ry: 1.7, rz: 2.2 },
+      ];
+      for (const pk of peaks) {
+        b.addSphere(pk.x, pk.y - 0.8, pk.z, pk.rx, pk.ry, pk.rz, rockCol, 14, 10, (x, y, z) => {
+          const ridge = Math.sin(x * 5.0 + z * 4.0) * 0.12;
+          const t = Math.max(0, Math.min(1, (y + ridge - 0.12) * 2.2));
+          return [
+            rockCol[0] * (1 - t) + topCol[0] * t,
+            rockCol[1] * (1 - t) + topCol[1] * t,
+            rockCol[2] * (1 - t) + topCol[2] * t
+          ];
+        });
+      }
+      return b.build();
+    }
+
+    const lighthouseMesh = (() => {
+      const b = new MeshBuilder();
+      b.addCylinder([0, 0, 0], [0, 1.4, 0], 0.75, 0.58, [0.94, 0.95, 0.97], 14);
+      b.addCylinder([0, 1.4, 0], [0, 2.3, 0], 0.58, 0.48, [0.86, 0.21, 0.24], 14);
+      b.addCylinder([0, 2.3, 0], [0, 3.4, 0], 0.48, 0.39, [0.94, 0.95, 0.97], 14);
+      b.addCylinder([0, 3.4, 0], [0, 4.1, 0], 0.39, 0.34, [0.86, 0.21, 0.24], 14);
+      b.addCylinder([0, 4.1, 0], [0, 4.3, 0], 0.46, 0.46, [0.22, 0.26, 0.32], 14);
+      b.addCylinder([0, 4.85, 0], [0, 5.45, 0], 0.42, 0.03, [0.80, 0.18, 0.22], 14);
+      // Keeper's cottage next to lighthouse!
+      b.addBox(1.25, 0.45, 0.2, 1.15, 0.80, 0.85, [0.92, 0.90, 0.85]);
+      b.addCylinder([0.65, 0.92, 0.2], [1.85, 0.92, 0.2], 0.56, 0.56, [0.76, 0.26, 0.22], 3);
+      // Layered rocky islet
+      b.addSphere(0.3, -0.5, 0, 3.1, 1.0, 2.5, [0.34, 0.36, 0.41], 14, 8);
+      b.addSphere(-1.8, -0.65, 0.6, 1.6, 0.65, 1.4, [0.30, 0.33, 0.38], 10, 6);
+      return b.build();
+    })();
+
+    const beaconBeamMesh = (() => {
+      const b = new MeshBuilder();
+      b.addCylinder([0, 0, 0], [11.0, -0.5, 0], 0.26, 2.5, [1.0, 0.92, 0.62], 12, false);
+      return b.build();
+    })();
+
+    const sailboatMesh = (() => {
+      const b = new MeshBuilder();
+      b.addSphere(0, 0.12, 0, 0.72, 0.18, 0.24, [0.18, 0.26, 0.38], 12, 8);
+      b.addBox(0, 0.24, 0, 0.56, 0.08, 0.26, [0.86, 0.82, 0.74]); // cabin
+      b.addCylinder([0, 0.20, 0], [0, 1.72, 0], 0.026, 0.018, [0.84, 0.86, 0.88], 6);
+      b.pushV(0.03, 0.34, 0, 0, 0, 1, [0.96, 0.96, 0.98]);
+      b.pushV(0.64, 0.34, 0.09, 0, 0, 1, [0.92, 0.94, 0.96]);
+      b.pushV(0.03, 1.66, 0, 0, 0, 1, [0.98, 0.98, 0.99]);
+      b.tri(b.vCount()-3, b.vCount()-2, b.vCount()-1);
+      b.pushV(-0.04, 0.36, 0, 0, 0, 1, [0.94, 0.95, 0.97]);
+      b.pushV(-0.50, 0.36, 0.06, 0, 0, 1, [0.90, 0.92, 0.95]);
+      b.pushV(-0.04, 1.40, 0, 0, 0, 1, [0.98, 0.98, 0.99]);
+      b.tri(b.vCount()-3, b.vCount()-1, b.vCount()-2);
+      return b.build();
+    })();
+
+    const cloudMesh = (() => {
+      const b = new MeshBuilder();
+      const c = [0.96, 0.97, 0.99];
+      b.addSphere(0, 0, 0, 0.95, 0.44, 0.56, c, 12, 8);
+      b.addSphere(-0.68, -0.06, 0.10, 0.60, 0.36, 0.44, c, 10, 8);
+      b.addSphere( 0.72, -0.04,-0.08, 0.66, 0.38, 0.46, c, 10, 8);
+      b.addSphere( 0.16,  0.28, 0.05, 0.54, 0.36, 0.40, c, 10, 8);
+      return b.build();
+    })();
+
+    const sakuraTreeMesh = (() => {
+      const b = new MeshBuilder();
+      const bark = [0.34, 0.23, 0.20];
+      b.addCylinder([0, 0, 0], [0.08, 1.75, 0], 0.15, 0.08, bark, 8);
+      b.addCylinder([0.05, 1.2, 0], [-0.45, 1.85, 0.25], 0.06, 0.03, bark, 6);
+      b.addCylinder([0.05, 1.35, 0], [0.48, 1.92, -0.22], 0.06, 0.03, bark, 6);
+      b.addSphere( 0.05, 2.35, 0, 0.92, 0.62, 0.88, [0.98, 0.68, 0.80], 12, 10);
+      b.addSphere(-0.55, 2.00, 0.32, 0.64, 0.48, 0.60, [1.0, 0.80, 0.88], 10, 8);
+      b.addSphere( 0.58, 2.05,-0.28, 0.66, 0.50, 0.62, [1.0, 0.80, 0.88], 10, 8);
+      b.addSphere( 0.18, 2.75, 0.18, 0.55, 0.42, 0.52, [1.0, 0.88, 0.93], 10, 8);
+      return b.build();
+    })();
+
+    const snowPineMesh = (() => {
+      const b = new MeshBuilder();
+      b.addCylinder([0, 0, 0], [0, 0.95, 0], 0.14, 0.09, [0.28, 0.20, 0.16], 8);
+      b.addCylinder([0, 0.70, 0], [0, 1.90, 0], 0.85, 0.18, [0.14, 0.32, 0.30], 10);
+      b.addCylinder([0, 1.45, 0], [0, 2.65, 0], 0.66, 0.12, [0.14, 0.32, 0.30], 10);
+      b.addCylinder([0, 2.15, 0], [0, 3.25, 0], 0.45, 0.02, [0.92, 0.96, 1.0], 10);
+      b.addCylinder([0, 1.55, 0], [0, 2.00, 0], 0.60, 0.22, [0.92, 0.96, 1.0], 10);
+      return b.build();
+    })();
+
+    const particleSphereMesh = (() => { const b = new MeshBuilder(); b.addSphere(0,0,0, 1,1,1, [1,1,1], 8, 6); return b.build(); })();
+    const petalMesh = (() => { const b = new MeshBuilder(); b.addSphere(0,0,0, 0.06,0.012,0.04, [1.0,0.78,0.87], 6, 4); return b.build(); })();
+    const gullBodyMesh = (() => {
+      const b = new MeshBuilder();
+      b.addSphere(0, 0, 0, 0.20, 0.065, 0.075, [0.95, 0.96, 0.98], 10, 6);
+      b.addCylinder([0.16, 0, 0], [0.27, -0.01, 0], 0.022, 0.005, [0.96, 0.72, 0.22], 6);
+      return b.build();
+    })();
+    const gullWingMesh = (() => { const b = new MeshBuilder(); b.addBox(0,0,0.22, 0.14,0.018,0.44, [0.92,0.94,0.96]); return b.build(); })();
+
+    // ==================== DYNAMIC 3D SCARF ====================
+    const scarfBufP = gl.createBuffer(), scarfBufN = gl.createBuffer(), scarfBufC = gl.createBuffer(), scarfBufI = gl.createBuffer();
+    let scarfCount = 0;
+
+    function updateScarfMesh(t, speed, boost) {
+      const b = new MeshBuilder();
+      const amp = 0.055 + speed * 0.045 + (boost > 0 ? 0.07 : 0);
+      const pts = [];
+      for (let i = 0; i <= 7; i++) {
+        const u = i / 7, len = 0.72 + speed * 0.16;
+        pts.push([
+          0.10 - u * len,
+          0.44 - u * 0.06 + Math.sin(t * (9 + speed * 4) - u * 4.5) * amp * u,
+          -0.07 + Math.cos(t * (7 + speed * 3.5) - u * 4.0) * (amp * 0.85) * u
+        ]);
+      }
+      b.addTubeSpline(pts, [0.032,0.030,0.028,0.026,0.024,0.022,0.020,0.014], [0.90,0.25,0.38], 6,
+        (u) => u > 0.78 ? [0.98,0.46,0.56] : [0.90,0.25,0.38]);
+      gl.bindBuffer(gl.ARRAY_BUFFER, scarfBufP); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(b.p), gl.DYNAMIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, scarfBufN); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(b.n), gl.DYNAMIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, scarfBufC); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(b.c), gl.DYNAMIC_DRAW);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, scarfBufI); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(b.idx), gl.DYNAMIC_DRAW);
+      scarfCount = b.idx.length;
+    }
+
+    // ==================== STATE & CINEMA CAMERA ====================
+    const DEFAULT_CAM = { yaw: 0.36, pitch: 0.19, dist: 4.65 };
+    const state = {
+      playing: true, speedMult: 1.0, sceneIdx: 0,
+      time: 0, distance: 0, wheelAngle: 0, crankAngle: 0.5,
+      jumpY: 0, jumpVy: 0, pitch: 0, pitchVel: 0, squash: 0,
+      boostTimer: 0, mouthOpen: 0, pouchBounce: 0, pouchVel: 0, gulpProgress: -1,
+      wingFlutter: 0, bellWave: 0, fishCaught: 0,
+      camYaw: DEFAULT_CAM.yaw, camPitch: DEFAULT_CAM.pitch, camDist: DEFAULT_CAM.dist,
+      targetYaw: DEFAULT_CAM.yaw, targetPitch: DEFAULT_CAM.pitch, targetDist: DEFAULT_CAM.dist,
+      fishes: [], particles: [], popups: [],
+      ambientFlakes: Array.from({ length: 36 }, (_, i) => ({
+        x: (i * 0.73 % 14) - 7, y: (i * 0.91 % 4.5) + 0.3, z: ((i * 1.37) % 6) - 3,
+        phase: i * 1.1, spd: 0.6 + (i % 5) * 0.2
+      })),
+      gulls: [
+        { x: 3.5, y: 3.4, z: -4.8, phase: 0.2, spd: 1.6, startled: 0 },
+        { x: -2.2, y: 4.1, z: -6.5, phase: 2.4, spd: 1.2, startled: 0 },
+        { x: 6.4, y: 3.0, z: -5.4, phase: 4.1, spd: 1.9, startled: 0 },
+      ]
+    };
+
+    // ==================== WEB AUDIO SYNTH ====================
+    let audioCtx = null;
+    function getAudio() {
+      if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+    function playBellSound() {
+      const ac = getAudio(); if (!ac) return;
+      const now = ac.currentTime;
+      [0, 0.13].forEach((off, idx) => {
+        const o1 = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain();
+        o1.type = 'sine'; o2.type = 'triangle';
+        o1.frequency.setValueAtTime(idx === 0 ? 1568 : 1760, now + off);
+        o2.frequency.setValueAtTime(idx === 0 ? 3136 : 3520, now + off);
+        g.gain.setValueAtTime(0.001, now + off);
+        g.gain.exponentialRampToValueAtTime(0.11, now + off + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + off + 0.38);
+        o1.connect(g); o2.connect(g); g.connect(ac.destination);
+        o1.start(now + off); o2.start(now + off); o1.stop(now + off + 0.4); o2.stop(now + off + 0.4);
+      });
+    }
+    function playJumpSound() {
+      const ac = getAudio(); if (!ac) return;
+      const now = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(190, now); o.frequency.exponentialRampToValueAtTime(420, now + 0.14);
+      g.gain.setValueAtTime(0.08, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.17);
+    }
+    function playCatchSound() {
+      const ac = getAudio(); if (!ac) return;
+      const now = ac.currentTime;
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(freq, now + i * 0.055);
+        g.gain.setValueAtTime(0.08, now + i * 0.055);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.14);
+        o.connect(g); g.connect(ac.destination); o.start(now + i * 0.055); o.stop(now + i * 0.055 + 0.15);
+      });
+    }
+
+    // ==================== ACTIONS & INPUT ====================
+    function triggerJump() {
+      if (!state.playing) togglePlay();
+      if (state.jumpY < 0.04) {
+        state.jumpVy = 4.55; state.pitchVel = 2.4; state.wingFlutter = 0.85;
+        playJumpSound(); spawnDust(-0.78, 0.06, 0, 8);
+      } else { state.pitchVel += 0.6; state.wingFlutter = 0.65; }
+    }
+    function tossFish() {
+      if (!state.playing) togglePlay();
+      const sx = 4.6, sy = 1.65 + (Math.random() - 0.5) * 0.35, sz = (Math.random() - 0.5) * 0.35;
+      const tx = 0.34, ty = 2.08, tz = 0, T = 0.86, g = -6.8;
+      state.fishes.push({ x: sx, y: sy, z: sz, vx: (tx - sx)/T, vy: (ty - sy - 0.5*g*T*T)/T, vz: (tz - sz)/T, g, alive: true });
+    }
+    function ringBell() { state.bellWave = 1.0; playBellSound(); state.gulls.forEach(g => { g.startled = 1.0; }); }
+    function cycleScene() { state.sceneIdx = (state.sceneIdx + 1) % SCENES.length; sceneLabel.textContent = SCENES[state.sceneIdx].name; }
+    function togglePlay() {
+      state.playing = !state.playing;
+      playIcon.textContent = state.playing ? '⏸' : '▶';
+      playText.textContent = state.playing ? '暂停' : '播放';
+    }
+    function spawnDust(x, y, z, count, col = [0.88, 0.84, 0.76]) {
+      for (let i = 0; i < count; i++) {
+        state.particles.push({
+          x: x + (Math.random()-0.5)*0.25, y: y + Math.random()*0.08, z: z + (Math.random()-0.5)*0.22,
+          vx: -1.4 - Math.random()*1.5, vy: 0.4 + Math.random()*1.1, vz: (Math.random()-0.5)*0.7,
+          r: 0.035 + Math.random()*0.04, life: 0.45 + Math.random()*0.25, maxLife: 0.7, col
+        });
+      }
+    }
+    function spawnSparkles(x, y, z, count) {
+      for (let i = 0; i < count; i++) {
+        const a = (Math.PI * 2 * i) / count, spd = 1.1 + Math.random() * 1.0;
+        state.particles.push({
+          x, y, z, vx: Math.cos(a)*spd, vy: Math.sin(a)*spd + 0.6, vz: (Math.random()-0.5)*1.2,
+          r: 0.035 + Math.random()*0.025, life: 0.5 + Math.random()*0.25, maxLife: 0.75,
+          col: i % 2 === 0 ? [1.0, 0.84, 0.35] : [0.45, 0.95, 0.90]
+        });
+      }
+    }
+
+    let dragging = false, dragDist = 0, lastPx = 0, lastPy = 0;
+    glCanvas.addEventListener('pointerdown', (e) => {
+      dragging = true; dragDist = 0; lastPx = e.clientX; lastPy = e.clientY;
+      glCanvas.setPointerCapture(e.pointerId);
+    });
+    glCanvas.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastPx, dy = e.clientY - lastPy;
+      lastPx = e.clientX; lastPy = e.clientY;
+      dragDist += Math.hypot(dx, dy);
+      state.targetYaw -= dx * 0.0085;
+      state.targetPitch = Math.max(0.03, Math.min(1.18, state.targetPitch + dy * 0.0065));
+    });
+    glCanvas.addEventListener('pointerup', () => {
+      if (!dragging) return;
+      dragging = false;
+      if (dragDist < 6) triggerJump();
+    });
+    glCanvas.addEventListener('dblclick', () => {
+      state.targetYaw = DEFAULT_CAM.yaw; state.targetPitch = DEFAULT_CAM.pitch; state.targetDist = DEFAULT_CAM.dist;
+    });
+    glCanvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      state.targetDist = Math.max(2.35, Math.min(8.2, state.targetDist + e.deltaY * 0.0032));
+    }, { passive: false });
+
+    btnPlay.addEventListener('click', togglePlay);
+    btnJump.addEventListener('click', triggerJump);
+    btnFish.addEventListener('click', tossFish);
+    btnBell.addEventListener('click', ringBell);
+    btnScene.addEventListener('click', cycleScene);
+    speedSlider.addEventListener('input', (e) => {
+      state.speedMult = parseFloat(e.target.value);
+      speedReadout.textContent = state.speedMult.toFixed(1) + '×';
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.code === 'Space') { e.preventDefault(); triggerJump(); }
+      else if (e.key === 'f' || e.key === 'F') tossFish();
+      else if (e.key === 'b' || e.key === 'B') ringBell();
+      else if (e.key === 'p' || e.key === 'P') togglePlay();
+      else if (e.key === 't' || e.key === 'T') cycleScene();
+    });
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const r = stageWrap.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0) return;
+      glCanvas.width = Math.round(r.width * dpr); glCanvas.height = Math.round(r.height * dpr);
+      hudCanvas.width = Math.round(r.width * dpr); hudCanvas.height = Math.round(r.height * dpr);
+      gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+    }
+    new ResizeObserver(resize).observe(stageWrap);
+    resize();
+
+    // ==================== IK & SEGMENT MATRIX ====================
+    function solveIK3D(hx, hy, px, py, L1, L2) {
+      const dx = px - hx, dy = py - hy;
+      const d = Math.max(0.05, Math.min(Math.hypot(dx, dy), L1 + L2 - 0.01));
+      const base = Math.atan2(dy, dx);
+      const cosA = Math.max(-1, Math.min(1, (L1*L1 + d*d - L2*L2) / (2*L1*d)));
+      const ang = base + Math.acos(cosA);
+      return [hx + Math.cos(ang) * L1, hy + Math.sin(ang) * L1];
+    }
+    function segMatrix(p1, p2) {
+      const dx = p2[0]-p1[0], dy = p2[1]-p1[1], dz = p2[2]-p1[2];
+      const len = Math.hypot(dx, dy, dz) || 1e-4;
+      const uy = dx/len, vy = dy/len, wy = dz/len;
+      const ref = Math.abs(vy) < 0.92 ? [0,1,0] : [1,0,0];
+      const ux = vnorm(vcross(ref, [uy, vy, wy]));
+      const uz = vcross(ux, [uy, vy, wy]);
+      return new Float32Array([ux[0],ux[1],ux[2],0, dx,dy,dz,0, uz[0],uz[1],uz[2],0, p1[0],p1[1],p1[2],1]);
+    }
+
+    // ==================== UPDATE ====================
+    function update(dt) {
+      const camLerp = Math.min(1, dt * 10);
+      state.camYaw += (state.targetYaw - state.camYaw) * camLerp;
+      state.camPitch += (state.targetPitch - state.camPitch) * camLerp;
+      state.camDist += (state.targetDist - state.camDist) * camLerp;
+
+      if (!state.playing) return;
+      state.time += dt;
+
+      if (state.boostTimer > 0) state.boostTimer = Math.max(0, state.boostTimer - dt);
+      const boostFactor = state.boostTimer > 0 ? 1 + 0.55 * Math.sin((state.boostTimer / 1.4) * Math.PI) : 1;
+      const effSpeed = state.speedMult * boostFactor;
+      const groundVel = 3.2 * effSpeed;
+
+      state.distance += groundVel * dt;
+      state.wheelAngle -= (groundVel / WHEEL_R) * dt;
+      state.crankAngle -= (groundVel / (WHEEL_R * 1.95)) * dt;
+
+      if (state.jumpY > 0 || state.jumpVy > 0) {
+        state.jumpVy -= 13.8 * dt;
+        state.jumpY += state.jumpVy * dt;
+        if (state.jumpY <= 0) {
+          state.jumpY = 0; state.jumpVy = 0; state.squash = 0.14;
+          spawnDust(0.82, 0.05, 0, 6); spawnDust(-0.78, 0.05, 0, 6);
+        }
+      }
+
+      const targetPitch = state.boostTimer > 0.2 ? 0.09 : 0;
+      state.pitchVel += ((targetPitch - state.pitch) * 26 - state.pitchVel * 6.5) * dt;
+      state.pitch = Math.max(-0.18, Math.min(0.46, state.pitch + state.pitchVel * dt));
+      state.squash *= Math.exp(-12 * dt);
+      state.wingFlutter = Math.max(0, state.wingFlutter - dt * 1.5);
+      state.bellWave = Math.max(0, state.bellWave - dt * 1.5);
+
+      const pedalBump = Math.sin(state.crankAngle * 2) * 0.06 * effSpeed;
+      state.pouchVel += ((pedalBump - state.pouchBounce) * 52 - state.pouchVel * 7.2) * dt;
+      state.pouchBounce += state.pouchVel * dt;
+
+      if (state.gulpProgress >= 0) { state.gulpProgress += dt * 1.45; if (state.gulpProgress > 1) state.gulpProgress = -1; }
+
+      const beakX = 0.34, beakY = 2.08 + state.jumpY, beakZ = 0;
+      let wantMouth = 0;
+      for (const f of state.fishes) {
+        if (!f.alive) continue;
+        f.vy += f.g * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.z += f.vz * dt;
+        const dist = Math.hypot(f.x - beakX, f.y - beakY, f.z - beakZ);
+        if (dist < 2.6) wantMouth = Math.max(wantMouth, Math.min(1, (2.6 - dist) / 1.7));
+        if (dist < 0.42) {
+          f.alive = false; state.fishCaught += 1; state.pouchVel += 4.2; state.gulpProgress = 0;
+          state.boostTimer = 1.4; state.wingFlutter = 0.9; playCatchSound();
+          spawnSparkles(beakX + 0.12, beakY, 0, 14);
+          state.popups.push({ x: beakX + 0.1, y: beakY + 0.32, z: 0, text: '🐟 +1 美味加速!', life: 1.0 });
+        }
+        if (f.y < -0.5 || f.x < -6) f.alive = false;
+      }
+      state.fishes = state.fishes.filter(f => f.alive);
+      state.mouthOpen += (wantMouth - state.mouthOpen) * Math.min(1, dt * 14);
+
+      if (effSpeed > 1.7 && state.jumpY === 0 && Math.random() < dt * 12) spawnDust(-0.88, 0.04, 0, 1);
+
+      for (const g of state.gulls) {
+        g.phase += dt * (g.startled > 0 ? 16 : 6);
+        g.x -= (g.spd + groundVel * 0.25 + (g.startled > 0 ? 2.5 : 0)) * dt;
+        if (g.startled > 0) { g.y += 0.9 * dt; g.startled = Math.max(0, g.startled - dt); }
+        else g.y += Math.sin(g.phase * 0.35) * 0.25 * dt;
+        if (g.x < -12 || g.y > 7.5) { g.x = 12 + Math.random() * 4; g.y = 2.8 + Math.random() * 1.6; }
+      }
+
+      const mode = SCENES[state.sceneIdx].mode;
+      if (mode === 'sakura' || mode === 'aurora') {
+        for (const fl of state.ambientFlakes) {
+          fl.phase += dt * 2.4;
+          fl.x -= (groundVel * 0.72 + fl.spd) * dt;
+          fl.y -= (mode === 'sakura' ? 0.55 : 0.75) * fl.spd * dt;
+          fl.z += Math.sin(fl.phase) * 0.45 * dt;
+          if (fl.x < -7.5) fl.x = 7.5;
+          if (fl.y < 0.05) { fl.y = 4.6; fl.x = (Math.random() - 0.2) * 12; }
+        }
+      }
+
+      for (const p of state.particles) { p.x += p.vx*dt; p.y += p.vy*dt; p.z += p.vz*dt; p.vy -= 2.4*dt; p.life -= dt; }
+      state.particles = state.particles.filter(p => p.life > 0);
+      for (const pop of state.popups) { pop.y += 0.55*dt; pop.life -= dt; }
+      state.popups = state.popups.filter(p => p.life > 0);
+    }
+
+    // Cache per-scene multi-peak coastal mountain meshes
+    const rangeCache = {};
+    function getCoastRange(idx) {
+      if (!rangeCache[idx]) rangeCache[idx] = buildCoastRange(SCENES[idx].hillRock, SCENES[idx].hillTop);
+      return rangeCache[idx];
+    }
+
+    // ==================== RENDER 3D SCENE ====================
+    function render() {
+      const W = glCanvas.width, H = glCanvas.height;
+      if (W === 0 || H === 0) return;
+      const S = SCENES[state.sceneIdx];
+
+      const target = [0.02, 1.12 + state.jumpY * 0.35, 0];
+      const breathe = Math.sin(state.time * 1.2) * 0.022;
+      const cp = Math.cos(state.camPitch), sp = Math.sin(state.camPitch);
+      const eye = [
+        target[0] + Math.sin(state.camYaw) * cp * state.camDist,
+        target[1] + sp * state.camDist + breathe,
+        target[2] + Math.cos(state.camYaw) * cp * state.camDist
+      ];
+      const aspect = W / H, fov = 42 * Math.PI / 180;
+      const proj = m4.persp(fov, aspect, 0.1, 140);
+      const view = m4.lookAt(eye, target, [0, 1, 0]);
+      const vp = m4.mul(proj, view);
+      const camFwd = vnorm(vsub(target, eye));
+      const camRight = vnorm(vcross(camFwd, [0, 1, 0]));
+      const camUp = vcross(camRight, camFwd);
+
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+
+      // PASS 1: 3D Sky Dome
+      gl.disable(gl.DEPTH_TEST);
+      gl.useProgram(skyProg);
+      gl.bindBuffer(gl.ARRAY_BUFFER, skyBuf);
+      gl.enableVertexAttribArray(skyLoc.aPos);
+      gl.vertexAttribPointer(skyLoc.aPos, 2, gl.FLOAT, false, 0, 0);
+      gl.uniform3fv(skyLoc.uCamRight, camRight);
+      gl.uniform3fv(skyLoc.uCamUp, camUp);
+      gl.uniform3fv(skyLoc.uCamFwd, camFwd);
+      gl.uniform1f(skyLoc.uAspect, aspect);
+      gl.uniform1f(skyLoc.uTanHalfFov, Math.tan(fov / 2));
+      gl.uniform1f(skyLoc.uTime, state.time);
+      gl.uniform3fv(skyLoc.uSkyTop, S.skyTop);
+      gl.uniform3fv(skyLoc.uSkyMid, S.skyMid);
+      gl.uniform3fv(skyLoc.uSkyBot, S.skyBot);
+      gl.uniform3fv(skyLoc.uSunDir, S.sunDir);
+      gl.uniform3fv(skyLoc.uSunColor, S.sunColor);
+      gl.uniform1f(skyLoc.uStars, S.stars);
+      gl.uniform1f(skyLoc.uAurora, S.aurora);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+      // PASS 2: 3D Scene
+      gl.enable(gl.DEPTH_TEST);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.useProgram(meshProg);
+      gl.enableVertexAttribArray(mLoc.aPos);
+      gl.enableVertexAttribArray(mLoc.aNorm);
+      gl.enableVertexAttribArray(mLoc.aCol);
+
+      gl.uniformMatrix4fv(mLoc.uVP, false, vp);
+      gl.uniform3fv(mLoc.uLightDir, S.sunDir);
+      gl.uniform3fv(mLoc.uLightColor, S.lightColor);
+      gl.uniform3fv(mLoc.uAmbSky, S.ambSky);
+      gl.uniform3fv(mLoc.uAmbGround, S.ambGround);
+      gl.uniform3fv(mLoc.uRimColor, S.rimColor);
+      gl.uniform3fv(mLoc.uFogColor, S.fogColor);
+      gl.uniform3fv(mLoc.uCamPos, eye);
+      gl.uniform1f(mLoc.uFogNear, 18.0);
+      gl.uniform1f(mLoc.uFogFar, 68.0);
+      gl.uniform1f(mLoc.uScrollX, state.distance);
+      gl.uniform1f(mLoc.uTime, state.time);
+      gl.uniform1f(mLoc.uLampGlow, S.lampGlow);
+
+      renderBridgeAndEnvironment(S);
+      renderBikeAndPelican();
+      renderDynamicEntities(S);
+
+      gl.disableVertexAttribArray(mLoc.aNorm);
+      gl.disableVertexAttribArray(mLoc.aCol);
+
+      // PASS 3: Crisp HUD
+      renderHUD(vp, W, H);
+    }
+
+    function renderBridgeAndEnvironment(S) {
+      // 1. VAST 360° ANIMATED SPARKLING OCEAN (extends BOTH sides of bridge — zero empty void!)
+      drawMesh(whiteBoxMesh, m4.mul(m4.trans(0, -1.20, 0), m4.scale(160, 0.2, 160)), {
+        mat: 3.0, colA: S.seaDeep, colB: S.seaShallow
+      });
+
+      // 2. REALISTIC PROCEDURAL ASPHALT BRIDGE ROAD (z in [-1.25, +1.63])
+      drawMesh(whiteBoxMesh, m4.mul(m4.trans(0, -0.06, 0.19), m4.scale(110, 0.12, 2.88)), {
+        mat: 1.0, colA: S.roadColor, colB: S.laneAccent, lineCol: S.lineColor
+      });
+
+      // 3. REALISTIC SEASIDE WOODEN BOARDWALK PROMENADE (z in [-2.26, -1.26], raised +10cm!)
+      drawMesh(whiteBoxMesh, m4.mul(m4.trans(0, 0.04, -1.76), m4.scale(110, 0.12, 1.00)), {
+        mat: 2.0, colA: S.woodColor
+      });
+
+      // 4. ARCHITECTURAL STONE CURBS & BRIDGE DECK STRUCTURAL FASCIA
+      // Left raised stone curb between road and boardwalk
+      drawMesh(whiteBoxMesh, m4.mul(m4.trans(0, 0.05, -1.26), m4.scale(110, 0.14, 0.14)), { mat: 4.0, tint: S.stoneColor });
+      // Right raised stone curb & narrow scenic concrete walk shoulder (z in [+1.63, +2.16])
+      drawMesh(whiteBoxMesh, m4.mul(m4.trans(0, 0.05, 1.89), m4.scale(110, 0.14, 0.54)), { mat: 4.0, tint: S.stoneColor });
+      // Thick concrete bridge deck fascia slab underneath (visible from side & low angles!)
+      drawMesh(whiteBoxMesh, m4.mul(m4.trans(0, -0.22, -0.05), m4.scale(110, 0.28, 4.54)), { mat: 4.0, tint: [S.stoneColor[0]*0.82, S.stoneColor[1]*0.82, S.stoneColor[2]*0.84] });
+      // Overhanging cornice ledge on both seaside & right bridge edges
+      drawMesh(whiteBoxMesh, m4.mul(m4.trans(0, -0.06, -2.30), m4.scale(110, 0.10, 0.14)), { mat: 4.0, tint: S.stoneColor });
+      drawMesh(whiteBoxMesh, m4.mul(m4.trans(0, -0.06,  2.20), m4.scale(110, 0.10, 0.14)), { mat: 4.0, tint: S.stoneColor });
+
+      // 5. DUAL-SIDE ARCHITECTURAL BRIDGE RAILINGS (6m repeating bays synced at exact 1.0x ground speed!)
+      const bayPeriod = 6.0;
+      const bayOff = state.distance % bayPeriod;
+      for (let i = -7; i <= 8; i++) {
+        const bx = i * bayPeriod - bayOff;
+        // Seaside architectural railing (z = -2.18)
+        drawMesh(bridgeRailBayMesh, m4.trans(bx, 0.0, -2.18), { shininess: 16, spec: 0.15 });
+        // Right-side sleek low guardrail (z = +2.06)
+        drawMesh(rightGuardBayMesh, m4.trans(bx, 0.0, 2.06), { shininess: 32, spec: 0.30 });
+      }
+
+      // 6. MASSIVE UNDER-BRIDGE CONCRETE SUPPORT PIERS DESCENDING INTO OCEAN (every 12m!)
+      const pierPeriod = 12.0;
+      const pierOff = state.distance % pierPeriod;
+      for (let i = -4; i <= 4; i++) {
+        const px = i * pierPeriod - pierOff;
+        drawMesh(bridgePierMesh, m4.trans(px, 0.0, 0.0), { mat: 4.0, tint: [0.92, 0.92, 0.94] });
+        // Hang a red-and-white life buoy ring on seaside pier pillar every 12m!
+        drawMesh(lifebuoyMesh, m4.trans(px, 0.62, -2.01), { shininess: 22, spec: 0.22 });
+      }
+
+      // 7. BOARDWALK STREET FURNITURE: Vintage Lamps (9m), Wooden Sea-View Benches & Terracotta Planters (12m)
+      const lampPeriod = 9.0;
+      const lampOff = state.distance % lampPeriod;
+      for (let i = -4; i <= 5; i++) {
+        const lx = i * lampPeriod - lampOff;
+        drawMesh(lampPostMesh, m4.trans(lx, 0.02, -2.06), { shininess: 38, spec: 0.36 });
+        drawMesh(lampBulbMesh, m4.trans(lx, 0.02, -2.06), { emissive: S.lampGlow > 0.2 ? 0.96 : 0.14 });
+      }
+
+      const propPeriod = 12.0;
+      const propOff = state.distance % propPeriod;
+      for (let i = -3; i <= 4; i++) {
+        const px = i * propPeriod - propOff;
+        // Bench tucked neatly against seaside railing (clear of road!)
+        drawMesh(benchMesh, m4.trans(px + 3.2, 0.10, -1.88), { shininess: 14, spec: 0.14 });
+        // Terracotta flower planter box beside bench
+        drawMesh(planterMesh, m4.trans(px + 4.8, 0.10, -1.86), { shininess: 12, spec: 0.10 });
+      }
+
+      // 8. COASTAL SEA PROPS: Bobbing Maritime Buoys, Sailboats, Lighthouse & Multi-Peak Island Ranges
+      const buoyOff = (state.distance * 0.55) % 24;
+      for (let i = -1; i <= 2; i++) {
+        const bx = i * 24 - buoyOff;
+        const bob = Math.sin(state.time * 2.5 + i * 1.9) * 0.07;
+        const tilt = Math.sin(state.time * 1.8 + i) * 0.14;
+        drawMesh(seaBuoyMesh, m4.mul(m4.trans(bx, -1.08 + bob, -6.2), m4.rotZ(tilt)), { shininess: 32, spec: 0.32 });
+      }
+
+      // Distant Sailboats (on BOTH sides of the bridge so orbiting 360° always has life!)
+      for (let i = 0; i < 3; i++) {
+        const bx = (((7 + i * 13) - state.distance * (0.20 + i * 0.05)) % 40 + 40) % 40 - 18;
+        const bz = i === 2 ? 12.5 : (-8.8 - i * 4.8);
+        const bob = Math.sin(state.time * 2.2 + i * 2) * 0.06;
+        drawMesh(sailboatMesh, m4.mul(m4.trans(bx, -1.06 + bob, bz), m4.rotZ(Math.sin(state.time * 1.7 + i) * 0.06)), { spec: 0.22 });
+      }
+
+      // Multi-Peak Coastal Mountain Archipelago (both ocean side & distant land side!)
+      const rangeMesh = getCoastRange(state.sceneIdx);
+      const hillOff = (state.distance * 0.14) % 34;
+      for (let i = -1; i <= 2; i++) {
+        drawMesh(rangeMesh, m4.trans(i * 34 - hillOff, -0.7, -26), { spec: 0.06 });
+        drawMesh(rangeMesh, m4.mul(m4.trans(i * 34 - hillOff + 14, -0.8, 28), m4.rotY(2.6)), { spec: 0.06 });
+      }
+
+      // Scene-specific 3D Sakura Trees or Snow Pines on scenic coastal islets!
+      if (S.mode === 'sakura' || S.mode === 'aurora') {
+        const treeMesh = S.mode === 'sakura' ? sakuraTreeMesh : snowPineMesh;
+        const tPeriod = 9.0, tOff = (state.distance * 0.45) % tPeriod;
+        for (let i = -3; i <= 4; i++) {
+          const tx = i * tPeriod - tOff;
+          // Scenic coastal headland embankment on right (+Z = 8.5) & islets on left (-Z = -13.5)
+          drawMesh(treeMesh, m4.mul(m4.trans(tx, -0.95, 9.2), m4.mul(m4.rotY(i * 1.3), m4.scale(1.15, 1.15, 1.15))), { spec: 0.12 });
+          drawMesh(treeMesh, m4.mul(m4.trans(tx * 1.2 + 3, -0.95, -13.5), m4.scale(1.25, 1.25, 1.25)), { spec: 0.10 });
+        }
+      }
+
+      // 3D Lighthouse + Keeper's Cottage + Sweeping Beacon Beam
+      const lhX = ((12 - state.distance * 0.18) % 38 + 38) % 38 - 17;
+      drawMesh(lighthouseMesh, m4.trans(lhX, -0.55, -15.5), { shininess: 22, spec: 0.22 });
+      if (S.lampGlow > 0.2) {
+        gl.depthMask(false);
+        drawMesh(beaconBeamMesh, m4.mul(m4.trans(lhX, 4.05, -15.5), m4.rotY(state.time * 0.85)), { emissive: 1.0, alpha: 0.22 });
+        gl.depthMask(true);
+      }
+
+      // Volumetric 3D Clouds & Flapping Seagulls
+      const clOff = (state.distance * 0.08 + state.time * 0.22) % 38;
+      for (let i = 0; i < 6; i++) {
+        const cx = ((i * 6.8 - clOff) % 38 + 38) % 38 - 19;
+        const cy = 5.6 + (i % 3) * 1.0;
+        const cz = (i % 3 === 2 ? 15 : -15 - (i % 2) * 8);
+        const sc = 1.25 + (i % 3) * 0.35;
+        drawMesh(cloudMesh, m4.mul(m4.trans(cx, cy, cz), m4.scale(sc, sc * 0.85, sc)), { emissive: 0.22, spec: 0.04 });
+      }
+      for (const g of state.gulls) {
+        const gBase = m4.mul(m4.trans(g.x, g.y, g.z), m4.rotY(Math.PI));
+        drawMesh(gullBodyMesh, gBase, { spec: 0.15 });
+        const flap = Math.sin(g.phase) * 0.55;
+        drawMesh(gullWingMesh, m4.mul(gBase, m4.rotX(flap)), { spec: 0.12 });
+        drawMesh(gullWingMesh, m4.mul(gBase, m4.mul(m4.rotY(Math.PI), m4.rotX(flap))), { spec: 0.12 });
+      }
+    }
+
+    function renderBikeAndPelican() {
+      const jumpScale = Math.max(0.35, 1.0 - state.jumpY * 0.28);
+      gl.depthMask(false);
+      drawMesh(shadowDiscMesh, m4.mul(m4.trans(0.02, 0.004, 0), m4.scale(1.25 * jumpScale, 1, 0.42 * jumpScale)), {
+        emissive: 0.45, alpha: 0.36 * jumpScale
+      });
+      gl.depthMask(true);
+
+      let bikeM = m4.trans(REAR_AXLE[0], REAR_AXLE[1] + state.jumpY, 0);
+      bikeM = m4.mul(bikeM, m4.rotZ(state.pitch));
+      bikeM = m4.mul(bikeM, m4.scale(1 + state.squash * 0.32, 1 - state.squash * 0.45, 1 + state.squash * 0.2));
+      bikeM = m4.mul(bikeM, m4.trans(-REAR_AXLE[0], -REAR_AXLE[1], 0));
+
+      drawMesh(bikeFrameMesh, bikeM, { shininess: 48, spec: 0.45 });
+      drawMesh(wheelMesh, m4.mul(bikeM, m4.mul(m4.trans(REAR_AXLE[0], REAR_AXLE[1], 0), m4.rotZ(state.wheelAngle))), { shininess: 44, spec: 0.4 });
+      drawMesh(wheelMesh, m4.mul(bikeM, m4.mul(m4.trans(FRONT_AXLE[0], FRONT_AXLE[1], 0), m4.rotZ(state.wheelAngle))), { shininess: 44, spec: 0.4 });
+
+      drawMesh(chainringMesh, m4.mul(bikeM, m4.mul(m4.trans(BB[0], BB[1], 0.095), m4.rotZ(state.crankAngle))), { shininess: 56, spec: 0.55 });
+      const chainCount = 13, chainShift = ((-state.crankAngle * 0.145) % 0.08 + 0.08) % 0.08;
+      for (const [yOffR, yOffF, dir] of [[0.082, 0.145, 1], [-0.082, -0.145, -1]]) {
+        const pA = [REAR_AXLE[0], REAR_AXLE[1] + yOffR], pB = [BB[0], BB[1] + yOffF];
+        const ang = Math.atan2(pB[1] - pA[1], pB[0] - pA[0]);
+        for (let i = 0; i < chainCount; i++) {
+          let t = ((i / chainCount) + (dir > 0 ? chainShift : -chainShift) / 0.65);
+          t = ((t % 1) + 1) % 1;
+          drawMesh(linkMesh, m4.mul(bikeM, m4.mul(m4.trans(pA[0]+(pB[0]-pA[0])*t, pA[1]+(pB[1]-pA[1])*t, 0.095), m4.rotZ(ang))), { shininess: 40, spec: 0.4 });
+        }
+      }
+
+      const bobY = Math.sin(state.crankAngle * 2) * 0.025;
+      const bodyLean = -(0.07 + state.speedMult * 0.035);
+      const hipBase = [-0.42, 1.28 + bobY, 0];
+      const torsoM = m4.mul(bikeM, m4.mul(m4.trans(hipBase[0], hipBase[1], 0), m4.rotZ(bodyLean)));
+      drawMesh(pelicanTorsoMesh, torsoM, { shininess: 16, spec: 0.14 });
+
+      updateScarfMesh(state.time, state.speedMult, state.boostTimer);
+      gl.uniformMatrix4fv(mLoc.uModel, false, torsoM);
+      gl.uniform3fv(mLoc.uTint, [1, 1, 1]);
+      gl.uniform1f(mLoc.uMatType, 0.0);
+      gl.uniform1f(mLoc.uEmissive, 0.04);
+      gl.uniform1f(mLoc.uShininess, 12);
+      gl.uniform1f(mLoc.uSpecStrength, 0.12);
+      gl.uniform1f(mLoc.uAlpha, 1.0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, scarfBufP); gl.vertexAttribPointer(mLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, scarfBufN); gl.vertexAttribPointer(mLoc.aNorm, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, scarfBufC); gl.vertexAttribPointer(mLoc.aCol, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, scarfBufI);
+      gl.drawElements(gl.TRIANGLES, scarfCount, gl.UNSIGNED_SHORT, 0);
+
+      if (state.gulpProgress >= 0 && state.gulpProgress <= 1) {
+        const t = state.gulpProgress;
+        drawMesh(gulpMesh, m4.mul(torsoM, m4.trans(0.37*(1-t)+0.18*t+Math.sin(t*Math.PI)*0.04, 0.84*(1-t)+0.40*t, 0)), { shininess: 14, spec: 0.1 });
+      }
+
+      const headTilt = state.mouthOpen * 0.24 - Math.sin(state.crankAngle * 2) * 0.04;
+      const headM = m4.mul(torsoM, m4.mul(m4.trans(0.39, 0.88, 0), m4.rotZ(headTilt)));
+      drawMesh(pelicanHeadUpperMesh, headM, { shininess: 36, spec: 0.34 });
+
+      const pouchJawRot = -state.mouthOpen * 0.44 - state.pouchBounce * 0.12;
+      const pouchScaleY = 1.0 + state.pouchBounce * 0.45 + state.mouthOpen * 0.38;
+      drawMesh(pelicanPouchMesh, m4.mul(headM, m4.mul(m4.rotZ(pouchJawRot), m4.scale(1.0, pouchScaleY, 1.0 + state.mouthOpen * 0.22))), { shininess: 22, spec: 0.22 });
+
+      const fl = Math.sin(state.time * 26) * state.wingFlutter * 0.32;
+      drawMesh(wingLeftMesh,  m4.mul(torsoM, m4.mul(m4.trans(0.14, 0.34,-0.18), m4.mul(m4.rotX(-fl), m4.rotZ(fl*0.4)))), { shininess: 16, spec: 0.14 });
+      drawMesh(wingRightMesh, m4.mul(torsoM, m4.mul(m4.trans(0.14, 0.34, 0.18), m4.mul(m4.rotX( fl), m4.rotZ(fl*0.4)))), { shininess: 16, spec: 0.14 });
+
+      const crankR = 0.20;
+      for (const [side, phase] of [[-1, Math.PI], [1, 0]]) {
+        const ang = state.crankAngle + phase, zCrank = side * 0.16, zPedal = side * 0.22;
+        const px = BB[0] + Math.cos(ang) * crankR, py = BB[1] + Math.sin(ang) * crankR;
+        drawMesh(crankCylMesh, m4.mul(bikeM, segMatrix([BB[0], BB[1], zCrank], [px, py, zCrank])), { shininess: 50, spec: 0.5 });
+        drawMesh(crankCylMesh, m4.mul(bikeM, segMatrix([px, py, zCrank], [px, py, zPedal])), { shininess: 50, spec: 0.5 });
+        drawMesh(pedalMesh, m4.mul(bikeM, m4.trans(px, py, zPedal)), { shininess: 28, spec: 0.25 });
+
+        const hx = hipBase[0] + 0.04, hy = hipBase[1] + 0.04, hz = side * 0.15;
+        const [kx, ky] = solveIK3D(hx, hy, px, py + 0.04, 0.62, 0.62);
+        const kz = side * 0.20;
+        drawMesh(thighCylMesh, m4.mul(bikeM, segMatrix([hx, hy, hz], [kx, ky, kz])), { shininess: 14, spec: 0.12 });
+        drawMesh(shinCylMesh, m4.mul(bikeM, segMatrix([kx, ky, kz], [px, py + 0.035, zPedal])), { shininess: 24, spec: 0.22 });
+        drawMesh(webbedFootMesh, m4.mul(bikeM, m4.mul(m4.trans(px, py + 0.02, zPedal), m4.rotZ(Math.sin(ang)*0.14))), { shininess: 24, spec: 0.22 });
+      }
+    }
+
+    function renderDynamicEntities(S) {
+      for (const f of state.fishes) {
+        const rot = Math.atan2(f.vy, f.vx);
+        drawMesh(fishMesh, m4.mul(m4.trans(f.x, f.y, f.z), m4.mul(m4.rotZ(rot), m4.rotX(f.vx < 0 ? Math.PI : 0))), { shininess: 64, spec: 0.72 });
+      }
+      if (S.mode === 'sakura' || S.mode === 'aurora') {
+        for (const fl of state.ambientFlakes) {
+          if (S.mode === 'sakura') {
+            drawMesh(petalMesh, m4.mul(m4.trans(fl.x, fl.y, fl.z), m4.mul(m4.rotY(fl.phase), m4.rotZ(fl.phase*0.7))), { emissive: 0.35, spec: 0.2 });
+          } else {
+            drawMesh(particleSphereMesh, m4.mul(m4.trans(fl.x, fl.y, fl.z), m4.scale(0.032, 0.032, 0.032)), { emissive: 0.9, spec: 0.1 });
+          }
+        }
+      }
+      for (const p of state.particles) {
+        const a = Math.max(0, p.life / p.maxLife);
+        const r = p.r * (0.4 + 0.6 * a);
+        drawMesh(particleSphereMesh, m4.mul(m4.trans(p.x, p.y, p.z), m4.scale(r, r, r)), { emissive: 0.72, alpha: a * 0.85, tint: p.col });
+      }
+    }
+
+    function renderHUD(vp, W, H) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = W / dpr, ch = H / dpr;
+      hud.setTransform(dpr, 0, 0, dpr, 0, 0);
+      hud.clearRect(0, 0, cw, ch);
+
+      if (state.bellWave > 0) {
+        const sp = m4.project(vp, [0.41, 1.44 + state.jumpY, 0.21], cw, ch);
+        if (sp) {
+          const p = 1 - state.bellWave;
+          hud.strokeStyle = `rgba(255, 224, 110, ${state.bellWave.toFixed(2)})`;
+          hud.lineWidth = 2.2;
+          for (let i = 0; i < 2; i++) {
+            hud.beginPath();
+            hud.arc(sp[0], sp[1], 10 + p * 32 + i * 11, -Math.PI * 0.9, -Math.PI * 0.1);
+            hud.stroke();
+          }
+        }
+      }
+
+      for (const pop of state.popups) {
+        const sp = m4.project(vp, [pop.x, pop.y, pop.z], cw, ch);
+        if (!sp) continue;
+        hud.save();
+        hud.globalAlpha = Math.min(1, pop.life * 1.4);
+        hud.font = 'bold 13px system-ui, -apple-system, sans-serif';
+        hud.textAlign = 'center';
+        hud.fillStyle = '#0f172a'; hud.fillText(pop.text, sp[0] + 1, sp[1] + 1);
+        hud.fillStyle = '#ffe566'; hud.fillText(pop.text, sp[0], sp[1]);
+        hud.restore();
+      }
+
+      // Dynamic-width top-left Telemetry HUD (never clips!)
+      const effSpeed = state.speedMult * (state.boostTimer > 0 ? 1.5 : 1);
+      const kmh = (22.4 * effSpeed * (state.playing ? 1 : 0)).toFixed(1);
+      const rpm = Math.round(74 * effSpeed * (state.playing ? 1 : 0));
+      const label = `3D · ${kmh} km/h · ${rpm} RPM · 🐟 ${state.fishCaught}`;
+
+      hud.font = '600 12px ui-monospace, SFMono-Regular, Menlo, monospace';
+      const pillW = Math.ceil(hud.measureText(label).width) + 40;
+      hud.fillStyle = 'rgba(15, 23, 42, 0.56)';
+      hud.beginPath(); hud.roundRect(12, 12, pillW, 28, 8); hud.fill();
+
+      const recOn = state.playing && Math.floor(state.time * 2) % 2 === 0;
+      hud.fillStyle = state.playing ? (recOn ? '#ef4444' : '#f87171') : '#94a3b8';
+      hud.beginPath(); hud.arc(26, 26, 4.2, 0, Math.PI * 2); hud.fill();
+
+      hud.fillStyle = '#f8fafc';
+      hud.textBaseline = 'middle'; hud.textAlign = 'left';
+      hud.fillText(label, 38, 26.5);
+
+      // Dynamic-width bottom-right hint pill
+      const hint = '拖动360°环拍 · 滚轮缩放 · 双击复位';
+      hud.font = '500 12px system-ui, -apple-system, sans-serif';
+      const hintW = Math.ceil(hud.measureText(hint).width) + 22;
+      hud.fillStyle = 'rgba(15, 23, 42, 0.48)';
+      hud.beginPath(); hud.roundRect(cw - hintW - 12, ch - 32, hintW, 22, 6); hud.fill();
+      hud.fillStyle = 'rgba(248, 250, 252, 0.90)';
+      hud.textAlign = 'right';
+      hud.fillText(hint, cw - 23, ch - 20.5);
+    }
+
+    let lastTs = 0;
+    function frame(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      update(dt);
+      render();
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+  </script>
+</body>
+</html>

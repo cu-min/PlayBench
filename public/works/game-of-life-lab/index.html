@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game of Life Lab</title>
+<style>
+*{box-sizing:border-box}html,body{width:100vw;height:100vh;margin:0;overflow:hidden}body{font:14px system-ui,sans-serif;color:var(--ink,#e6eeff);background:var(--bg,#090d17);color-scheme:dark}canvas{display:block;touch-action:none}button,input{font:inherit}button{cursor:pointer;color:inherit;background:#ffffff0b;border:1px solid #ffffff29;border-radius:8px;padding:8px 11px;touch-action:manipulation}button:hover,button[aria-pressed=true]{background:#ffffff24;border-color:var(--accent,#fff)}button:focus-visible,input:focus-visible{outline:2px solid var(--accent,#fff);outline-offset:2px}input[type=range]{width:100%;accent-color:var(--accent,#fff);margin:4px 0}h1,p{margin:0}.eyebrow{font:11px ui-monospace,monospace;letter-spacing:.19em;text-transform:uppercase;color:var(--accent,#a6c9fa)}.muted{color:#a4afc2;font-size:12px}.mono{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+
+:root{--bg:#080e14;--accent:#89face}body{display:grid;grid-template-rows:auto minmax(0,1fr);padding:clamp(12px,3vw,38px);gap:20px}header{display:flex;justify-content:space-between;align-items:end;gap:10px}h1{font-size:clamp(24px,4vw,54px);letter-spacing:-.06em;line-height:1.06;margin-top:5px}.status{color:#89face;white-space:nowrap}main{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px}section,aside{border:1px solid #263b41;border-radius:15px;background:#0d171d;min-height:0;overflow:hidden}section{display:grid;grid-template-rows:minmax(0,1fr) auto}canvas{width:100%;height:100%;background:#080f17;cursor:crosshair}.strip{padding:10px 15px;display:flex;justify-content:space-between;gap:12px;color:#a8c0cc;font-size:11px}aside{padding:17px;display:flex;flex-direction:column;gap:15px;overflow:auto}.pair{display:grid;grid-template-columns:1fr 1fr;gap:7px}.group{display:grid;gap:8px}.age{height:5px;border-radius:9px;background:linear-gradient(90deg,#bbfff0,#5fe2cd,#6498ff,#ae77ff)}.spread{display:flex;justify-content:space-between;gap:8px}@media(max-width:650px){body{gap:10px}main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:8px}aside{padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair{gap:4px}button{padding:5px}.legend{display:none}}@media(max-height:450px){body{padding:7px;gap:6px}aside{gap:6px;padding:7px}}
+
+</style>
+</head>
+<body>
+
+<header><div><p class="eyebrow">Cellular automata</p><h1>Game of Life Lab</h1></div><span class="status mono" id="status">● RUNNING</span></header>
+<main><section><canvas id="field" aria-label="Conway cellular automaton grid"></canvas><div class="strip mono"><span id="stats"></span><span>Drag to paint or erase</span></div></section>
+<aside><div class="group"><span class="eyebrow">Transport</span><div class="pair"><button id="play">Pause</button><button id="step">Step</button></div><label class="spread" for="speed">Speed <output id="rate">14 gen/s</output></label><input id="speed" type="range" min="1" max="40" value="14"></div>
+<div class="group"><span class="eyebrow">Seed patterns</span><div class="pair"><button data-seed="gun">Glider Gun</button><button data-seed="pulsar">Pulsar</button><button data-seed="ships">Spaceships</button><button data-seed="random">Random</button></div><button id="clear">Clear</button></div>
+<div class="group legend"><div class="age"></div><div class="spread muted"><span>Newborn</span><span>Established</span></div></div></aside></main>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+const canvas = $("field"), ctx = canvas.getContext("2d");
+const cols = 100, rows = 62;
+let grid = new Uint8Array(cols * rows), next = new Uint8Array(grid.length);
+let generation = 0, running = true, width, height, cell, left, top, dirty = true;
+let gesture = null, lastStep = 0;
+const gun = [[24,0],[22,1],[24,1],[12,2],[13,2],[20,2],[21,2],[34,2],[35,2],[11,3],[15,3],[20,3],[21,3],[34,3],[35,3],[0,4],[1,4],[10,4],[16,4],[20,4],[21,4],[0,5],[1,5],[10,5],[14,5],[16,5],[17,5],[22,5],[24,5],[10,6],[16,6],[24,6],[11,7],[15,7],[12,8],[13,8]];
+const pulsar = [];
+for (const a of [2,3,4,8,9,10]) for (const b of [0,5,7,12]) pulsar.push([a,b],[b,a]);
+const ship = [[1,0],[4,0],[0,1],[0,2],[4,2],[0,3],[1,3],[2,3],[3,3]];
+function stamp(shape,x,y,mirror=false){for(const [dx,dy] of shape) grid[(y+dy)*cols+x+(mirror?-dx:dx)]=1;}
+function seed(mode){
+  grid.fill(0); generation=0;
+  if(mode==="initial"){
+    stamp(gun,9,8); stamp(gun,89,13,true); stamp(pulsar,42,21); stamp(pulsar,72,40);
+    stamp(ship,29,46); stamp(ship,39,52); stamp(ship,61,47,true);
+  }
+  if(mode==="gun") stamp(gun,25,17);
+  if(mode==="pulsar") for(const [x,y] of [[23,14],[61,14],[42,35]]) stamp(pulsar,x,y);
+  if(mode==="ships") for(let y=12;y<55;y+=8){stamp(ship,28+y%12,y);stamp(ship,67-y%12,y+2,true);}
+  if(mode==="random") for(let y=4;y<rows-4;y++) for(let x=5;x<cols-5;x++) grid[y*cols+x]=Math.random()<.24?1:0;
+  dirty=true;
+}
+function tick(){
+  for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){
+    const i=y*cols+x; let count=0;
+    for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++)
+      if(dx||dy) count+=Number(grid[((y+dy+rows)%rows)*cols+(x+dx+cols)%cols]>0);
+    next[i]=count===3||(grid[i]&&count===2)?Math.min(grid[i]+1,255):0;
+  }
+  [grid,next]=[next,grid]; generation++; dirty=true;
+}
+function resize(){
+  width=canvas.clientWidth; height=canvas.clientHeight;
+  const ratio=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(width*ratio); canvas.height=Math.round(height*ratio);
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  cell=Math.min(width/cols,height/rows);
+  left=(width-cols*cell)/2; top=(height-rows*cell)/2; dirty=true;
+}
+function draw(){
+  if(!dirty || cell<=0) return;
+  dirty=false;
+  ctx.clearRect(0,0,width,height);
+  ctx.fillStyle="#0b1821";ctx.fillRect(left,top,cols*cell,rows*cell);
+  ctx.strokeStyle="#152732";ctx.lineWidth=.65;ctx.beginPath();
+  for(let x=0;x<=cols;x++){const px=left+x*cell;ctx.moveTo(px,top);ctx.lineTo(px,top+rows*cell);}
+  for(let y=0;y<=rows;y++){const py=top+y*cell;ctx.moveTo(left,py);ctx.lineTo(left+cols*cell,py);}
+  ctx.stroke();
+  const colors=["#c4fff0","#84f6d4","#52dfc8","#56bde9","#708fff","#ad76ff"];
+  let population=0;
+  for(let i=0;i<grid.length;i++) if(grid[i]){
+    population++;
+    const color=colors[Math.min(5,Math.floor(Math.log2(grid[i])))];
+    ctx.fillStyle=color; ctx.shadowColor=color; ctx.shadowBlur=cell*.8;
+    ctx.fillRect(left+(i%cols)*cell+cell*.13,top+Math.floor(i/cols)*cell+cell*.13,cell*.74,cell*.74);
+  }
+  ctx.shadowBlur=0;
+  $("stats").textContent="GEN "+generation+"  ·  "+population+" LIVE";
+}
+function point(event){
+  const rect=canvas.getBoundingClientRect();
+  return [Math.floor((event.clientX-rect.left-left)/cell),Math.floor((event.clientY-rect.top-top)/cell)];
+}
+function valid(x,y){return x>=0&&x<cols&&y>=0&&y<rows;}
+canvas.onpointerdown=event=>{
+  if(gesture||event.button!==0) return;
+  const [x,y]=point(event);
+  if(!valid(x,y))return;
+  canvas.setPointerCapture(event.pointerId);
+  gesture={id:event.pointerId,x,y,value:grid[y*cols+x]?0:1};
+  grid[y*cols+x]=gesture.value;dirty=true;
+};
+canvas.onpointermove=event=>{
+  if(gesture?.id!==event.pointerId)return;
+  const [x,y]=point(event);
+  if(!valid(x,y))return;
+  const dx=x-gesture.x,dy=y-gesture.y,steps=Math.max(Math.abs(dx),Math.abs(dy),1);
+  for(let i=1;i<=steps;i++){
+    const px=Math.round(gesture.x+dx*i/steps),py=Math.round(gesture.y+dy*i/steps);
+    grid[py*cols+px]=gesture.value;
+  }
+  gesture.x=x;gesture.y=y;dirty=true;
+};
+canvas.onlostpointercapture=event=>{if(gesture?.id===event.pointerId)gesture=null;};
+function setRunning(value){
+  running=value; $("play").textContent=running?"Pause":"Play";
+  $("status").textContent=running?"● RUNNING":"○ PAUSED";
+}
+$("play").onclick=()=>setRunning(!running);
+$("step").onclick=()=>{setRunning(false);tick();};
+$("clear").onclick=()=>{setRunning(false);seed("clear");};
+$("speed").oninput=()=>{$("rate").value=$("speed").value+" gen/s";};
+for(const button of document.querySelectorAll("[data-seed]")) button.onclick=()=>seed(button.dataset.seed);
+function frame(now){
+  if(running&&!gesture&&now-lastStep>=1000/Number($("speed").value)){tick();lastStep=now;}
+  draw();requestAnimationFrame(frame);
+}
+seed("initial");resize();new ResizeObserver(resize).observe(canvas);requestAnimationFrame(frame);
+
+</script>
+</body>
+</html>

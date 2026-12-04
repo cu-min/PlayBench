@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rubik’s Cube Stage</title>
+<style>
+*{box-sizing:border-box}html,body{width:100vw;height:100vh;margin:0;overflow:hidden}body{font:14px system-ui,sans-serif;color:var(--ink,#e6eeff);background:var(--bg,#090d17);color-scheme:dark}canvas{display:block;touch-action:none}button,input{font:inherit}button{cursor:pointer;color:inherit;background:#ffffff0b;border:1px solid #ffffff29;border-radius:8px;padding:8px 11px;touch-action:manipulation}button:hover,button[aria-pressed=true]{background:#ffffff24;border-color:var(--accent,#fff)}button:focus-visible,input:focus-visible{outline:2px solid var(--accent,#fff);outline-offset:2px}input[type=range]{width:100%;accent-color:var(--accent,#fff);margin:4px 0}h1,p{margin:0}.eyebrow{font:11px ui-monospace,monospace;letter-spacing:.19em;text-transform:uppercase;color:var(--accent,#a6c9fa)}.muted{color:#a4afc2;font-size:12px}.mono{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+
+:root{--accent:#b4c9ff;--bg:#0b0b14}canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}canvas:active{cursor:grabbing}header{position:absolute;top:clamp(12px,4vw,50px);left:clamp(14px,4vw,54px);pointer-events:none}h1{font-size:clamp(26px,4vw,53px);letter-spacing:-.065em;margin:4px 0}.deck{position:absolute;bottom:clamp(10px,4vh,32px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 18px);background:#141622eb;border:1px solid #ffffff26;padding:9px;border-radius:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:7px;box-shadow:0 14px 35px #0008}.faces,.actions{display:flex;gap:5px}.faces button{min-width:35px;font-family:ui-monospace,monospace}.actions{border-left:1px solid #ffffff24;padding-left:7px}#move{position:absolute;top:clamp(12px,4vw,50px);right:clamp(12px,4vw,54px);pointer-events:none;color:#c4c9df}@media(max-width:490px){#move{top:auto;bottom:105px;right:12px}.actions{border:0;padding:0}.deck button{padding:6px 8px}}
+
+</style>
+</head>
+<body>
+
+<canvas id="stage" aria-label="3D Rubik’s cube. Drag to orbit."></canvas><header><p class="eyebrow">Twisty puzzle · 3 × 3</p><h1>Rubik’s Cube</h1><p class="muted">Drag to orbit · Shift + face for inverse</p></header><div id="move" class="mono" aria-live="polite">Solved</div>
+<div class="deck"><div class="faces" aria-label="Face turns"><button data-face="U">U</button><button data-face="D">D</button><button data-face="L">L</button><button data-face="R">R</button><button data-face="F">F</button><button data-face="B">B</button></div><div class="actions"><button id="scramble">Scramble</button><button id="reset">Reset</button></div></div>
+
+<script>
+"use strict";
+
+const stage=document.getElementById("stage"), ctx=stage.getContext("2d"), status=document.getElementById("move");
+let width,height,scale,pieces,turn,queue,moves,yaw=.62,pitch=.4,drag=null,hasDragged=false,last=0;
+const sides=[
+ {key:"R",axis:0,sign:1,color:["#ff8275","#bd242e"]}, {key:"L",axis:0,sign:-1,color:["#ffc16a","#e17620"]},
+ {key:"U",axis:1,sign:1,color:["#ffffff","#aabde4"]}, {key:"D",axis:1,sign:-1,color:["#fff58c","#d6a218"]},
+ {key:"F",axis:2,sign:1,color:["#77f4bb","#0c9369"]}, {key:"B",axis:2,sign:-1,color:["#78beff","#2354d5"]}
+];
+function reset(){
+  pieces=[];queue=[];turn=null;moves=0;status.textContent="Solved";
+  for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){
+    const center=[x,y,z];
+    if(!center.some(Boolean))continue;
+    pieces.push({center,faces:sides.map(side=>{
+      const normal=[0,0,0],u=[0,0,0],v=[0,0,0];
+      normal[side.axis]=side.sign;u[(side.axis+1)%3]=1;v[(side.axis+2)%3]=side.sign;
+      return {normal,u,v,color:center[side.axis]===side.sign?side.color:null};
+    })});
+  }
+}
+function rotate(p,axis,angle,snap=false){
+  const q=p.slice(), i=(axis+1)%3,j=(axis+2)%3,c=Math.cos(angle),s=Math.sin(angle);
+  q[i]=p[i]*c-p[j]*s;q[j]=p[i]*s+p[j]*c;
+  return snap?q.map(Math.round):q;
+}
+function view(p){
+  const [x,y,z]=rotate(p,1,yaw);
+  return rotate([x,y,z],0,pitch);
+}
+function project([x,y,z]){
+  const k=scale*8/(8-z);
+  return [width/2+x*k,height*.48-y*k];
+}
+function addFace(polygons,piece,face,angle){
+  const apply=p=>view(angle?rotate(p,turn.axis,angle):p);
+  const normal=apply(face.normal);
+  const center=apply(piece.center.map((value,i)=>value+face.normal[i]*.49));
+  if(normal[0]*-center[0]+normal[1]*-center[1]+normal[2]*(8-center[2])<=0)return;
+  function quad(size,lift){
+    return [[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>project(apply(piece.center.map((value,i)=>
+      value+face.normal[i]*lift+size*(u*face.u[i]+v*face.v[i])))));
+  }
+  polygons.push({depth:center[2],base:quad(.49,.49),sticker:face.color?quad(.414,.497):null,color:face.color,
+    shade:Math.max(0,Math.min(1,.54+.29*normal[1]+.20*normal[2]-.18*normal[0]))});
+}
+function shape(points,rounding){
+  ctx.beginPath();
+  for(let i=0;i<points.length;i++){
+    const p=points[i], before=points[(i+3)%4],after=points[(i+1)%4];
+    const a=[p[0]+(before[0]-p[0])*rounding,p[1]+(before[1]-p[1])*rounding];
+    const b=[p[0]+(after[0]-p[0])*rounding,p[1]+(after[1]-p[1])*rounding];
+    if(i===0)ctx.moveTo(...a);else ctx.lineTo(...a);
+    ctx.quadraticCurveTo(...p,...b);
+  }
+  ctx.closePath();
+}
+function resize(){
+  width=stage.clientWidth;height=stage.clientHeight;const d=Math.min(devicePixelRatio||1,2);
+  stage.width=width*d;stage.height=height*d;ctx.setTransform(d,0,0,d,0,0);
+  scale=Math.min(width*.19,height*.142);
+}
+function render(now){
+  if(!hasDragged)yaw+=Math.min(40,now-(last||now))*.00027;
+  last=now;
+  if(!turn&&queue.length)turn={...queue.shift(),start:now};
+  let angle=0;
+  if(turn){
+    const p=Math.min(1,(now-turn.start)/turn.duration);
+    angle=turn.angle*(p*p*(3-2*p));
+    if(p===1){
+      for(const piece of pieces)if(piece.center[turn.axis]===turn.sign){
+        piece.center=rotate(piece.center,turn.axis,turn.angle,true);
+        for(const face of piece.faces)for(const key of ["normal","u","v"])face[key]=rotate(face[key],turn.axis,turn.angle,true);
+      }
+      moves++;turn=null;status.textContent=moves+" turns";
+    }
+  }
+  const background=ctx.createRadialGradient(width*.5,height*.45,0,width*.5,height*.45,Math.max(1,width*.61,height*.7));
+  background.addColorStop(0,"#30304c");background.addColorStop(.46,"#171729");background.addColorStop(1,"#080910");
+  ctx.fillStyle=background;ctx.fillRect(0,0,width,height);
+  ctx.save();ctx.translate(width/2,height*.78);ctx.scale(1,.17);
+  const shadow=ctx.createRadialGradient(0,0,0,0,0,Math.max(1,scale*2.6));
+  shadow.addColorStop(0,"#000c");shadow.addColorStop(1,"#0000");ctx.fillStyle=shadow;ctx.fillRect(-scale*3,-scale*3,scale*6,scale*6);ctx.restore();
+  const polygons=[];
+  for(const piece of pieces)for(const face of piece.faces)addFace(polygons,piece,face,turn&&piece.center[turn.axis]===turn.sign?angle:0);
+  polygons.sort((a,b)=>a.depth-b.depth);
+  for(const p of polygons){
+    shape(p.base,.055);ctx.fillStyle="#12141e";ctx.fill();ctx.strokeStyle="#303442";ctx.lineWidth=.8;ctx.stroke();
+    if(!p.sticker)continue;
+    const ys=p.sticker.map(point=>point[1]),top=Math.min(...ys),bottom=Math.max(...ys);
+    const gloss=ctx.createLinearGradient(0,top,0,bottom);
+    gloss.addColorStop(0,p.color[0]);gloss.addColorStop(.2,p.color[0]);gloss.addColorStop(1,p.color[1]);
+    shape(p.sticker,.14);ctx.fillStyle=gloss;ctx.fill();
+    ctx.fillStyle="rgba(0,0,18,"+(.47*(1-p.shade))+")";ctx.fill();
+    ctx.strokeStyle="#ffffff6b";ctx.lineWidth=.85;ctx.stroke();
+  }
+  requestAnimationFrame(render);
+}
+function enqueue(key,inverse=false,duration=245){
+  const face=sides.find(side=>side.key===key);
+  if(queue.length<32)queue.push({...face,angle:(inverse?1:-1)*face.sign*Math.PI/2,duration});
+}
+for(const button of document.querySelectorAll("[data-face]"))button.onclick=e=>enqueue(button.dataset.face,e.shiftKey);
+document.getElementById("scramble").onclick=()=>{
+  if(turn||queue.length)return;
+  let previous="";
+  for(let i=0;i<18;i++){
+    const options=sides.filter(side=>side.key!==previous);
+    previous=options[Math.floor(Math.random()*options.length)].key;
+    enqueue(previous,Math.random()<.5,82);
+  }
+};
+document.getElementById("reset").onclick=reset;
+stage.onpointerdown=e=>{
+  if(drag||e.button!==0)return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY};hasDragged=true;stage.setPointerCapture(e.pointerId);
+};
+stage.onpointermove=e=>{
+  if(drag?.id!==e.pointerId)return;
+  yaw+=(e.clientX-drag.x)*.009;pitch+=(e.clientY-drag.y)*.009;
+  drag.x=e.clientX;drag.y=e.clientY;
+};
+stage.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null;};
+reset();resize();new ResizeObserver(resize).observe(stage);requestAnimationFrame(render);
+
+</script>
+</body>
+</html>

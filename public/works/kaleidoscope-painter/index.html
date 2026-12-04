@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>万花筒对称流光画板 · Kaleidoscope Painter</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #05050a; color: #f4f4f5; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+  .hud {
+    position: fixed; left: 16px; top: 16px; padding: 7px 13px; border-radius: 999px;
+    background: rgba(14, 14, 24, 0.72); border: 1px solid rgba(255,255,255,0.14);
+    backdrop-filter: blur(12px); font-size: 12px; color: #e4e4e7; pointer-events: none;
+  }
+  .bar {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;
+    padding: 8px 12px; border-radius: 999px;
+    background: rgba(14, 14, 24, 0.8); border: 1px solid rgba(255,255,255,0.14);
+    backdrop-filter: blur(16px);
+  }
+  button {
+    border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.07); color: #f4f4f5;
+    padding: 5px 11px; border-radius: 999px; font-size: 12px; cursor: pointer; transition: all .15s;
+  }
+  button:hover { background: rgba(255,255,255,0.18); }
+  button.active { background: #fff; color: #09090b; border-color: #fff; font-weight: 600; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">✦ 任意拖动绘制镜像万花筒流光 · 支持 6–16 重对称</div>
+<div class="bar" id="bar">
+  <button data-s="6">6 瓣</button>
+  <button data-s="8">8 瓣</button>
+  <button class="active" data-s="12">12 瓣</button>
+  <button data-s="16">16 瓣</button>
+  <button id="btnAuto" class="active">✨ 自动绽放</button>
+  <button id="btnClear">清空画布</button>
+</div>
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let symmetry = 12, hue = 195, autoDraw = true, drawing = false, lx = 0, ly = 0;
+
+  function clear() {
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = '#05050a';
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  function resize() {
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    clear();
+    seedMandala();
+  }
+
+  function strokeSym(x1, y1, x2, y2, width, color) {
+    const cx = w * 0.5, cy = h * 0.5;
+    const dx1 = x1 - cx, dy1 = y1 - cy, dx2 = x2 - cx, dy2 = y2 - cy;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = 'round';
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 12;
+    const step = (Math.PI * 2) / symmetry;
+    for (let i = 0; i < symmetry; i++) {
+      ctx.save();
+      ctx.rotate(i * step);
+      ctx.beginPath(); ctx.moveTo(dx1, dy1); ctx.lineTo(dx2, dy2); ctx.stroke();
+      ctx.scale(1, -1);
+      ctx.beginPath(); ctx.moveTo(dx1, dy1); ctx.lineTo(dx2, dy2); ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function seedMandala() {
+    const cx = w * 0.5, cy = h * 0.5, R = Math.min(w, h) * 0.36;
+    let px = cx + R * 0.2, py = cy;
+    for (let i = 1; i <= 140; i++) {
+      const t = i * 0.08;
+      const r = R * (0.18 + 0.72 * (0.5 + 0.5 * Math.sin(t * 0.75)));
+      const nx = cx + Math.cos(t * 1.1) * r;
+      const ny = cy + Math.sin(t * 1.7) * r * 0.65;
+      hue = (hue + 1.8) % 360;
+      strokeSym(px, py, nx, ny, 2.2, `hsla(${hue}, 95%, 62%, 0.42)`);
+      px = nx; py = ny;
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  document.getElementById('bar').addEventListener('click', e => {
+    const b = e.target.closest('button[data-s]');
+    if (!b) return;
+    symmetry = +b.dataset.s;
+    document.querySelectorAll('button[data-s]').forEach(x => x.classList.toggle('active', x === b));
+  });
+  const btnAuto = document.getElementById('btnAuto');
+  btnAuto.onclick = () => { autoDraw = !autoDraw; btnAuto.classList.toggle('active', autoDraw); };
+  document.getElementById('btnClear').onclick = () => { autoDraw = false; btnAuto.classList.remove('active'); clear(); };
+
+  canvas.addEventListener('pointerdown', e => {
+    drawing = true; autoDraw = false; btnAuto.classList.remove('active');
+    lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!drawing) return;
+    hue = (hue + 1.6) % 360;
+    const speed = Math.hypot(e.clientX - lx, e.clientY - ly);
+    const width = Math.max(1.5, Math.min(6, 5 - speed * 0.05));
+    strokeSym(lx, ly, e.clientX, e.clientY, width, `hsla(${hue}, 95%, 64%, 0.75)`);
+    lx = e.clientX; ly = e.clientY;
+  });
+  canvas.addEventListener('pointerup', () => { drawing = false; });
+
+  let autoT = 12, ax = w * 0.6, ay = h * 0.5;
+  function loop() {
+    if (autoDraw) {
+      // Very gentle fade so auto bloom never washes out white
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = 'rgba(5, 5, 10, 0.015)';
+      ctx.fillRect(0, 0, w, h);
+
+      autoT += 0.032;
+      const cx = w * 0.5, cy = h * 0.5, R = Math.min(w, h) * 0.36;
+      const nx = cx + Math.cos(autoT * 1.3) * R * (0.35 + 0.55 * Math.sin(autoT * 0.5));
+      const ny = cy + Math.sin(autoT * 1.9) * R * (0.35 + 0.55 * Math.cos(autoT * 0.4));
+      hue = (hue + 0.9) % 360;
+      strokeSym(ax, ay, nx, ny, 2.0, `hsla(${hue}, 95%, 64%, 0.45)`);
+      ax = nx; ay = ny;
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

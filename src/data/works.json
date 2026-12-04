@@ -1,0 +1,316 @@
+{
+  "version": 1,
+  "works": [
+    {
+      "id": "pelican-bicycle",
+      "title": {
+        "zh": "跨海大桥 · 3D 鹈鹕骑车",
+        "en": "Pelican on a Bicycle 3D"
+      },
+      "category": "classics",
+      "featured": true,
+      "topic": "pelican-bicycle",
+      "vendor": "Google",
+      "model": "Gemini 4 Carbon",
+      "entry": "works/pelican-bicycle/index.html",
+      "cover": "works/pelican-bicycle/cover.jpg",
+      "addedAt": "2026-12-04"
+    },
+    {
+      "id": "webgl-fluid",
+      "title": {
+        "zh": "WebGL 彩色流体模拟",
+        "en": "WebGL Fluid Simulation"
+      },
+      "category": "physics",
+      "entry": "works/webgl-fluid/index.html",
+      "cover": "works/webgl-fluid/cover.jpg",
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "blackhole-lensing",
+      "title": {
+        "zh": "黑洞引力透镜 Shader",
+        "en": "Black Hole Gravitational Lensing"
+      },
+      "category": "wildcards",
+      "vendor": "Google",
+      "model": "Gemini 4 Neon",
+      "entry": "works/blackhole-lensing/index.html",
+      "cover": "works/blackhole-lensing/cover.jpg",
+      "addedAt": "2026-12-02"
+    },
+    {
+      "id": "pocket-synth-ui",
+      "title": {
+        "zh": "PB-1 掌上模拟合成器",
+        "en": "PB-1 Field Synthesizer"
+      },
+      "category": "ui",
+      "vendor": "Google",
+      "model": "Gemini 4 Neon",
+      "entry": "works/pocket-synth-ui/index.html",
+      "cover": "works/pocket-synth-ui/cover.jpg",
+      "addedAt": "2026-12-01"
+    },
+    {
+      "id": "cyber-city-drive",
+      "title": {
+        "zh": "3D 赛博合成波夜航公路",
+        "en": "Synthwave Cyber Highway 3D"
+      },
+      "category": "3d",
+      "vendor": "OpenAI",
+      "model": "GPT-6.2 Astra",
+      "entry": "works/cyber-city-drive/index.html",
+      "cover": "works/cyber-city-drive/cover.jpg",
+      "addedAt": "2026-11-30"
+    },
+    {
+      "id": "vinyl-turntable-ui",
+      "title": {
+        "zh": "胡桃木拟真黑胶唱机",
+        "en": "Hi-Fi Vinyl Turntable"
+      },
+      "category": "ui",
+      "vendor": "OpenAI",
+      "model": "GPT-6.2 Astra",
+      "entry": "works/vinyl-turntable-ui/index.html",
+      "cover": "works/vinyl-turntable-ui/cover.jpg",
+      "addedAt": "2026-11-29"
+    },
+    {
+      "id": "hexagon-bounce-gemini",
+      "title": {
+        "zh": "旋转六边形重力弹球",
+        "en": "Spinning Hexagon Bounce"
+      },
+      "category": "classics",
+      "topic": "spinning-hexagon",
+      "vendor": "Google",
+      "model": "Gemini 4 Neon",
+      "entry": "works/hexagon-bounce-gemini/index.html",
+      "cover": "works/hexagon-bounce-gemini/cover.jpg",
+      "addedAt": "2026-11-28"
+    },
+    {
+      "id": "hexagon-bounce-gpt",
+      "title": {
+        "zh": "霓虹六边形多球考场",
+        "en": "Neon Hexagon Multi-Ball Arena"
+      },
+      "category": "classics",
+      "topic": "spinning-hexagon",
+      "vendor": "OpenAI",
+      "model": "GPT-6.2 Astra",
+      "entry": "works/hexagon-bounce-gpt/index.html",
+      "cover": "works/hexagon-bounce-gpt/cover.jpg",
+      "addedAt": "2026-11-27"
+    },
+    {
+      "id": "solar-orbit-3d",
+      "title": {
+        "zh": "3D 太阳系轨道沙盘",
+        "en": "Solar Orbit 3D Sandbox"
+      },
+      "category": "3d",
+      "vendor": "Google",
+      "model": "Gemini 4 Neon",
+      "entry": "works/solar-orbit-3d/index.html",
+      "cover": "works/solar-orbit-3d/cover.jpg",
+      "addedAt": "2026-11-26"
+    },
+    {
+      "id": "voxel-island-3d",
+      "title": {
+        "zh": "3D 浮空体素小岛",
+        "en": "Floating Voxel Island 3D"
+      },
+      "category": "3d",
+      "vendor": "Google",
+      "model": "Gemini 4 Neon",
+      "entry": "works/voxel-island-3d/index.html",
+      "cover": "works/voxel-island-3d/cover.jpg",
+      "addedAt": "2026-11-25"
+    },
+    {
+      "id": "rubiks-cube-3d",
+      "title": {
+        "zh": "3D 魔方交互台",
+        "en": "Interactive 3D Rubik's Cube"
+      },
+      "category": "3d",
+      "vendor": "OpenAI",
+      "model": "GPT-6.2 Sol",
+      "entry": "works/rubiks-cube-3d/index.html",
+      "cover": "works/rubiks-cube-3d/cover.jpg",
+      "addedAt": "2026-11-24"
+    },
+    {
+      "id": "falling-sand-lab",
+      "title": {
+        "zh": "元素落沙物理沙盒",
+        "en": "Falling Sand Physics Lab"
+      },
+      "category": "physics",
+      "vendor": "Google",
+      "model": "Gemini 4 Neon",
+      "entry": "works/falling-sand-lab/index.html",
+      "cover": "works/falling-sand-lab/cover.jpg",
+      "addedAt": "2026-11-23"
+    },
+    {
+      "id": "cloth-tear-sim",
+      "title": {
+        "zh": "Verlet 柔体布料撕裂",
+        "en": "Verlet Cloth Tear Physics"
+      },
+      "category": "physics",
+      "vendor": "OpenAI",
+      "model": "GPT-6.2 Astra",
+      "entry": "works/cloth-tear-sim/index.html",
+      "cover": "works/cloth-tear-sim/cover.jpg",
+      "addedAt": "2026-11-22"
+    },
+    {
+      "id": "boids-murmuration",
+      "title": {
+        "zh": "万鸟群聚流体算法",
+        "en": "Boids Flocking Murmuration"
+      },
+      "category": "physics",
+      "vendor": "OpenAI",
+      "model": "GPT-6.2 Sol",
+      "entry": "works/boids-murmuration/index.html",
+      "cover": "works/boids-murmuration/cover.jpg",
+      "addedAt": "2026-11-21"
+    },
+    {
+      "id": "neon-breakout",
+      "title": {
+        "zh": "霓虹粒子打砖块",
+        "en": "Neon Particle Breakout"
+      },
+      "category": "games",
+      "vendor": "Google",
+      "model": "Gemini 4 Neon",
+      "entry": "works/neon-breakout/index.html",
+      "cover": "works/neon-breakout/cover.jpg",
+      "addedAt": "2026-11-20"
+    },
+    {
+      "id": "minimal-tetris",
+      "title": {
+        "zh": "极简方块堆叠",
+        "en": "Minimal Block Stacker"
+      },
+      "category": "games",
+      "vendor": "OpenAI",
+      "model": "GPT-6.2 Sol",
+      "entry": "works/minimal-tetris/index.html",
+      "cover": "works/minimal-tetris/cover.jpg",
+      "addedAt": "2026-11-19"
+    },
+    {
+      "id": "boredom-blaster",
+      "title": {
+        "zh": "星际像素弹幕街机",
+        "en": "Boredom Blaster Arcade"
+      },
+      "category": "games",
+      "entry": "works/boredom-blaster/index.html",
+      "cover": "works/boredom-blaster/cover.jpg",
+      "addedAt": "2026-11-18"
+    },
+    {
+      "id": "game-2048",
+      "title": {
+        "zh": "经典数字合并 2048",
+        "en": "Classic 2048 Puzzle"
+      },
+      "category": "games",
+      "entry": "works/game-2048/index.html",
+      "cover": "works/game-2048/cover.jpg",
+      "addedAt": "2026-11-17"
+    },
+    {
+      "id": "retro-mac-desk",
+      "title": {
+        "zh": "PlayOS 1984 复古桌面",
+        "en": "PlayOS 1984 Retro Desktop"
+      },
+      "category": "ui",
+      "vendor": "Google",
+      "model": "Gemini 4 Neon",
+      "entry": "works/retro-mac-desk/index.html",
+      "cover": "works/retro-mac-desk/cover.jpg",
+      "addedAt": "2026-11-16"
+    },
+    {
+      "id": "mechanical-watch-ui",
+      "title": {
+        "zh": "瑞士机械陀飞轮表盘",
+        "en": "Swiss Skeleton Tourbillon"
+      },
+      "category": "ui",
+      "vendor": "OpenAI",
+      "model": "GPT-6.2 Sol",
+      "entry": "works/mechanical-watch-ui/index.html",
+      "cover": "works/mechanical-watch-ui/cover.jpg",
+      "addedAt": "2026-11-15"
+    },
+    {
+      "id": "kaleidoscope-painter",
+      "title": {
+        "zh": "万花筒对称流光画板",
+        "en": "Kaleidoscope Glow Painter"
+      },
+      "category": "wildcards",
+      "vendor": "Google",
+      "model": "Gemini 4 Neon",
+      "entry": "works/kaleidoscope-painter/index.html",
+      "cover": "works/kaleidoscope-painter/cover.jpg",
+      "addedAt": "2026-11-14"
+    },
+    {
+      "id": "ascii-donut-lab",
+      "title": {
+        "zh": "实时 3D ASCII 光影实验室",
+        "en": "3D ASCII Lighting Lab"
+      },
+      "category": "wildcards",
+      "vendor": "OpenAI",
+      "model": "GPT-6.2 Astra",
+      "entry": "works/ascii-donut-lab/index.html",
+      "cover": "works/ascii-donut-lab/cover.jpg",
+      "addedAt": "2026-11-13"
+    },
+    {
+      "id": "lofi-rain-window",
+      "title": {
+        "zh": "深夜雨窗声景工坊",
+        "en": "Midnight Rain Window Studio"
+      },
+      "category": "wildcards",
+      "vendor": "OpenAI",
+      "model": "GPT-6.2 Sol",
+      "entry": "works/lofi-rain-window/index.html",
+      "cover": "works/lofi-rain-window/cover.jpg",
+      "addedAt": "2026-11-12"
+    },
+    {
+      "id": "game-of-life-lab",
+      "title": {
+        "zh": "康威生命游戏实验室",
+        "en": "Conway's Game of Life Lab"
+      },
+      "category": "classics",
+      "topic": "game-of-life",
+      "vendor": "OpenAI",
+      "model": "GPT-6.2 Sol",
+      "entry": "works/game-of-life-lab/index.html",
+      "cover": "works/game-of-life-lab/cover.jpg",
+      "addedAt": "2026-11-11"
+    }
+  ]
+}

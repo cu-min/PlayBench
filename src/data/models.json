@@ -1,0 +1,77 @@
+[
+  {
+    "vendor": "Google",
+    "models": [
+      "Gemini 4 Carbon",
+      "Gemini 4 Neon",
+      "Gemini 4 Hydrogen",
+      "Gemini 3.1 Pro",
+      "Gemini 3 Flash",
+      "Gemini 2.5 Pro"
+    ]
+  },
+  {
+    "vendor": "Anthropic",
+    "models": [
+      "Claude Opus 5.5",
+      "Claude Sonnet 4.5",
+      "Claude Opus 4.1",
+      "Claude 3.7 Sonnet"
+    ]
+  },
+  {
+    "vendor": "OpenAI",
+    "models": [
+      "GPT-6.2 Astra",
+      "GPT-6.2 Sol",
+      "GPT-5.2",
+      "GPT-5",
+      "o3",
+      "GPT-4o"
+    ]
+  },
+  {
+    "vendor": "DeepSeek",
+    "models": [
+      "DeepSeek-R1",
+      "DeepSeek-V3.2",
+      "DeepSeek-V3"
+    ]
+  },
+  {
+    "vendor": "Qwen",
+    "models": [
+      "Qwen3-Coder",
+      "Qwen3-Max",
+      "Qwen2.5-Max"
+    ]
+  },
+  {
+    "vendor": "xAI",
+    "models": [
+      "Grok 4",
+      "Grok 3"
+    ]
+  },
+  {
+    "vendor": "Zhipu",
+    "models": [
+      "GLM-5",
+      "GLM-4.5"
+    ]
+  },
+  {
+    "vendor": "Moonshot",
+    "models": [
+      "Kimi K2",
+      "Kimi K1.5"
+    ]
+  },
+  {
+    "vendor": "MiniMax",
+    "models": [
+      "MiniMax M1",
+      "MiniMax-01"
+    ]
+  }
+]

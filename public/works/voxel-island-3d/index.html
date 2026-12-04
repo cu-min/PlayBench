@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>3D 浮空体素小岛 · Floating Voxel Island</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0f172a; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .hud {
+    position: fixed; left: 16px; top: 16px; padding: 7px 13px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.56); border: 1px solid rgba(255,255,255,0.16);
+    backdrop-filter: blur(12px); font-size: 12px; color: #f8fafc; pointer-events: none;
+  }
+  .bar {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;
+    padding: 7px 11px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255,255,255,0.16);
+    backdrop-filter: blur(14px);
+  }
+  button {
+    border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.08); color: #f8fafc;
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; cursor: pointer; transition: all .15s;
+  }
+  button:hover { background: rgba(255,255,255,0.2); }
+  button.active { background: #fff; color: #0f172a; border-color: #fff; font-weight: 600; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">🏝️ 拖动 360° 环拍 · 滚轮缩放 · 实时浮空体素小岛</div>
+<div class="bar" id="bar">
+  <button class="active" data-t="day">☀️ 晴空午后</button>
+  <button data-t="sunset">🌅 落日余晖</button>
+  <button data-t="night">🌙 星夜灯火</button>
+  <button id="btnSpin" class="active">自动旋转</button>
+  <button id="btnRegen">🎲 随机地形</button>
+</div>
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function resize() {
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize(); window.addEventListener('resize', resize);
+
+  const themes = {
+    day: { skyA: '#38bdf8', skyB: '#bae6fd', light: 1.0, glow: '#fef08a', tint: [1, 1, 1] },
+    sunset: { skyA: '#7c2d12', skyB: '#fdba74', light: 0.92, glow: '#fb923c', tint: [1.08, 0.88, 0.76] },
+    night: { skyA: '#070b1a', skyB: '#1e293b', light: 0.56, glow: '#fde047', tint: [0.62, 0.72, 0.96] },
+  };
+  let themeKey = 'day', autoSpin = true;
+  let yaw = 0.72, pitch = 0.52, zoom = 1.0, dragging = false, lx = 0, ly = 0;
+
+  let voxels = [], drops = [];
+  function buildIsland(seed = 1) {
+    voxels = []; drops = [];
+    const rng = (x, z) => Math.sin(x * 12.9898 + z * 78.233 + seed * 37.7) * 43758.5453 % 1;
+    const set = new Map();
+    const add = (x, y, z, col, emissive = false) => set.set(`${x},${y},${z}`, { x, y, z, col, emissive });
+
+    for (let x = -4; x <= 4; x++) {
+      for (let z = -4; z <= 4; z++) {
+        const d = Math.hypot(x, z);
+        if (d > 4.35) continue;
+        // Underside tapered rock cone
+        const depth = Math.max(1, Math.round(4.6 - d * 0.95 + Math.abs(rng(x, z)) * 0.7));
+        for (let y = -depth; y <= 0; y++) {
+          let col = y === 0 ? '#4ade80' : (y === -1 ? '#92400e' : '#64748b');
+          if (x >= 1 && x <= 2 && z >= 0 && z <= 4 && y === 0) col = '#38bdf8'; // stream
+          add(x, y, z, col);
+        }
+        // Small hill
+        if (d < 2.2 && x <= 0 && z <= 0) {
+          add(x, 1, z, '#22c55e');
+        }
+      }
+    }
+    // Cozy voxel house with warm lit window
+    for (let x = -2; x <= 0; x++) {
+      for (let z = -2; z <= 0; z++) {
+        add(x, 2, z, '#f8fafc');
+        add(x, 3, z, '#ef4444');
+      }
+    }
+    add(-1, 4, -1, '#dc2626');
+    add(0, 2, -1, '#fef08a', true); // lit window
+    add(-1, 2, 0, '#92400e'); // door
+
+    // Two voxel trees
+    const trees = [[-3, 1, 1], [3, 1, -2]];
+    for (const [tx, ty, tz] of trees) {
+      add(tx, ty, tz, '#78350f');
+      add(tx, ty + 1, tz, '#78350f');
+      for (let dx = -1; dx <= 1; dx++) {
+        for (let dz = -1; dz <= 1; dz++) {
+          add(tx + dx, ty + 2, tz + dz, '#16a34a');
+          if (Math.abs(dx) + Math.abs(dz) <= 1) add(tx + dx, ty + 3, tz + dz, '#22c55e');
+        }
+      }
+    }
+
+    // Waterfall edge blocks
+    for (let y = -1; y >= -5; y--) {
+      drops.push({ x: 1.5, y: y * 0.9, z: 4.1, vy: 1.8 + Math.random() * 0.8 });
+    }
+    voxels = Array.from(set.values());
+  }
+  buildIsland(1);
+
+  document.getElementById('bar').addEventListener('click', e => {
+    const b = e.target.closest('button[data-t]');
+    if (!b) return;
+    themeKey = b.dataset.t;
+    document.querySelectorAll('button[data-t]').forEach(x => x.classList.toggle('active', x === b));
+  });
+  const btnSpin = document.getElementById('btnSpin');
+  btnSpin.onclick = () => { autoSpin = !autoSpin; btnSpin.classList.toggle('active', autoSpin); };
+  let seed = 1;
+  document.getElementById('btnRegen').onclick = () => buildIsland(++seed);
+
+  canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    yaw += (e.clientX - lx) * 0.008;
+    pitch = Math.max(0.18, Math.min(1.15, pitch + (e.clientY - ly) * 0.007));
+    lx = e.clientX; ly = e.clientY;
+  });
+  canvas.addEventListener('pointerup', () => { dragging = false; });
+  canvas.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(0.6, Math.min(1.8, zoom * (e.deltaY > 0 ? 0.93 : 1.07))); }, { passive: false });
+
+  function shadeHex(hex, mult, tint) {
+    const n = parseInt(hex.slice(1), 16);
+    const r = Math.min(255, Math.round(((n >> 16) & 255) * mult * tint[0]));
+    const g = Math.min(255, Math.round(((n >> 8) & 255) * mult * tint[1]));
+    const b = Math.min(255, Math.round((n & 255) * mult * tint[2]));
+    return `rgb(${r},${g},${b})`;
+  }
+
+  function project(x, y, z, bob) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const x1 = x * cy - z * sy;
+    const z1 = x * sy + z * cy;
+    const yy = -(y + bob);
+    const y2 = yy * cp - z1 * sp;
+    const z2 = yy * sp + z1 * cp;
+    const scale = Math.min(w, h) * 0.058 * zoom;
+    const p = 24 / (24 + z2 * 0.45);
+    return { sx: w * 0.5 + x1 * scale * p, sy: h * 0.49 + y2 * scale * p, depth: z2 };
+  }
+
+  const faces = [
+    { n: [0, 1, 0], pts: [[0,1,0],[1,1,0],[1,1,1],[0,1,1]], shade: 1.08 },
+    { n: [0, -1, 0], pts: [[0,0,0],[0,0,1],[1,0,1],[1,0,0]], shade: 0.52 },
+    { n: [1, 0, 0], pts: [[1,0,0],[1,0,1],[1,1,1],[1,1,0]], shade: 0.84 },
+    { n: [-1, 0, 0], pts: [[0,0,0],[0,1,0],[0,1,1],[0,0,1]], shade: 0.72 },
+    { n: [0, 0, 1], pts: [[0,0,1],[0,1,1],[1,1,1],[1,0,1]], shade: 0.92 },
+    { n: [0, 0, -1], pts: [[0,0,0],[1,0,0],[1,1,0],[0,1,0]], shade: 0.66 },
+  ];
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (autoSpin && !dragging) yaw += dt * 0.32;
+    const bob = Math.sin(now * 0.0018) * 0.22;
+    const th = themes[themeKey];
+
+    const sky = ctx.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, th.skyA); sky.addColorStop(1, th.skyB);
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+
+    // Floating clouds / stars
+    if (themeKey === 'night') {
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      for (let i = 0; i < 65; i++) {
+        const sx = ((i * 197.3) % w), sy = ((i * 89.7) % (h * 0.65));
+        ctx.fillRect(sx, sy, 2, 2);
+      }
+    }
+
+    // Collect visible quad faces & depth sort
+    const quads = [];
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+
+    const pushCube = (cx, cy0, cz, size, col, emissive) => {
+      const hs = size * 0.5;
+      for (const f of faces) {
+        const nx1 = f.n[0] * cy - f.n[2] * sy;
+        const nz1 = f.n[0] * sy + f.n[2] * cy;
+        const ny2 = -f.n[1] * cp - nz1 * sp;
+        const nz2 = -f.n[1] * sp + nz1 * cp;
+        if (nz2 > 0.15) continue; // Backface cull
+        const pts = f.pts.map(([px, py, pz]) =>
+          project(cx + (px - 0.5) * size, cy0 + (py - 0.5) * size, cz + (pz - 0.5) * size, bob)
+        );
+        const avgD = (pts[0].depth + pts[1].depth + pts[2].depth + pts[3].depth) * 0.25;
+        const fill = emissive ? col : shadeHex(col, f.shade * th.light, th.tint);
+        quads.push({ pts, depth: avgD, fill });
+      }
+    };
+
+    for (const v of voxels) pushCube(v.x, v.y, v.z, 0.98, v.col, v.emissive);
+
+    // Animated waterfall droplets
+    for (const d of drops) {
+      d.y -= d.vy * dt;
+      if (d.y < -5.8) d.y = -0.1;
+      pushCube(d.x + Math.sin(now * 0.005 + d.y) * 0.12, d.y, d.z, 0.48, '#7dd3fc', true);
+    }
+
+    quads.sort((a, b) => b.depth - a.depth);
+    for (const q of quads) {
+      ctx.beginPath();
+      ctx.moveTo(q.pts[0].sx, q.pts[0].sy);
+      ctx.lineTo(q.pts[1].sx, q.pts[1].sy);
+      ctx.lineTo(q.pts[2].sx, q.pts[2].sy);
+      ctx.lineTo(q.pts[3].sx, q.pts[3].sy);
+      ctx.closePath();
+      ctx.fillStyle = q.fill;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,0.08)';
+      ctx.lineWidth = 0.6;
+      ctx.stroke();
+    }
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

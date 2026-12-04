@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PlayOS 1984 · Retro Desktop</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background-color: #c8ccd0;
+    background-image: radial-gradient(#7d848b 1px, transparent 1px);
+    background-size: 4px 4px;
+    font-family: "Geneva", "Chicago", ui-monospace, Menlo, monospace;
+    color: #111;
+  }
+  .menubar {
+    height: 28px; background: #fff; border-bottom: 2px solid #111;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
+    font-size: 13px; font-weight: 700; position: relative; z-index: 900;
+  }
+  .menu-left { display: flex; gap: 16px; align-items: center; }
+  .menu-item { cursor: pointer; padding: 2px 6px; border-radius: 3px; }
+  .menu-item:hover { background: #111; color: #fff; }
+  .desktop { position: relative; width: 100%; height: calc(100% - 28px); }
+  .desk-icons { position: absolute; right: 18px; top: 18px; display: flex; flex-direction: column; gap: 18px; }
+  .desk-icon {
+    width: 72px; display: flex; flex-direction: column; align-items: center; gap: 5px;
+    cursor: pointer; text-align: center; font-size: 11px;
+  }
+  .desk-icon .glyph {
+    width: 42px; height: 42px; background: #fff; border: 2px solid #111; border-radius: 4px;
+    box-shadow: 2px 2px 0 #111; display: flex; align-items: center; justify-content: center; font-size: 20px;
+  }
+  .desk-icon span { background: #fff; padding: 1px 5px; border: 1px solid #111; }
+  .win {
+    position: absolute; background: #fff; border: 2px solid #111; border-radius: 4px;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.28); display: flex; flex-direction: column; overflow: hidden;
+  }
+  .titlebar {
+    height: 26px; border-bottom: 2px solid #111; padding: 0 8px; cursor: move;
+    display: flex; align-items: center; justify-content: space-between;
+    background: repeating-linear-gradient(to bottom, #111 0 1px, #fff 1px 3px);
+  }
+  .titlebar .close {
+    width: 14px; height: 14px; background: #fff; border: 2px solid #111; cursor: pointer;
+  }
+  .titlebar .close:hover { background: #111; }
+  .titlebar .title { background: #fff; padding: 0 10px; font-size: 12px; font-weight: 700; }
+  .win-body { padding: 10px; flex: 1; background: #fff; }
+  /* Paint */
+  .paint-tools { display: flex; gap: 5px; margin-bottom: 8px; align-items: center; flex-wrap: wrap; }
+  .swatch { width: 18px; height: 18px; border: 2px solid #111; cursor: pointer; }
+  .swatch.active { outline: 2px solid #0071e3; outline-offset: 1px; }
+  .retro-btn {
+    border: 2px solid #111; background: #fff; padding: 2px 8px; font-size: 11px; font-weight: 700;
+    box-shadow: 2px 2px 0 #111; cursor: pointer; font-family: inherit;
+  }
+  .retro-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 #111; }
+  #paintCanvas { border: 2px solid #111; display: block; cursor: crosshair; background: #fff; touch-action: none; }
+  /* Calc */
+  .calc-screen {
+    border: 2px solid #111; background: #e8efe6; padding: 6px 8px; text-align: right;
+    font-size: 18px; font-weight: 700; margin-bottom: 8px; min-height: 36px;
+  }
+  .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .calc-grid button {
+    height: 32px; border: 2px solid #111; background: #f4f4f4; font-family: inherit; font-weight: 700;
+    box-shadow: 2px 2px 0 #111; cursor: pointer;
+  }
+  .calc-grid button:active { transform: translate(1px, 1px); box-shadow: none; }
+  /* Note */
+  textarea {
+    width: 100%; height: 150px; border: 2px solid #111; padding: 8px; font-family: inherit; font-size: 12px;
+    line-height: 1.5; resize: none; outline: none; background: #fffef5; user-select: text;
+  }
+</style>
+</head>
+<body>
+<div class="menubar">
+  <div class="menu-left">
+    <span> PlayOS 1984</span>
+    <span class="menu-item" data-open="winPaint">MacPaint</span>
+    <span class="menu-item" data-open="winCalc">Calculator</span>
+    <span class="menu-item" data-open="winNote">Note Pad</span>
+  </div>
+  <span id="clock">12:00:00</span>
+</div>
+
+<div class="desktop" id="desktop">
+  <div class="desk-icons">
+    <div class="desk-icon" data-open="winPaint"><div class="glyph">🎨</div><span>MacPaint</span></div>
+    <div class="desk-icon" data-open="winCalc"><div class="glyph">🧮</div><span>Calc</span></div>
+    <div class="desk-icon" data-open="winNote"><div class="glyph">📝</div><span>Notes</span></div>
+  </div>
+
+  <!-- Window 1: MacPaint -->
+  <div class="win" id="winPaint" style="left: 44px; top: 34px; width: 410px; z-index: 12;">
+    <div class="titlebar"><button class="close" aria-label="Close"></button><span class="title">MacPaint</span><span style="width:14px"></span></div>
+    <div class="win-body">
+      <div class="paint-tools" id="swatches">
+        <div class="swatch active" data-c="#111111" style="background:#111"></div>
+        <div class="swatch" data-c="#ef4444" style="background:#ef4444"></div>
+        <div class="swatch" data-c="#2563eb" style="background:#2563eb"></div>
+        <div class="swatch" data-c="#16a34a" style="background:#16a34a"></div>
+        <div class="swatch" data-c="#f59e0b" style="background:#f59e0b"></div>
+        <button class="retro-btn" id="btnClearPaint">Clear</button>
+      </div>
+      <canvas id="paintCanvas" width="386" height="240"></canvas>
+    </div>
+  </div>
+
+  <!-- Window 2: Calculator -->
+  <div class="win" id="winCalc" style="left: 490px; top: 52px; width: 230px; z-index: 11;">
+    <div class="titlebar"><button class="close" aria-label="Close"></button><span class="title">Calculator</span><span style="width:14px"></span></div>
+    <div class="win-body">
+      <div class="calc-screen" id="calcOut">0</div>
+      <div class="calc-grid" id="calcGrid">
+        <button>C</button><button>÷</button><button>×</button><button>⌫</button>
+        <button>7</button><button>8</button><button>9</button><button>-</button>
+        <button>4</button><button>5</button><button>6</button><button>+</button>
+        <button>1</button><button>2</button><button>3</button><button>=</button>
+        <button style="grid-column: span 2">0</button><button>.</button><button>%</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Window 3: Note Pad -->
+  <div class="win" id="winNote" style="left: 478px; top: 325px; width: 310px; z-index: 10;">
+    <div class="titlebar"><button class="close" aria-label="Close"></button><span class="title">Note Pad</span><span style="width:14px"></span></div>
+    <div class="win-body">
+      <textarea>Welcome to PlayOS 1984!
+
+- Drag any window titlebar
+- Sketch pixel art in MacPaint
+- Crunch numbers in Calculator
+- Click top menu or icons to reopen closed windows</textarea>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  let topZ = 20;
+  const bringFront = w => { w.style.zIndex = ++topZ; };
+
+  // Clock
+  const clockEl = document.getElementById('clock');
+  const tick = () => { clockEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }); };
+  tick(); setInterval(tick, 1000);
+
+  // Draggable & closable windows
+  document.querySelectorAll('.win').forEach(win => {
+    win.addEventListener('pointerdown', () => bringFront(win));
+    win.querySelector('.close').addEventListener('click', () => { win.style.display = 'none'; });
+    const bar = win.querySelector('.titlebar');
+    let dragging = false, ox = 0, oy = 0;
+    bar.addEventListener('pointerdown', e => {
+      if (e.target.classList.contains('close')) return;
+      dragging = true;
+      ox = e.clientX - win.offsetLeft;
+      oy = e.clientY - win.offsetTop;
+      bar.setPointerCapture(e.pointerId);
+    });
+    bar.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      win.style.left = Math.max(0, e.clientX - ox) + 'px';
+      win.style.top = Math.max(0, e.clientY - oy) + 'px';
+    });
+    bar.addEventListener('pointerup', () => { dragging = false; });
+  });
+
+  document.querySelectorAll('[data-open]').forEach(el => {
+    el.addEventListener('click', () => {
+      const w = document.getElementById(el.dataset.open);
+      if (w) { w.style.display = 'flex'; bringFront(w); }
+    });
+  });
+
+  // MacPaint with starter pixel doodle
+  const pc = document.getElementById('paintCanvas');
+  const pctx = pc.getContext('2d');
+  let pCol = '#111111', painting = false, lx = 0, ly = 0;
+  function drawStarter() {
+    pctx.fillStyle = '#fff'; pctx.fillRect(0, 0, pc.width, pc.height);
+    // Cute retro smiley Mac icon doodle
+    pctx.strokeStyle = '#111'; pctx.lineWidth = 3;
+    pctx.strokeRect(130, 48, 126, 144);
+    pctx.strokeRect(146, 64, 94, 72);
+    pctx.fillStyle = '#111';
+    pctx.fillRect(172, 86, 8, 12); pctx.fillRect(206, 86, 8, 12);
+    pctx.beginPath(); pctx.arc(193, 108, 16, 0.2, Math.PI - 0.2); pctx.stroke();
+    pctx.fillRect(198, 158, 34, 6);
+  }
+  drawStarter();
+
+  document.getElementById('swatches').addEventListener('click', e => {
+    const sw = e.target.closest('.swatch');
+    if (!sw) return;
+    pCol = sw.dataset.c;
+    document.querySelectorAll('.swatch').forEach(s => s.classList.toggle('active', s === sw));
+  });
+  document.getElementById('btnClearPaint').onclick = () => { pctx.fillStyle = '#fff'; pctx.fillRect(0, 0, pc.width, pc.height); };
+
+  const pt = e => { const r = pc.getBoundingClientRect(); return [(e.clientX - r.left) * (pc.width / r.width), (e.clientY - r.top) * (pc.height / r.height)]; };
+  pc.addEventListener('pointerdown', e => { painting = true; [lx, ly] = pt(e); pc.setPointerCapture(e.pointerId); });
+  pc.addEventListener('pointermove', e => {
+    if (!painting) return;
+    const [x, y] = pt(e);
+    pctx.strokeStyle = pCol; pctx.lineWidth = 4; pctx.lineCap = 'round';
+    pctx.beginPath(); pctx.moveTo(lx, ly); pctx.lineTo(x, y); pctx.stroke();
+    lx = x; ly = y;
+  });
+  pc.addEventListener('pointerup', () => { painting = false; });
+
+  // Calculator
+  const calcOut = document.getElementById('calcOut');
+  let expr = '';
+  document.getElementById('calcGrid').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const k = b.textContent;
+    if (k === 'C') expr = '';
+    else if (k === '⌫') expr = expr.slice(0, -1);
+    else if (k === '=') {
+      try {
+        const safe = expr.replace(/×/g, '*').replace(/÷/g, '/').replace(/[^0-9+\-*/.%]/g, '');
+        const val = Function(`"use strict"; return (${safe || 0})`)();
+        expr = Number.isFinite(val) ? String(+Number(val).toFixed(6)) : 'Err';
+      } catch { expr = 'Err'; }
+    } else {
+      if (expr === 'Err') expr = '';
+      expr += k;
+    }
+    calcOut.textContent = expr || '0';
+  });
+})();
+</script>
+</body>
+</html>

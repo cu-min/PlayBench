@@ -1,0 +1,65 @@
+<h1 align="center">PlayBench</h1>
+
+<p align="center">
+  <b>面向大众的极简 2D/3D AI 前端交互展厅与多题考场。</b><br/>
+  不堆提示词 · 无登录门槛 · 点开卡片 3 秒直接在沙盒舞台上手玩。
+</p>
+
+<p align="center">
+  <a href="./README.md">English</a> ·
+  <b>简体中文</b> ·
+  <a href="./README.ja.md">日本語</a> ·
+  <a href="./README.ko.md">한국어</a> ·
+  <a href="./README.es.md">Español</a> ·
+  <a href="./README.fr.md">Français</a>
+</p>
+
+<p align="center">
+  <a href="https://cu-min.github.io/PlayBench/"><b>在线体验 → cu-min.github.io/PlayBench</b></a>
+</p>
+
+<p align="center">
+  <img src="./docs/preview.png" alt="PlayBench 画廊预览" width="880" />
+</p>
+
+## 核心特点
+
+- **点开即玩** — 无账号注册、无硬核提示词堆砌、无广告；首页只加载压缩 16:9 封面，进入详情才挂载实时画布，丝滑流畅。
+- **6 大分类 · 24 件可玩展品** — 涵盖经典基准题、3D 场景与交互、物理与动效实验、单页小游戏、创意 UI、自由脑洞，每类 4 件精选展品。
+- **多模型筛选与同题横评** — 按模型快速筛选（未标注模型的开源作品自动隐藏徽章），同考题（`topic`）详情页支持一键切换不同 AI 交卷。
+- **严格沙盒与纯静态零运维** — 展品统一隔离运行于 `sandbox="allow-scripts allow-pointer-lock"`；纯静态产物（`base: './'` + Hash 路由），一套 `dist/` 直接兼容 GitHub Pages、Cloudflare Pages、Vercel 或任意 Nginx 目录。
+- **双语与三态主题** — 内置 `i18next` 中/英切换，支持亮色 / 暗色 / 跟随系统无闪烁切换。
+
+## 特别致谢 · 开源展品版权声明
+
+PlayBench 在展示 AI 生成交互作品的同时，也精选收录了以下广受喜爱的 **MIT 开源** 浏览器佳作。每个开源展品目录下均完整保留原作者版权声明与原始 `LICENSE` 文件，且刻意留空模型标签，绝不将人类开源精品误标为 AI 产物：
+
+| 展品名称 | 所属分类 | 原作者与开源仓库 | 开源协议 |
+| :--- | :--- | :--- | :--- |
+| **WebGL 彩色流体模拟** | 物理与动效实验 | **Pavel Dobryakov** — [PavelDoGreat/WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation) | [MIT](./public/works/webgl-fluid/LICENSE) |
+| **经典数字合并 2048** | 单页小游戏 | **Gabriele Cirulli** — [gabrielecirulli/2048](https://github.com/gabrielecirulli/2048) | [MIT](./public/works/game-2048/LICENSE.txt) |
+| **星际像素弹幕街机** | 单页小游戏 | **Mauricio Moya** — [maumoya/boredom-blaster-play](https://github.com/maumoya/boredom-blaster-play) | [MIT](./public/works/boredom-blaster/LICENSE) |
+
+> 衷心感谢以上开发者向社区分享如此纯粹、惊艳的 Web 作品！如原作者更倾向外链跳转或不希望在此镜像展示，请发邮件至 `zrannnnnl@gmail.com` 或提交 Issue，我们将第一时间配合调整或移除。
+
+## 本地启动
+
+需要 [Node.js 20+](https://nodejs.org/)。
+
+```bash
+git clone https://github.com/cu-min/PlayBench.git
+cd PlayBench
+npm install
+npm run dev
+```
+
+## 构建与自检
+
+```bash
+npm run build
+npm run check
+```
+
+## 开源协议
+
+PlayBench 主体框架与自建展品采用 [MIT License](./LICENSE)；收录的第三方开源展品各自沿用上表所列 MIT 协议。

@@ -1,0 +1,68 @@
+import type { ThemeMode } from './types';
+
+export const THEME_STORAGE_KEY = 'playbench.theme';
+export const LANG_STORAGE_KEY = 'playbench.lang';
+
+export type AppRoute =
+  | { kind: 'home' }
+  | { kind: 'work'; id: string }
+  | { kind: 'not-found' };
+
+/**
+ * Strictly parse hash routes:
+ * - "", "#", "#/" -> home
+ * - "#/work/<single-segment>" -> work
+ * - everything else (empty id, extra segments, malformed percent-encoding) -> not-found
+ */
+export function parseRouteFromHash(hash: string): AppRoute {
+  if (!hash || hash === '#' || hash === '#/') {
+    return { kind: 'home' };
+  }
+  const match = hash.match(/^#\/work\/([^/?#]+)\/?$/);
+  if (!match) {
+    return { kind: 'not-found' };
+  }
+  try {
+    const id = decodeURIComponent(match[1]).trim();
+    return id ? { kind: 'work', id } : { kind: 'not-found' };
+  } catch {
+    return { kind: 'not-found' };
+  }
+}
+
+export function buildWorkHash(workId: string): string {
+  return `#/work/${encodeURIComponent(workId)}`;
+}
+
+/**
+ * Resolve a manifest-relative asset path (e.g. `works/pelican-bicycle/index.html`)
+ * safely across root domains, GitHub Pages subpaths, and Nginx folders.
+ */
+export function resolveAssetUrl(
+  relativePath: string,
+  baseOverride?: string
+): string {
+  if (/^https?:\/\//i.test(relativePath)) return relativePath;
+  const clean = relativePath.replace(/^\/+/, '');
+  const base = baseOverride ?? import.meta.env?.BASE_URL ?? './';
+  return `${base.endsWith('/') ? base : `${base}/`}${clean}`;
+}
+
+export function readStoredTheme(): ThemeMode {
+  try {
+    const raw = localStorage.getItem(THEME_STORAGE_KEY);
+    if (raw === 'light' || raw === 'dark' || raw === 'system') return raw;
+  } catch {
+    // Storage may be blocked in restricted contexts
+  }
+  return 'system';
+}
+
+export function applyTheme(mode: ThemeMode): void {
+  const prefersDark =
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+  const isDark = mode === 'dark' || (mode === 'system' && prefersDark);
+  document.documentElement.classList.toggle('dark', isDark);
+  document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+}
