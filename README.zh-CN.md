@@ -25,7 +25,7 @@
 ## 核心特点
 
 - **点开即玩** — 无账号注册、无硬核提示词堆砌、无广告；首页只加载压缩 16:9 封面，进入详情才挂载实时画布，丝滑流畅。
-- **6 大分类 · 52 件可玩展品** — 涵盖经典基准题、3D 场景与交互、物理与动效实验、单页小游戏、创意 UI、自由脑洞。
+- **6 大分类 · 100 件可玩展品** — 涵盖经典基准题、3D 场景与交互、物理与动效实验、单页小游戏、创意 UI、自由脑洞。
 - **多模型筛选与同题横评** — 按模型快速筛选（未标注模型的开源作品自动隐藏徽章），同考题（`topic`）详情页支持一键切换不同 AI 交卷。
 - **严格沙盒与纯静态零运维** — 展品统一隔离运行于 `sandbox="allow-scripts allow-pointer-lock"`；纯静态产物（`base: './'` + Hash 路由），一套 `dist/` 直接兼容 GitHub Pages、Cloudflare Pages、Vercel 或任意 Nginx 目录。
 - **双语与三态主题** — 内置 `i18next` 中/英切换，支持亮色 / 暗色 / 跟随系统无闪烁切换。
@@ -49,7 +49,13 @@ PlayBench 在展示 AI 生成交互作品的同时，也精选收录了以下广
 | **ZzFX 8-bit 音效合成台** | 创意 UI | **Frank Force** — [KilledByAPixel/ZzFX](https://github.com/KilledByAPixel/ZzFX) | [MIT](./public/works/zzfx-synth/LICENSE) |
 | **LOOPY 系统反馈画板** | 自由脑洞 | **Nicky Case** — [ncase/loopy](https://github.com/ncase/loopy) | [CC0-1.0](./public/works/loopy-systems/LICENSE.txt) |
 | **双骨骼 IK 鹈鹕骑行动画** | 经典基准题 | **zhangdongbinxiaoerduo** — [zhangdongbinxiaoerduo/pelican-bicycle](https://github.com/zhangdongbinxiaoerduo/pelican-bicycle) | [MIT](./public/works/pelican-ik-2d/LICENSE) |
-| **NAGI BENCH 同题基准系列（18 件：鹈鹕 SVG / 神话 MC 3D / 镂空机械表）** | 经典基准 & 3D | **NAGI STUDIO** — [nagi-studio/nagi-bench](https://github.com/nagi-studio/nagi-bench) | [CC BY 4.0](./public/works/pelican-svg-claude/LICENSE-DATA) |
+| **NAGI BENCH 同题基准系列（31 件：鹈鹕 SVG / 神话 MC / 机械表 / 水运仪象台 / 陨石子弹 / Dust2）** | 经典 / 3D / 游戏 | **NAGI STUDIO** — [nagi-studio/nagi-bench](https://github.com/nagi-studio/nagi-bench) | [CC BY 4.0](./public/works/pelican-svg-claude/LICENSE-DATA) |
+| **WebGL 卷曲噪声粒子流** | 物理与动效实验 | **David Li** — [dli/flow](https://github.com/dli/flow) | [MIT](./public/works/curl-flow-3d/LICENSE) |
+| **信任的进化 / 多边形的寓言 / 萤火虫同步** | 自由脑洞 & 物理 | **Nicky Case** — [ncase/trust](https://github.com/ncase/trust) · [polygons](https://github.com/ncase/polygons) · [fireflies](https://github.com/ncase/fireflies) | [CC0-1.0](./public/works/evolution-of-trust/LICENSE) |
+| **OutRun 赛车 / 俄罗斯方块 / 乒乓 / Delta / 地牢 / 贪吃蛇等 8 作** | 单页小游戏 | **Jake Gordon** — [jakesgordon/javascript-racer](https://github.com/jakesgordon/javascript-racer) | [MIT](./public/works/outrun-racer/LICENSE) |
+| **Sketch.js 霓虹粒子 / 流体涂鸦 / Three 粒子场** | 物理 / UI / 3D | **Justin Windle** — [soulwire/sketch.js](https://github.com/soulwire/sketch.js) | [MIT](./public/works/sketch-particles/LICENSE.md) |
+| **TexGen 程序化纹理台 & 节点编辑器** | 自由脑洞 & UI | **Mr.doob** — [mrdoob/texgen.js](https://github.com/mrdoob/texgen.js) | [MIT](./public/works/texgen-studio/LICENSE) |
+| **吃豆人 / 象棋 AI / Coil / 盖楼 / 双摆 / 繁花曲线 / 虚拟吉他 / 鼓机等** | 游戏 / 物理 / UI | **Dale Harvey, Lauri Hartikka, Lee Reilly, iamkun, Abhishek, museHD, Isaiah Odhner 等** | [MIT / Apache-2.0 / WTFPL](./public/works/classic-pacman/LICENSE) |
 
 > 衷心感谢以上开发者向社区分享如此纯粹、惊艳的 Web 作品！如原作者更倾向外链跳转或不希望在此镜像展示，请发邮件至 `zrannnnnl@gmail.com` 或提交 Issue，我们将第一时间配合调整或移除。
 

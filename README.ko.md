@@ -25,7 +25,7 @@
 ## 주요 특징
 
 - **3초 만에 바로 플레이** — 계정, 광고, 복잡한 프롬프트 없이 순수하게 웹 인터랙션 작품만 감상하고 즐길 수 있습니다.
-- **6개 카테고리 · 52개 전시 작품** — 클래식 벤치마크, 3D 월드, 물리 & 셰이더, 미니 게임, 크리에이티브 UI, 와일드카드.
+- **6개 카테고리 · 100개 전시 작품** — 클래식 벤치마크, 3D 월드, 물리 & 셰이더, 미니 게임, 크리에이티브 UI, 와일드카드.
 - **모델 필터링 & 동일 주제 비교** — AI 모델별 필터 및 동일 `topic` 작품 간 원클릭 전환 지원.
 - **엄격한 Iframe 샌드박스 & 순수 정적 배포** — 백엔드 없이 GitHub Pages, Cloudflare Pages, Vercel, Nginx 어디서나 즉시 배포 가능.
 
@@ -48,7 +48,8 @@
 | **ZzFX Retro Sound Designer** | 크리에이티브 UI | **Frank Force** — [KilledByAPixel/ZzFX](https://github.com/KilledByAPixel/ZzFX) | [MIT](./public/works/zzfx-synth/LICENSE) |
 | **LOOPY Systems Toy** | 와일드카드 | **Nicky Case** — [ncase/loopy](https://github.com/ncase/loopy) | [CC0-1.0](./public/works/loopy-systems/LICENSE.txt) |
 | **Pelican Bicycle IK Animation** | 클래식 벤치마크 | **zhangdongbinxiaoerduo** — [zhangdongbinxiaoerduo/pelican-bicycle](https://github.com/zhangdongbinxiaoerduo/pelican-bicycle) | [MIT](./public/works/pelican-ik-2d/LICENSE) |
-| **NAGI BENCH Series (18 Exhibits: Pelican SVG / Mythos Craft 3D / Skeleton Watch)** | 벤치마크 & 3D | **NAGI STUDIO** — [nagi-studio/nagi-bench](https://github.com/nagi-studio/nagi-bench) | [CC BY 4.0](./public/works/pelican-svg-claude/LICENSE-DATA) |
+| **NAGI BENCH Series (31 Exhibits: Pelican SVG / Mythos Craft / Watch / Water Clock / Meteorite / Dust2)** | 벤치마크 / 3D / 게임 | **NAGI STUDIO** — [nagi-studio/nagi-bench](https://github.com/nagi-studio/nagi-bench) | [CC BY 4.0](./public/works/pelican-svg-claude/LICENSE-DATA) |
+| **Curated MIT / CC0 / Apache-2.0 Classics (Flow, Trust, OutRun, Sketch.js, TexGen, Pac-Man, Chess AI, etc.)** | 전체 카테고리 | **David Li, Nicky Case, Jake Gordon, Justin Windle, Mr.doob, Dale Harvey, Lauri Hartikka, etc.** | [MIT / CC0 / Apache-2.0](./public/works/outrun-racer/LICENSE) |
 
 > 멋진 웹 작품을 공개해 주신 개발자분들께 깊이 감사드립니다. 삭제 또는 링크 방식 변경을 원하시면 `zrannnnnl@gmail.com`으로 연락해 주세요.
 

@@ -1,0 +1,9 @@
+#canvas {
+    border: 1px solid black;
+    margin: 10px;
+    display: block;
+}
+
+#controls input {
+    margin: 2px;
+}

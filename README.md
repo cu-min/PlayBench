@@ -25,7 +25,7 @@
 ## Highlights
 
 - **Play in 3 Seconds** — No accounts, no prompt walls, no ads. Open the gallery, pick an exhibit, and interact immediately.
-- **52 Curated Exhibits Across 6 Categories** — Classic Benchmarks, 3D Worlds, Physics & FX, Mini Games, Creative UI, and Wildcards.
+- **100 Curated Exhibits Across 6 Categories** — Classic Benchmarks, 3D Worlds, Physics & FX, Mini Games, Creative UI, and Wildcards.
 - **Multi-Model & Same-Topic Comparison** — Filter by AI model (untagged open-source works cleanly hide model badges) and switch across models on the same benchmark topic in one click.
 - **Strict Iframe Sandbox & Portable Static Build** — Exhibits run inside `sandbox="allow-scripts allow-pointer-lock"` (`referrerPolicy="no-referrer"`). Zero backend, relative asset paths (`base: './'`) + Hash routing work out of the box on GitHub Pages, Cloudflare Pages, Vercel, or Nginx.
 - **Bilingual & Theme-Aware** — Instant `EN / 中文` switching via `i18next`, plus Light / Dark / System themes with zero-flash hydration.
@@ -49,7 +49,13 @@ PlayBench proudly features several beloved **open-source (MIT / BSD-3-Clause / C
 | **ZzFX Retro Sound Designer** | Creative UI | **Frank Force** — [KilledByAPixel/ZzFX](https://github.com/KilledByAPixel/ZzFX) | [MIT](./public/works/zzfx-synth/LICENSE) |
 | **LOOPY Systems Toy** | Wildcards | **Nicky Case** — [ncase/loopy](https://github.com/ncase/loopy) | [CC0-1.0](./public/works/loopy-systems/LICENSE.txt) |
 | **Pelican Bicycle IK Animation** | Classic Benchmarks | **zhangdongbinxiaoerduo** — [zhangdongbinxiaoerduo/pelican-bicycle](https://github.com/zhangdongbinxiaoerduo/pelican-bicycle) | [MIT](./public/works/pelican-ik-2d/LICENSE) |
-| **NAGI BENCH Series (18 Exhibits: Pelican SVG / Mythos Craft 3D / Skeleton Watch)** | Classics & 3D | **NAGI STUDIO** — [nagi-studio/nagi-bench](https://github.com/nagi-studio/nagi-bench) | [CC BY 4.0](./public/works/pelican-svg-claude/LICENSE-DATA) |
+| **NAGI BENCH Series (31 Exhibits: Pelican SVG / Mythos Craft 3D / Skeleton Watch / Water Clock / Meteorite / Dust2)** | Classics, 3D & Games | **NAGI STUDIO** — [nagi-studio/nagi-bench](https://github.com/nagi-studio/nagi-bench) | [CC BY 4.0](./public/works/pelican-svg-claude/LICENSE-DATA) |
+| **WebGL Curl Noise Flow** | Physics & FX | **David Li** — [dli/flow](https://github.com/dli/flow) | [MIT](./public/works/curl-flow-3d/LICENSE) |
+| **Evolution of Trust / Polygons / Fireflies** | Wildcards & Physics | **Nicky Case** — [ncase/trust](https://github.com/ncase/trust) · [polygons](https://github.com/ncase/polygons) · [fireflies](https://github.com/ncase/fireflies) | [CC0-1.0](./public/works/evolution-of-trust/LICENSE) |
+| **OutRun / Tetris / Pong / Delta / Gauntlet / Snakes / Platformers** | Mini Games | **Jake Gordon** — [jakesgordon/javascript-racer](https://github.com/jakesgordon/javascript-racer) | [MIT](./public/works/outrun-racer/LICENSE) |
+| **Sketch.js Particles / Drawing / Three** | Physics, UI & 3D | **Justin Windle** — [soulwire/sketch.js](https://github.com/soulwire/sketch.js) | [MIT](./public/works/sketch-particles/LICENSE.md) |
+| **TexGen.js Studio & Node Editor** | Wildcards & UI | **Mr.doob** — [mrdoob/texgen.js](https://github.com/mrdoob/texgen.js) | [MIT](./public/works/texgen-studio/LICENSE) |
+| **Pac-Man / Simple Chess AI / Coil / Tower / Pendulums / Synths** | Games, Physics & UI | **Dale Harvey, Lauri Hartikka, Lee Reilly, iamkun, Abhishek, museHD, Isaiah Odhner, SeedCode, etc.** | [MIT / Apache-2.0 / WTFPL](./public/works/classic-pacman/LICENSE) |
 
 > Huge thanks to these authors for sharing inspiring, self-contained web craft with the community! If any author prefers a direct link-out or removal, please email `zrannnnnl@gmail.com` or open an issue and we will honor it immediately.
 

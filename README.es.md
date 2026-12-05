@@ -25,7 +25,7 @@
 ## Características
 
 - **Juega en 3 segundos** — Sin cuentas, sin anuncios y sin muros de texto.
-- **52 obras interactivas en 6 categorías** — Benchmarks clásicos, Mundos 3D, Física y FX, Minijuegos, UI creativa e Ideas libres.
+- **100 obras interactivas en 6 categorías** — Benchmarks clásicos, Mundos 3D, Física y FX, Minijuegos, UI creativa e Ideas libres.
 - **Filtro por modelo y comparación por tema** — Cambia entre modelos de IA en el mismo reto con un solo clic.
 - **Sandbox estricto y despliegue 100 % estático** — Compatible sin configuración con GitHub Pages, Cloudflare Pages, Vercel o Nginx.
 
@@ -48,7 +48,8 @@ PlayBench incluye con orgullo estas queridas obras **open-source (MIT / BSD-3-Cl
 | **ZzFX Retro Sound Designer** | UI creativa | **Frank Force** — [KilledByAPixel/ZzFX](https://github.com/KilledByAPixel/ZzFX) | [MIT](./public/works/zzfx-synth/LICENSE) |
 | **LOOPY Systems Toy** | Ideas libres | **Nicky Case** — [ncase/loopy](https://github.com/ncase/loopy) | [CC0-1.0](./public/works/loopy-systems/LICENSE.txt) |
 | **Pelican Bicycle IK Animation** | Benchmarks clásicos | **zhangdongbinxiaoerduo** — [zhangdongbinxiaoerduo/pelican-bicycle](https://github.com/zhangdongbinxiaoerduo/pelican-bicycle) | [MIT](./public/works/pelican-ik-2d/LICENSE) |
-| **NAGI BENCH Series (18 Exhibits: Pelican SVG / Mythos Craft 3D / Skeleton Watch)** | Benchmarks y 3D | **NAGI STUDIO** — [nagi-studio/nagi-bench](https://github.com/nagi-studio/nagi-bench) | [CC BY 4.0](./public/works/pelican-svg-claude/LICENSE-DATA) |
+| **NAGI BENCH Series (31 Exhibits: Pelican SVG / Mythos Craft / Watch / Water Clock / Meteorite / Dust2)** | Benchmarks, 3D y Juegos | **NAGI STUDIO** — [nagi-studio/nagi-bench](https://github.com/nagi-studio/nagi-bench) | [CC BY 4.0](./public/works/pelican-svg-claude/LICENSE-DATA) |
+| **Curated MIT / CC0 / Apache-2.0 Classics (Flow, Trust, OutRun, Sketch.js, TexGen, Pac-Man, Chess AI, etc.)** | Todas | **David Li, Nicky Case, Jake Gordon, Justin Windle, Mr.doob, Dale Harvey, Lauri Hartikka, etc.** | [MIT / CC0 / Apache-2.0](./public/works/outrun-racer/LICENSE) |
 
 > Muchas gracias a sus autores por compartir estas joyas con la comunidad. Si algún autor prefiere enlace externo o retirada, escríbenos a `zrannnnnl@gmail.com`.
 

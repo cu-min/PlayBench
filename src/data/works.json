@@ -8,7 +8,6 @@
         "en": "Pelican on a Bicycle 3D"
       },
       "category": "classics",
-      "featured": true,
       "topic": "pelican-bicycle",
       "vendor": "Google",
       "model": "Gemini 4 Carbon",
@@ -23,6 +22,7 @@
         "en": "WebGL Fluid Simulation"
       },
       "category": "physics",
+      "featured": true,
       "author": "Pavel Dobryakov",
       "authorUrl": "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation",
       "entry": "works/webgl-fluid/index.html",
@@ -736,6 +736,670 @@
       "authorUrl": "https://github.com/nagi-studio/nagi-bench",
       "entry": "works/skeleton-watch-kimi/index.html",
       "cover": "works/skeleton-watch-kimi/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "beihai-gpt-sol",
+      "title": {
+        "zh": "章北海·陨石子弹 3D · GPT-6.1 Sol",
+        "en": "Meteorite Bullet 3D · GPT-6.1 Sol"
+      },
+      "category": "3d",
+      "topic": "beihai-meteorite",
+      "vendor": "OpenAI",
+      "model": "GPT-6.1 Sol",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/beihai-gpt-sol/index.html",
+      "cover": "works/beihai-gpt-sol/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "beihai-grok",
+      "title": {
+        "zh": "章北海·陨石子弹 3D · Grok 4.7",
+        "en": "Meteorite Bullet 3D · Grok 4.7"
+      },
+      "category": "3d",
+      "topic": "beihai-meteorite",
+      "vendor": "xAI",
+      "model": "Grok 4.7",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/beihai-grok/index.html",
+      "cover": "works/beihai-grok/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "beihai-qwen",
+      "title": {
+        "zh": "章北海·陨石子弹 3D · Qwen4-Max",
+        "en": "Meteorite Bullet 3D · Qwen4-Max"
+      },
+      "category": "3d",
+      "topic": "beihai-meteorite",
+      "vendor": "Qwen",
+      "model": "Qwen4-Max",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/beihai-qwen/index.html",
+      "cover": "works/beihai-qwen/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "bouncy-square",
+      "title": {
+        "zh": "几何方块弹跳闯关",
+        "en": "Canvas Bouncy Square"
+      },
+      "category": "games",
+      "author": "Ritesh Poriya",
+      "authorUrl": "https://github.com/riteshporiya/javascriptCanvasBouncyGame",
+      "entry": "works/bouncy-square/index.html",
+      "cover": "works/bouncy-square/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "chess-ai-board",
+      "title": {
+        "zh": "国际象棋 AI 对弈台",
+        "en": "Simple Chess AI Board"
+      },
+      "category": "games",
+      "author": "Lauri Hartikka",
+      "authorUrl": "https://github.com/lhartikk/simple-chess-ai",
+      "entry": "works/chess-ai-board/index.html",
+      "cover": "works/chess-ai-board/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "classic-pacman",
+      "title": {
+        "zh": "经典街机吃豆人 Pac-Man",
+        "en": "Classic Pac-Man Arcade"
+      },
+      "category": "games",
+      "author": "Dale Harvey",
+      "authorUrl": "https://github.com/daleharvey/pacman",
+      "entry": "works/classic-pacman/index.html",
+      "cover": "works/classic-pacman/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "classic-tetris",
+      "title": {
+        "zh": "经典复古俄罗斯方块",
+        "en": "Classic JavaScript Tetris"
+      },
+      "category": "games",
+      "author": "Jake Gordon",
+      "authorUrl": "https://github.com/jakesgordon/javascript-tetris",
+      "entry": "works/classic-tetris/index.html",
+      "cover": "works/classic-tetris/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "coil-arcade",
+      "title": {
+        "zh": "Coil 光轨围杀街机",
+        "en": "Coil HTML5 Arcade"
+      },
+      "category": "games",
+      "author": "Lee Reilly / Hakim",
+      "authorUrl": "https://github.com/leereilly/Coil",
+      "entry": "works/coil-arcade/index.html",
+      "cover": "works/coil-arcade/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "curl-flow-3d",
+      "title": {
+        "zh": "WebGL 卷曲噪声粒子流",
+        "en": "WebGL Curl Noise Flow"
+      },
+      "category": "physics",
+      "author": "David Li",
+      "authorUrl": "https://github.com/dli/flow",
+      "entry": "works/curl-flow-3d/index.html",
+      "cover": "works/curl-flow-3d/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "delta-shooter",
+      "title": {
+        "zh": "Delta 复古横版战机射击",
+        "en": "Delta Retro Space Shooter"
+      },
+      "category": "games",
+      "author": "Jake Gordon",
+      "authorUrl": "https://github.com/jakesgordon/javascript-delta",
+      "entry": "works/delta-shooter/index.html",
+      "cover": "works/delta-shooter/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "double-pendulum",
+      "title": {
+        "zh": "混沌双摆物理模拟器",
+        "en": "Chaos Double Pendulum"
+      },
+      "category": "physics",
+      "author": "Abhishek",
+      "authorUrl": "https://github.com/theabbie/DoublePendulum",
+      "entry": "works/double-pendulum/index.html",
+      "cover": "works/double-pendulum/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "drum-machine-16",
+      "title": {
+        "zh": "16 步进电子鼓机",
+        "en": "16-Step Web Drum Machine"
+      },
+      "category": "ui",
+      "author": "ezillinger",
+      "authorUrl": "https://github.com/ezillinger/drum-machine",
+      "entry": "works/drum-machine-16/index.html",
+      "cover": "works/drum-machine-16/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "drum-synth-js",
+      "title": {
+        "zh": "电子打击乐合成器",
+        "en": "Drum Synth JS"
+      },
+      "category": "ui",
+      "author": "craigdanj",
+      "authorUrl": "https://github.com/craigdanj/Drum-Synth-JS",
+      "entry": "works/drum-synth-js/index.html",
+      "cover": "works/drum-synth-js/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "dust2-gemini",
+      "title": {
+        "zh": "CS Dust2 5v5 3D · Gemini 4 Neon",
+        "en": "CS Dust2 3D · Gemini 4 Neon"
+      },
+      "category": "games",
+      "topic": "cs-dust2",
+      "vendor": "Google",
+      "model": "Gemini 4 Neon",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/dust2-gemini/index.html",
+      "cover": "works/dust2-gemini/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "dust2-gemini-37",
+      "title": {
+        "zh": "CS Dust2 5v5 3D · Gemini 3.7 Flash",
+        "en": "CS Dust2 3D · Gemini 3.7 Flash"
+      },
+      "category": "games",
+      "topic": "cs-dust2",
+      "vendor": "Google",
+      "model": "Gemini 3.7 Flash",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/dust2-gemini-37/index.html",
+      "cover": "works/dust2-gemini-37/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "dust2-gemini-38",
+      "title": {
+        "zh": "CS Dust2 5v5 3D · Gemini 3.8 Flash",
+        "en": "CS Dust2 3D · Gemini 3.8 Flash"
+      },
+      "category": "games",
+      "topic": "cs-dust2",
+      "vendor": "Google",
+      "model": "Gemini 3.8 Flash",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/dust2-gemini-38/index.html",
+      "cover": "works/dust2-gemini-38/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "dust2-gpt-62-astra",
+      "title": {
+        "zh": "CS Dust2 5v5 3D · GPT-6.2 Astra",
+        "en": "CS Dust2 3D · GPT-6.2 Astra"
+      },
+      "category": "games",
+      "topic": "cs-dust2",
+      "vendor": "OpenAI",
+      "model": "GPT-6.2 Astra",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/dust2-gpt-62-astra/index.html",
+      "cover": "works/dust2-gpt-62-astra/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "etch-a-sketch",
+      "title": {
+        "zh": "复古旋钮神奇画板",
+        "en": "Etch-A-Sketch Web Toy"
+      },
+      "category": "ui",
+      "author": "Igor Soares",
+      "authorUrl": "https://github.com/igorMSoares/etch-a-sketch",
+      "entry": "works/etch-a-sketch/index.html",
+      "cover": "works/etch-a-sketch/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "evolution-of-trust",
+      "title": {
+        "zh": "信任的进化 · 博弈互动",
+        "en": "The Evolution of Trust"
+      },
+      "category": "wildcards",
+      "author": "Nicky Case",
+      "authorUrl": "https://github.com/ncase/trust",
+      "entry": "works/evolution-of-trust/index.html",
+      "cover": "works/evolution-of-trust/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "fireflies-sync",
+      "title": {
+        "zh": "萤火虫自发同步实验",
+        "en": "Fireflies Synchronization"
+      },
+      "category": "physics",
+      "author": "Nicky Case",
+      "authorUrl": "https://github.com/ncase/fireflies",
+      "entry": "works/fireflies-sync/index.html",
+      "cover": "works/fireflies-sync/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "flowers-curve",
+      "title": {
+        "zh": "数学繁花曲线绘制器",
+        "en": "Flowers Curve Plotter"
+      },
+      "category": "wildcards",
+      "author": "hanzhi713",
+      "authorUrl": "https://github.com/hanzhi713/Flowers-Curve",
+      "entry": "works/flowers-curve/index.html",
+      "cover": "works/flowers-curve/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "gauntlet-dungeon",
+      "title": {
+        "zh": "Gauntlet 复古地牢冒险",
+        "en": "Gauntlet Retro Dungeon"
+      },
+      "category": "games",
+      "author": "Jake Gordon",
+      "authorUrl": "https://github.com/jakesgordon/javascript-gauntlet",
+      "entry": "works/gauntlet-dungeon/index.html",
+      "cover": "works/gauntlet-dungeon/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "life-canvas",
+      "title": {
+        "zh": "极简康威生命游戏",
+        "en": "Conway Game of Life Canvas"
+      },
+      "category": "classics",
+      "topic": "game-of-life",
+      "author": "jrollinson",
+      "authorUrl": "https://github.com/jrollinson/conway-game-of-life",
+      "entry": "works/life-canvas/index.html",
+      "cover": "works/life-canvas/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "lumberjack-arcade",
+      "title": {
+        "zh": "极速伐木工街机",
+        "en": "Lumberjack HTML5 Arcade"
+      },
+      "category": "games",
+      "author": "Ahmad Saugi",
+      "authorUrl": "https://github.com/zuramai/lumberjack-html5",
+      "entry": "works/lumberjack-arcade/index.html",
+      "cover": "works/lumberjack-arcade/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "matrix-rain",
+      "title": {
+        "zh": "黑客帝国数字代码雨",
+        "en": "Matrix Digital Rain"
+      },
+      "category": "wildcards",
+      "author": "Bariz Shah",
+      "authorUrl": "https://github.com/barizshah/matrix-digital-rain",
+      "entry": "works/matrix-rain/index.html",
+      "cover": "works/matrix-rain/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "mythos-craft-gemini38",
+      "title": {
+        "zh": "神话 MC 3D · Gemini 3.8 Flash",
+        "en": "Mythos Craft 3D · Gemini 3.8 Flash"
+      },
+      "category": "3d",
+      "topic": "mythos-craft",
+      "vendor": "Google",
+      "model": "Gemini 3.8 Flash",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/mythos-craft-gemini38/index.html",
+      "cover": "works/mythos-craft-gemini38/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "mythos-craft-gpt54",
+      "title": {
+        "zh": "神话 MC 3D · GPT-5.4",
+        "en": "Mythos Craft 3D · GPT-5.4"
+      },
+      "category": "3d",
+      "topic": "mythos-craft",
+      "vendor": "OpenAI",
+      "model": "GPT-5.4",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/mythos-craft-gpt54/index.html",
+      "cover": "works/mythos-craft-gpt54/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "mythos-craft-sonnet55",
+      "title": {
+        "zh": "神话 MC 3D · Claude Sonnet 5.5",
+        "en": "Mythos Craft 3D · Claude Sonnet 5.5"
+      },
+      "category": "3d",
+      "topic": "mythos-craft",
+      "vendor": "Anthropic",
+      "model": "Claude Sonnet 5.5",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/mythos-craft-sonnet55/index.html",
+      "cover": "works/mythos-craft-sonnet55/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "outrun-racer",
+      "title": {
+        "zh": "OutRun 复古伪 3D 公路赛车",
+        "en": "OutRun Retro Highway Racer"
+      },
+      "category": "games",
+      "author": "Jake Gordon",
+      "authorUrl": "https://github.com/jakesgordon/javascript-racer",
+      "entry": "works/outrun-racer/index.html",
+      "cover": "works/outrun-racer/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "parable-polygons",
+      "title": {
+        "zh": "多边形的寓言",
+        "en": "Parable of the Polygons"
+      },
+      "category": "wildcards",
+      "author": "Vi Hart & Nicky Case",
+      "authorUrl": "https://github.com/ncase/polygons",
+      "entry": "works/parable-polygons/index.html",
+      "cover": "works/parable-polygons/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "pixel-art-studio",
+      "title": {
+        "zh": "复古像素画创作工坊",
+        "en": "Pixel Art Creator"
+      },
+      "category": "ui",
+      "author": "hsr88",
+      "authorUrl": "https://github.com/hsr88/pixel-art-creator",
+      "entry": "works/pixel-art-studio/index.html",
+      "cover": "works/pixel-art-studio/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "retro-pong",
+      "title": {
+        "zh": "经典复古双人乒乓球",
+        "en": "Classic Retro Pong"
+      },
+      "category": "games",
+      "author": "Jake Gordon",
+      "authorUrl": "https://github.com/jakesgordon/javascript-pong",
+      "entry": "works/retro-pong/index.html",
+      "cover": "works/retro-pong/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "retro-snakes",
+      "title": {
+        "zh": "经典复古街机贪吃蛇",
+        "en": "Retro Arcade Snakes"
+      },
+      "category": "games",
+      "author": "Jake Gordon",
+      "authorUrl": "https://github.com/jakesgordon/javascript-snakes",
+      "entry": "works/retro-snakes/index.html",
+      "cover": "works/retro-snakes/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "rk4-pendulum",
+      "title": {
+        "zh": "RK4 多重双摆实验室",
+        "en": "RK4 Multi Double Pendulum"
+      },
+      "category": "physics",
+      "author": "museHD",
+      "authorUrl": "https://github.com/museHD/DoublePendulum",
+      "entry": "works/rk4-pendulum/index.html",
+      "cover": "works/rk4-pendulum/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "seno-orbit",
+      "title": {
+        "zh": "Seno 圆环轨道弹射",
+        "en": "Seno Orbit Target Game"
+      },
+      "category": "games",
+      "author": "Jesm",
+      "authorUrl": "https://github.com/Jesm/Seno",
+      "entry": "works/seno-orbit/index.html",
+      "cover": "works/seno-orbit/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "sketch-drawing",
+      "title": {
+        "zh": "丝滑彩色流体涂鸦",
+        "en": "Sketch.js Fluid Ribbon"
+      },
+      "category": "ui",
+      "author": "Justin Windle",
+      "authorUrl": "https://github.com/soulwire/sketch.js",
+      "entry": "works/sketch-drawing/index.html",
+      "cover": "works/sketch-drawing/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "sketch-particles",
+      "title": {
+        "zh": "炫彩霓虹粒子跟随",
+        "en": "Sketch.js Neon Particles"
+      },
+      "category": "physics",
+      "author": "Justin Windle",
+      "authorUrl": "https://github.com/soulwire/sketch.js",
+      "entry": "works/sketch-particles/index.html",
+      "cover": "works/sketch-particles/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "sketch-three",
+      "title": {
+        "zh": "Three.js 轻量粒子场",
+        "en": "Sketch.js Three Particle Field"
+      },
+      "category": "3d",
+      "author": "Justin Windle",
+      "authorUrl": "https://github.com/soulwire/sketch.js",
+      "entry": "works/sketch-three/index.html",
+      "cover": "works/sketch-three/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "spirograph-lab",
+      "title": {
+        "zh": "繁花曲线多齿轮画板",
+        "en": "SpirographN Gear Studio"
+      },
+      "category": "wildcards",
+      "author": "SeedCode",
+      "authorUrl": "https://github.com/seedcode/SpirographN",
+      "entry": "works/spirograph-lab/index.html",
+      "cover": "works/spirograph-lab/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "texgen-editor",
+      "title": {
+        "zh": "TexGen 节点纹理编辑器",
+        "en": "TexGen Node Texture Editor"
+      },
+      "category": "ui",
+      "author": "Mr.doob",
+      "authorUrl": "https://github.com/mrdoob/texgen.js",
+      "entry": "works/texgen-editor/index.html",
+      "cover": "works/texgen-editor/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "texgen-studio",
+      "title": {
+        "zh": "TexGen 程序化纹理台",
+        "en": "TexGen Procedural Textures"
+      },
+      "category": "wildcards",
+      "author": "Mr.doob",
+      "authorUrl": "https://github.com/mrdoob/texgen.js",
+      "entry": "works/texgen-studio/index.html",
+      "cover": "works/texgen-studio/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "tiny-platformer",
+      "title": {
+        "zh": "极简像素平台跳跃",
+        "en": "Tiny 2D Platformer"
+      },
+      "category": "games",
+      "author": "Jake Gordon",
+      "authorUrl": "https://github.com/jakesgordon/javascript-tiny-platformer",
+      "entry": "works/tiny-platformer/index.html",
+      "cover": "works/tiny-platformer/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "tower-platformer",
+      "title": {
+        "zh": "高塔攀登像素闯关",
+        "en": "Tower 2D Platformer"
+      },
+      "category": "games",
+      "author": "Jake Gordon",
+      "authorUrl": "https://github.com/jakesgordon/javascript-tower-platformer",
+      "entry": "works/tower-platformer/index.html",
+      "cover": "works/tower-platformer/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "tower-stacker",
+      "title": {
+        "zh": "盖楼叠叠乐街机",
+        "en": "Tower Building Game"
+      },
+      "category": "games",
+      "author": "iamkun",
+      "authorUrl": "https://github.com/iamkun/tower_game",
+      "entry": "works/tower-stacker/index.html",
+      "cover": "works/tower-stacker/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "virtual-guitar",
+      "title": {
+        "zh": "网页虚拟吉他合成器",
+        "en": "Web Virtual Guitar Synth"
+      },
+      "category": "ui",
+      "author": "Isaiah Odhner",
+      "authorUrl": "https://github.com/1j01/guitar",
+      "entry": "works/virtual-guitar/index.html",
+      "cover": "works/virtual-guitar/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "water-clock-claude",
+      "title": {
+        "zh": "水运仪象台 3D · Claude Opus 5.5",
+        "en": "Water Clock Tower 3D · Claude Opus 5.5"
+      },
+      "category": "classics",
+      "topic": "water-clock-tower",
+      "vendor": "Anthropic",
+      "model": "Claude Opus 5.5",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/water-clock-claude/index.html",
+      "cover": "works/water-clock-claude/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "water-clock-gpt",
+      "title": {
+        "zh": "水运仪象台 3D · GPT-6 Astra",
+        "en": "Water Clock Tower 3D · GPT-6 Astra"
+      },
+      "category": "classics",
+      "topic": "water-clock-tower",
+      "vendor": "OpenAI",
+      "model": "GPT-6 Astra",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/water-clock-gpt/index.html",
+      "cover": "works/water-clock-gpt/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "water-clock-qwen",
+      "title": {
+        "zh": "水运仪象台 3D · Qwen4-Max",
+        "en": "Water Clock Tower 3D · Qwen4-Max"
+      },
+      "category": "classics",
+      "topic": "water-clock-tower",
+      "vendor": "Qwen",
+      "model": "Qwen4-Max",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/water-clock-qwen/index.html",
+      "cover": "works/water-clock-qwen/cover.jpg",
       "addedAt": "2026-12-06"
     }
   ]

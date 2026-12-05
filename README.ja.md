@@ -25,7 +25,7 @@
 ## 主な特徴
 
 - **3 秒ですぐプレイ** — アカウント登録・広告・煩雑なプロンプト表示を排除し、作品そのものに集中できる美術館スタイル。
-- **6 カテゴリ × 全 52 作品** — 定番ベンチマーク、3D ワールド、物理・シェーダー、ミニゲーム、クリエイティブ UI、自由発想を網羅。
+- **6 カテゴリ × 全 100 作品** — 定番ベンチマーク、3D ワールド、物理・シェーダー、ミニゲーム、クリエイティブ UI、自由発想を網羅。
 - **モデル別フィルタ＆同一お題比較** — AI モデルごとに絞り込み可能（オープンソース人間作品はモデルバッジを自動非表示）。同一トピックの別モデル作品もワンクリックで切替。
 - **厳格なサンドボックス＆静的ホスティング** — `sandbox="allow-scripts allow-pointer-lock"` で安全に隔離。バックエンド不要で GitHub Pages / Cloudflare Pages / Vercel / Nginx へそのまま配置可能。
 
@@ -48,7 +48,8 @@
 | **ZzFX Retro Sound Designer** | クリエイティブ UI | **Frank Force** — [KilledByAPixel/ZzFX](https://github.com/KilledByAPixel/ZzFX) | [MIT](./public/works/zzfx-synth/LICENSE) |
 | **LOOPY Systems Toy** | 自由発想 | **Nicky Case** — [ncase/loopy](https://github.com/ncase/loopy) | [CC0-1.0](./public/works/loopy-systems/LICENSE.txt) |
 | **Pelican Bicycle IK Animation** | 定番ベンチマーク | **zhangdongbinxiaoerduo** — [zhangdongbinxiaoerduo/pelican-bicycle](https://github.com/zhangdongbinxiaoerduo/pelican-bicycle) | [MIT](./public/works/pelican-ik-2d/LICENSE) |
-| **NAGI BENCH Series (18 Exhibits: Pelican SVG / Mythos Craft 3D / Skeleton Watch)** | ベンチマーク & 3D | **NAGI STUDIO** — [nagi-studio/nagi-bench](https://github.com/nagi-studio/nagi-bench) | [CC BY 4.0](./public/works/pelican-svg-claude/LICENSE-DATA) |
+| **NAGI BENCH Series (31 Exhibits: Pelican SVG / Mythos Craft / Watch / Water Clock / Meteorite / Dust2)** | ベンチマーク / 3D / ゲーム | **NAGI STUDIO** — [nagi-studio/nagi-bench](https://github.com/nagi-studio/nagi-bench) | [CC BY 4.0](./public/works/pelican-svg-claude/LICENSE-DATA) |
+| **Curated MIT / CC0 / Apache-2.0 Classics (Flow, Trust, OutRun, Sketch.js, TexGen, Pac-Man, Chess AI, etc.)** | 全カテゴリ | **David Li, Nicky Case, Jake Gordon, Justin Windle, Mr.doob, Dale Harvey, Lauri Hartikka, etc.** | [MIT / CC0 / Apache-2.0](./public/works/outrun-racer/LICENSE) |
 
 > 素晴らしい作品を公開してくださった作者の皆様に心より感謝いたします。掲載方法の変更や削除をご希望の場合は `zrannnnnl@gmail.com` までご連絡ください。
 

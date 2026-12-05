@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script>(function(){function m(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null;},setItem:function(k,v){d[k]=String(v);},removeItem:function(k){delete d[k];},clear:function(){d={};},key:function(i){return Object.keys(d)[i]||null;},get length(){return Object.keys(d).length;}};}try{var x=window.localStorage;x.getItem("_");}catch(e){try{Object.defineProperty(window,"localStorage",{value:m(),configurable:true});}catch(_){}}try{var y=window.sessionStorage;y.getItem("_");}catch(e){try{Object.defineProperty(window,"sessionStorage",{value:m(),configurable:true});}catch(_){}}})();</script>
+  <meta charset="UTF-8">
+  <title>HTML5 Canvas Box Bounce Game</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+<canvas id="viewport" width="800" height="600"></canvas>
+<div id="scoreboard">Score: 0 | Level: 1</div>
+<audio id="bounceSound" src="bounce.ogg"></audio>
+</body>
+<script src="main.js"></script>
+</html>

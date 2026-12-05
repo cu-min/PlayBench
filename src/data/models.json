@@ -7,7 +7,9 @@
       "Gemini 4 Hydrogen",
       "Gemini 3.1 Pro",
       "Gemini 3 Flash",
-      "Gemini 2.5 Pro"
+      "Gemini 2.5 Pro",
+      "Gemini 3.8 Flash",
+      "Gemini 3.7 Flash"
     ]
   },
   {
@@ -16,7 +18,8 @@
       "Claude Opus 5.5",
       "Claude Sonnet 4.5",
       "Claude Opus 4.1",
-      "Claude 3.7 Sonnet"
+      "Claude 3.7 Sonnet",
+      "Claude Sonnet 5.5"
     ]
   },
   {
@@ -28,7 +31,9 @@
       "GPT-5.2",
       "GPT-5",
       "o3",
-      "GPT-4o"
+      "GPT-4o",
+      "GPT-6.1 Sol",
+      "GPT-5.4"
     ]
   },
   {
