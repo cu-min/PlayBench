@@ -259,6 +259,7 @@
         "en": "Swiss Skeleton Tourbillon"
       },
       "category": "ui",
+      "topic": "skeleton-watch",
       "vendor": "OpenAI",
       "model": "GPT-6.2 Sol",
       "entry": "works/mechanical-watch-ui/index.html",
@@ -434,6 +435,308 @@
       "entry": "works/loopy-systems/index.html",
       "cover": "works/loopy-systems/cover.jpg",
       "addedAt": "2026-12-05"
+    },
+    {
+      "id": "pelican-svg-claude",
+      "title": {
+        "zh": "鹈鹕海边骑行 SVG · Claude Opus 5.5",
+        "en": "Pelican Cycling SVG · Claude Opus 5.5"
+      },
+      "category": "classics",
+      "topic": "pelican-bicycle",
+      "vendor": "Anthropic",
+      "model": "Claude Opus 5.5",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/pelican-svg-claude/index.html",
+      "cover": "works/pelican-svg-claude/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "pelican-svg-gpt",
+      "title": {
+        "zh": "鹈鹕海边骑行 SVG · GPT-6 Astra",
+        "en": "Pelican Cycling SVG · GPT-6 Astra"
+      },
+      "category": "classics",
+      "topic": "pelican-bicycle",
+      "vendor": "OpenAI",
+      "model": "GPT-6 Astra",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/pelican-svg-gpt/index.html",
+      "cover": "works/pelican-svg-gpt/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "pelican-svg-gemini",
+      "title": {
+        "zh": "鹈鹕海边骑行 SVG · Gemini 4 Neon",
+        "en": "Pelican Cycling SVG · Gemini 4 Neon"
+      },
+      "category": "classics",
+      "topic": "pelican-bicycle",
+      "vendor": "Google",
+      "model": "Gemini 4 Neon",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/pelican-svg-gemini/index.html",
+      "cover": "works/pelican-svg-gemini/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "pelican-svg-deepseek",
+      "title": {
+        "zh": "鹈鹕海边骑行 SVG · DeepSeek-V4 Pro",
+        "en": "Pelican Cycling SVG · DeepSeek-V4 Pro"
+      },
+      "category": "classics",
+      "topic": "pelican-bicycle",
+      "vendor": "DeepSeek",
+      "model": "DeepSeek-V4 Pro",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/pelican-svg-deepseek/index.html",
+      "cover": "works/pelican-svg-deepseek/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "pelican-svg-qwen",
+      "title": {
+        "zh": "鹈鹕海边骑行 SVG · Qwen4-Max",
+        "en": "Pelican Cycling SVG · Qwen4-Max"
+      },
+      "category": "classics",
+      "topic": "pelican-bicycle",
+      "vendor": "Qwen",
+      "model": "Qwen4-Max",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/pelican-svg-qwen/index.html",
+      "cover": "works/pelican-svg-qwen/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "pelican-svg-grok",
+      "title": {
+        "zh": "鹈鹕海边骑行 SVG · Grok 4.7",
+        "en": "Pelican Cycling SVG · Grok 4.7"
+      },
+      "category": "classics",
+      "topic": "pelican-bicycle",
+      "vendor": "xAI",
+      "model": "Grok 4.7",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/pelican-svg-grok/index.html",
+      "cover": "works/pelican-svg-grok/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "pelican-svg-glm",
+      "title": {
+        "zh": "鹈鹕海边骑行 SVG · GLM-5.2",
+        "en": "Pelican Cycling SVG · GLM-5.2"
+      },
+      "category": "classics",
+      "topic": "pelican-bicycle",
+      "vendor": "Zhipu",
+      "model": "GLM-5.2",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/pelican-svg-glm/index.html",
+      "cover": "works/pelican-svg-glm/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "pelican-svg-kimi",
+      "title": {
+        "zh": "鹈鹕海边骑行 SVG · Kimi K3",
+        "en": "Pelican Cycling SVG · Kimi K3"
+      },
+      "category": "classics",
+      "topic": "pelican-bicycle",
+      "vendor": "Moonshot",
+      "model": "Kimi K3",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/pelican-svg-kimi/index.html",
+      "cover": "works/pelican-svg-kimi/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "pelican-svg-minimax",
+      "title": {
+        "zh": "鹈鹕海边骑行 SVG · MiniMax M3",
+        "en": "Pelican Cycling SVG · MiniMax M3"
+      },
+      "category": "classics",
+      "topic": "pelican-bicycle",
+      "vendor": "MiniMax",
+      "model": "MiniMax M3",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/pelican-svg-minimax/index.html",
+      "cover": "works/pelican-svg-minimax/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "pelican-ik-2d",
+      "title": {
+        "zh": "双骨骼 IK 鹈鹕骑行动画",
+        "en": "Pelican Bicycle IK Animation"
+      },
+      "category": "classics",
+      "topic": "pelican-bicycle",
+      "author": "zhangdongbinxiaoerduo",
+      "authorUrl": "https://github.com/zhangdongbinxiaoerduo/pelican-bicycle",
+      "entry": "works/pelican-ik-2d/index.html",
+      "cover": "works/pelican-ik-2d/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "mythos-craft-claude",
+      "title": {
+        "zh": "神话 MC 3D · Claude Opus 5.5",
+        "en": "Mythos Craft 3D · Claude Opus 5.5"
+      },
+      "category": "3d",
+      "topic": "mythos-craft",
+      "vendor": "Anthropic",
+      "model": "Claude Opus 5.5",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/mythos-craft-claude/index.html",
+      "cover": "works/mythos-craft-claude/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "mythos-craft-gpt",
+      "title": {
+        "zh": "神话 MC 3D · GPT-6 Astra",
+        "en": "Mythos Craft 3D · GPT-6 Astra"
+      },
+      "category": "3d",
+      "topic": "mythos-craft",
+      "vendor": "OpenAI",
+      "model": "GPT-6 Astra",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/mythos-craft-gpt/index.html",
+      "cover": "works/mythos-craft-gpt/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "mythos-craft-deepseek",
+      "title": {
+        "zh": "神话 MC 3D · DeepSeek-V4 Pro",
+        "en": "Mythos Craft 3D · DeepSeek-V4 Pro"
+      },
+      "category": "3d",
+      "topic": "mythos-craft",
+      "vendor": "DeepSeek",
+      "model": "DeepSeek-V4 Pro",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/mythos-craft-deepseek/index.html",
+      "cover": "works/mythos-craft-deepseek/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "mythos-craft-qwen",
+      "title": {
+        "zh": "神话 MC 3D · Qwen4-Max",
+        "en": "Mythos Craft 3D · Qwen4-Max"
+      },
+      "category": "3d",
+      "topic": "mythos-craft",
+      "vendor": "Qwen",
+      "model": "Qwen4-Max",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/mythos-craft-qwen/index.html",
+      "cover": "works/mythos-craft-qwen/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "mythos-craft-grok",
+      "title": {
+        "zh": "神话 MC 3D · Grok 4.7",
+        "en": "Mythos Craft 3D · Grok 4.7"
+      },
+      "category": "3d",
+      "topic": "mythos-craft",
+      "vendor": "xAI",
+      "model": "Grok 4.7",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/mythos-craft-grok/index.html",
+      "cover": "works/mythos-craft-grok/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "mythos-craft-glm",
+      "title": {
+        "zh": "神话 MC 3D · GLM-5.2",
+        "en": "Mythos Craft 3D · GLM-5.2"
+      },
+      "category": "3d",
+      "topic": "mythos-craft",
+      "vendor": "Zhipu",
+      "model": "GLM-5.2",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/mythos-craft-glm/index.html",
+      "cover": "works/mythos-craft-glm/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "mythos-craft-kimi",
+      "title": {
+        "zh": "神话 MC 3D · Kimi K3",
+        "en": "Mythos Craft 3D · Kimi K3"
+      },
+      "category": "3d",
+      "topic": "mythos-craft",
+      "vendor": "Moonshot",
+      "model": "Kimi K3",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/mythos-craft-kimi/index.html",
+      "cover": "works/mythos-craft-kimi/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "skeleton-watch-deepseek",
+      "title": {
+        "zh": "镂空机械表 · DeepSeek-V4 Pro",
+        "en": "Skeleton Watch · DeepSeek-V4 Pro"
+      },
+      "category": "classics",
+      "topic": "skeleton-watch",
+      "vendor": "DeepSeek",
+      "model": "DeepSeek-V4 Pro",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/skeleton-watch-deepseek/index.html",
+      "cover": "works/skeleton-watch-deepseek/cover.jpg",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "skeleton-watch-kimi",
+      "title": {
+        "zh": "镂空机械表 · Kimi K3",
+        "en": "Skeleton Watch · Kimi K3"
+      },
+      "category": "classics",
+      "topic": "skeleton-watch",
+      "vendor": "Moonshot",
+      "model": "Kimi K3",
+      "author": "NAGI BENCH",
+      "authorUrl": "https://github.com/nagi-studio/nagi-bench",
+      "entry": "works/skeleton-watch-kimi/index.html",
+      "cover": "works/skeleton-watch-kimi/cover.jpg",
+      "addedAt": "2026-12-06"
     }
   ]
 }

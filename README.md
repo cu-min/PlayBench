@@ -25,7 +25,7 @@
 ## Highlights
 
 - **Play in 3 Seconds** — No accounts, no prompt walls, no ads. Open the gallery, pick an exhibit, and interact immediately.
-- **33 Curated Exhibits Across 6 Categories** — Classic Benchmarks, 3D Worlds, Physics & FX, Mini Games, Creative UI, and Wildcards.
+- **52 Curated Exhibits Across 6 Categories** — Classic Benchmarks, 3D Worlds, Physics & FX, Mini Games, Creative UI, and Wildcards.
 - **Multi-Model & Same-Topic Comparison** — Filter by AI model (untagged open-source works cleanly hide model badges) and switch across models on the same benchmark topic in one click.
 - **Strict Iframe Sandbox & Portable Static Build** — Exhibits run inside `sandbox="allow-scripts allow-pointer-lock"` (`referrerPolicy="no-referrer"`). Zero backend, relative asset paths (`base: './'`) + Hash routing work out of the box on GitHub Pages, Cloudflare Pages, Vercel, or Nginx.
 - **Bilingual & Theme-Aware** — Instant `EN / 中文` switching via `i18next`, plus Light / Dark / System themes with zero-flash hydration.
@@ -48,6 +48,8 @@ PlayBench proudly features several beloved **open-source (MIT / BSD-3-Clause / C
 | **T-Rex Dino Runner** | Mini Games | **Chromium / wayou** — [wayou/t-rex-runner](https://github.com/wayou/t-rex-runner) | [BSD-3-Clause](./public/works/trex-runner/LICENSE) |
 | **ZzFX Retro Sound Designer** | Creative UI | **Frank Force** — [KilledByAPixel/ZzFX](https://github.com/KilledByAPixel/ZzFX) | [MIT](./public/works/zzfx-synth/LICENSE) |
 | **LOOPY Systems Toy** | Wildcards | **Nicky Case** — [ncase/loopy](https://github.com/ncase/loopy) | [CC0-1.0](./public/works/loopy-systems/LICENSE.txt) |
+| **Pelican Bicycle IK Animation** | Classic Benchmarks | **zhangdongbinxiaoerduo** — [zhangdongbinxiaoerduo/pelican-bicycle](https://github.com/zhangdongbinxiaoerduo/pelican-bicycle) | [MIT](./public/works/pelican-ik-2d/LICENSE) |
+| **NAGI BENCH Series (18 Exhibits: Pelican SVG / Mythos Craft 3D / Skeleton Watch)** | Classics & 3D | **NAGI STUDIO** — [nagi-studio/nagi-bench](https://github.com/nagi-studio/nagi-bench) | [CC BY 4.0](./public/works/pelican-svg-claude/LICENSE-DATA) |
 
 > Huge thanks to these authors for sharing inspiring, self-contained web craft with the community! If any author prefers a direct link-out or removal, please email `zrannnnnl@gmail.com` or open an issue and we will honor it immediately.
 

@@ -25,7 +25,7 @@
 ## Características
 
 - **Juega en 3 segundos** — Sin cuentas, sin anuncios y sin muros de texto.
-- **33 obras interactivas en 6 categorías** — Benchmarks clásicos, Mundos 3D, Física y FX, Minijuegos, UI creativa e Ideas libres.
+- **52 obras interactivas en 6 categorías** — Benchmarks clásicos, Mundos 3D, Física y FX, Minijuegos, UI creativa e Ideas libres.
 - **Filtro por modelo y comparación por tema** — Cambia entre modelos de IA en el mismo reto con un solo clic.
 - **Sandbox estricto y despliegue 100 % estático** — Compatible sin configuración con GitHub Pages, Cloudflare Pages, Vercel o Nginx.
 
@@ -47,6 +47,8 @@ PlayBench incluye con orgullo estas queridas obras **open-source (MIT / BSD-3-Cl
 | **T-Rex Dino Runner** | Minijuegos | **Chromium / wayou** — [wayou/t-rex-runner](https://github.com/wayou/t-rex-runner) | [BSD-3-Clause](./public/works/trex-runner/LICENSE) |
 | **ZzFX Retro Sound Designer** | UI creativa | **Frank Force** — [KilledByAPixel/ZzFX](https://github.com/KilledByAPixel/ZzFX) | [MIT](./public/works/zzfx-synth/LICENSE) |
 | **LOOPY Systems Toy** | Ideas libres | **Nicky Case** — [ncase/loopy](https://github.com/ncase/loopy) | [CC0-1.0](./public/works/loopy-systems/LICENSE.txt) |
+| **Pelican Bicycle IK Animation** | Benchmarks clásicos | **zhangdongbinxiaoerduo** — [zhangdongbinxiaoerduo/pelican-bicycle](https://github.com/zhangdongbinxiaoerduo/pelican-bicycle) | [MIT](./public/works/pelican-ik-2d/LICENSE) |
+| **NAGI BENCH Series (18 Exhibits: Pelican SVG / Mythos Craft 3D / Skeleton Watch)** | Benchmarks y 3D | **NAGI STUDIO** — [nagi-studio/nagi-bench](https://github.com/nagi-studio/nagi-bench) | [CC BY 4.0](./public/works/pelican-svg-claude/LICENSE-DATA) |
 
 > Muchas gracias a sus autores por compartir estas joyas con la comunidad. Si algún autor prefiere enlace externo o retirada, escríbenos a `zrannnnnl@gmail.com`.
 

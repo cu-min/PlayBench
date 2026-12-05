@@ -25,7 +25,7 @@
 ## 核心特点
 
 - **点开即玩** — 无账号注册、无硬核提示词堆砌、无广告；首页只加载压缩 16:9 封面，进入详情才挂载实时画布，丝滑流畅。
-- **6 大分类 · 33 件可玩展品** — 涵盖经典基准题、3D 场景与交互、物理与动效实验、单页小游戏、创意 UI、自由脑洞。
+- **6 大分类 · 52 件可玩展品** — 涵盖经典基准题、3D 场景与交互、物理与动效实验、单页小游戏、创意 UI、自由脑洞。
 - **多模型筛选与同题横评** — 按模型快速筛选（未标注模型的开源作品自动隐藏徽章），同考题（`topic`）详情页支持一键切换不同 AI 交卷。
 - **严格沙盒与纯静态零运维** — 展品统一隔离运行于 `sandbox="allow-scripts allow-pointer-lock"`；纯静态产物（`base: './'` + Hash 路由），一套 `dist/` 直接兼容 GitHub Pages、Cloudflare Pages、Vercel 或任意 Nginx 目录。
 - **双语与三态主题** — 内置 `i18next` 中/英切换，支持亮色 / 暗色 / 跟随系统无闪烁切换。
@@ -48,6 +48,8 @@ PlayBench 在展示 AI 生成交互作品的同时，也精选收录了以下广
 | **Chrome 经典小恐龙跑酷** | 单页小游戏 | **Chromium / wayou** — [wayou/t-rex-runner](https://github.com/wayou/t-rex-runner) | [BSD-3-Clause](./public/works/trex-runner/LICENSE) |
 | **ZzFX 8-bit 音效合成台** | 创意 UI | **Frank Force** — [KilledByAPixel/ZzFX](https://github.com/KilledByAPixel/ZzFX) | [MIT](./public/works/zzfx-synth/LICENSE) |
 | **LOOPY 系统反馈画板** | 自由脑洞 | **Nicky Case** — [ncase/loopy](https://github.com/ncase/loopy) | [CC0-1.0](./public/works/loopy-systems/LICENSE.txt) |
+| **双骨骼 IK 鹈鹕骑行动画** | 经典基准题 | **zhangdongbinxiaoerduo** — [zhangdongbinxiaoerduo/pelican-bicycle](https://github.com/zhangdongbinxiaoerduo/pelican-bicycle) | [MIT](./public/works/pelican-ik-2d/LICENSE) |
+| **NAGI BENCH 同题基准系列（18 件：鹈鹕 SVG / 神话 MC 3D / 镂空机械表）** | 经典基准 & 3D | **NAGI STUDIO** — [nagi-studio/nagi-bench](https://github.com/nagi-studio/nagi-bench) | [CC BY 4.0](./public/works/pelican-svg-claude/LICENSE-DATA) |
 
 > 衷心感谢以上开发者向社区分享如此纯粹、惊艳的 Web 作品！如原作者更倾向外链跳转或不希望在此镜像展示，请发邮件至 `zrannnnnl@gmail.com` 或提交 Issue，我们将第一时间配合调整或移除。
 

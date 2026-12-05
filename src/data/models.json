@@ -24,6 +24,7 @@
     "models": [
       "GPT-6.2 Astra",
       "GPT-6.2 Sol",
+      "GPT-6 Astra",
       "GPT-5.2",
       "GPT-5",
       "o3",
@@ -33,6 +34,7 @@
   {
     "vendor": "DeepSeek",
     "models": [
+      "DeepSeek-V4 Pro",
       "DeepSeek-R1",
       "DeepSeek-V3.2",
       "DeepSeek-V3"
@@ -41,6 +43,7 @@
   {
     "vendor": "Qwen",
     "models": [
+      "Qwen4-Max",
       "Qwen3-Coder",
       "Qwen3-Max",
       "Qwen2.5-Max"
@@ -49,6 +52,7 @@
   {
     "vendor": "xAI",
     "models": [
+      "Grok 4.7",
       "Grok 4",
       "Grok 3"
     ]
@@ -56,6 +60,7 @@
   {
     "vendor": "Zhipu",
     "models": [
+      "GLM-5.2",
       "GLM-5",
       "GLM-4.5"
     ]
@@ -63,6 +68,7 @@
   {
     "vendor": "Moonshot",
     "models": [
+      "Kimi K3",
       "Kimi K2",
       "Kimi K1.5"
     ]
@@ -70,6 +76,7 @@
   {
     "vendor": "MiniMax",
     "models": [
+      "MiniMax M3",
       "MiniMax M1",
       "MiniMax-01"
     ]
