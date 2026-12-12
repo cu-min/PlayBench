@@ -150,3 +150,8 @@ window.requestAnimFrame = window.requestAnimationFrame ||
 	requestAnimFrame(animloop);
 	render();
 })();
+
+window.addEventListener("message", function(event) {
+  if (event.source !== window.parent || !event.data) return;
+  if (Number.isFinite(event.data.scroll)) window.SCROLL = event.data.scroll;
+});

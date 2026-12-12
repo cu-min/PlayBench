@@ -2114,7 +2114,9 @@ AudioFX = function() {
       play: function() {
         var audio = find();
         if (audio && !AudioFX.mute)
-          audio.play();
+          audio.play().catch(function (error) {
+            if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') console.warn(error);
+          });
         return audio;
       },
 

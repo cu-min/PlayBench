@@ -1,14 +1,18 @@
 # PlayBench 题库与来源
 
-2026-12-12 的本地版本共 445 件作品、83 张卡片、6 个分类、12 组多模型对比，覆盖 99 个模型标签。鹈鹕骑车合并后题组数减少，原有作品链接保留。另有一组生命游戏可对比模型与开源实现，一组双摆可切换两种实现。
+2026-12-12 的本地版本共 449 件作品、85 张卡片、6 个分类、13 组多模型对比，覆盖 99 个模型标签。鹈鹕骑车合并后题组数减少，原有作品链接保留。另有一组生命游戏可对比模型与开源实现，一组双摆可切换两种实现。
 
 ## 热门顺序与分享
 
 首页和各分类共用 [推荐顺序](../src/curation.ts)。经典题参考 [Simon Willison 的骑车鹈鹕](https://simonwillison.net/tags/pelican-riding-a-bicycle/)、[AI Test Museum](https://aitestmuseum.com/)、[KCORES LLM Arena](https://github.com/KCORES/kcores-llm-arena) 及已收录题库。先排跨来源反复出现的题，再结合可比较版本的丰富程度和玩法选取代表题。角标仅表示当前类别的推荐顺序。没有可比的全网点击数。各题目的模型顺序便于跨厂商切换，不能当作分数。
 
-鹈鹕骑车合并了 87 件作品、82 个去重模型标签，细分海边骑行、极简 SVG、另一批极简测试、动态版、相近实现。旧 ID 保留。本站另制作了四维超立方体弹球、体素樱花塔、地火往返。地火往返使用共面圆轨道与简化转移轨道，天体大小和屏幕投影仅作示意。
+鹈鹕骑车合并了 88 件作品、82 个去重模型标签，细分海边骑行、极简 SVG、另一批极简测试、动态版、本站创作、相近实现。旧 ID 保留。本站另制作了四维超立方体弹球、体素樱花塔、地火往返。地火往返使用共面圆轨道与简化转移轨道，天体大小和屏幕投影仅作示意。
 
 搜索框旁的“筛选”中可指定模型、排序及多模型题目。卡片分享当前展示的版本，舞台分享选中的一个或两个版本。先在弹窗确认封面和模型，再点链接框或“复制链接”。`#/work/<id>?vs=<id>` 保留主副顺序，第二个 ID 必须属于同组。链接沿用当前站点根路径，移除原始查询参数。分享不保存运行进度或随机种子，预览链接仅本机可用。
+
+## 本站精选
+
+[本站精选](https://play.experiencenet.cloud/#/studio) 收录旋转七边形弹球、魔方实验室、深海求生、TinyWorld 和骑车鹈鹕。七边形沿用已有 ID。魔方与鹈鹕保留各自的创作题面，作品只在总数中计算一次。型号和思考档位按制作时选择的设置标注。发布包只包含静态作品、封面和必要的来源信息。打开后由访客设备运行，3D 表现受浏览器和显卡影响。
 
 ## 比较口径
 
@@ -29,11 +33,18 @@
 
 - [LLM Test Bench](https://github.com/Techdread/llm-test-bench/tree/5546dc4a44ac254382cc926828866ef456c20db0/_showcase) · MIT, © 2026 LLM Test Bench contributors. Seven showcase entries were bundled with local Three.js libraries or an SVG wrapper. The cycling animation names a harness only, so no exact model is attributed. The entries include source references, licenses and fresh covers.
 
+Some exhibits include compatibility edits for sandboxed frames, sizing, startup timing, shaders and local assets. The two water clocks that use WebAssembly permit WebAssembly compilation. Some legacy works have external trackers, remote fonts and automatic playback removed. The Flowers exhibit uses local copies of Bootstrap 4.6.2, Popper 1.16.1, jQuery 3.7.1 and FileSaver.js 2.0.5 with licenses in `public/vendor/flowers/`. Treat the gallery as an interactive demonstration. These edits can affect rendering and behavior.
+
 ## 本机验证
+
+入口 JS 和 CSS 同时生成 Brotli 与 gzip 文件。自建服务器通过 [Caddy 的预压缩选项](https://caddyserver.com/docs/caddyfile/directives/file_server) 按请求协商格式。仅带内容哈希的入口资源适合长期缓存。封面和作品的固定地址可能更新。
 
 构建时用 sharp 在 `dist/previews/` 生成最大 480 × 270 的 WebP 覆盖全目录，线上无需安装图像处理服务。开发预览和缩略图失败时使用原图。Tailwind 仅扫描站点源码与入口，展品的样式在各自沙盒内加载。
 
 构建后运行 `npm run check` 和 `npm run check:load`。前者逐张解码缩略图，并检查平均体积不超过 12 KiB，首页 HTML、图标和入口资源合计 gzip 后不超过 96 KiB。后者在 127.0.0.1 单独启动 Vite 预览服务，依次发起 10、50、100 路并发，每路顺序读取首页、资源包、封面及作品。检查状态码及字节数，测试完成后关闭专用服务。该测试不包含公网网络传输、CDN 缓存或用户设备上的 WebGL 渲染。
+
+- 本机安装 Chrome 后，执行 `npm run check:browser` 测试子路径、手机和桌面布局、中英文、键盘操作、分享与复制失败、筛选、双屏和单侧断网重试。axe 只检查站点外壳。
+- `npm run check:exhibits` 逐件打开作品，检查资源、脚本错误、沙盒属性及画面是否可能空白。可在 `--` 后传入作品 ID。默认使用 390 × 844 触控视口。设置环境变量 `PB_DESKTOP=1` 后复测 1280 × 800。两次应串行运行，降低显存峰值。结果只覆盖启动时的可观察行为。
 
 ## 手动增量更新
 

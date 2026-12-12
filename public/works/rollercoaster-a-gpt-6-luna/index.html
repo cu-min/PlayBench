@@ -321,7 +321,7 @@ addEventListener('keydown', e => {
 let previous = performance.now();
 function animate(now) {
   requestAnimationFrame(animate);
-  const dt = Math.min((now - previous) / 1000, .05); previous = now;
+  const dt=Math.max(0, Math.min((now-previous)/1000,.05)); previous = now;
   if (!paused) {
     elapsed += dt;
     const speed = baseSpeed * pace;

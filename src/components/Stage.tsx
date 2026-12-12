@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Columns2, PanelTop, Maximize2, Minimize2, RotateCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { Locale, WorkItem } from '../types';
@@ -28,11 +28,9 @@ export function Stage({
   const { t, i18n } = useTranslation();
   const locale: Locale = i18n.language.startsWith('zh') ? 'zh' : 'en';
 
-  const stageRef = useRef<HTMLDivElement>(null);
-  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const stageRef = useRef<HTMLElement>(null);
   const fsNoticeTimerRef = useRef<number | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const partner = sameTopicWorks.find((w) => w.id === secondId && w.id !== work?.id)?.id;
   const [fsNotice, setFsNotice] = useState(false);
@@ -40,10 +38,6 @@ export function Stage({
   const canFullscreen = typeof document !== 'undefined' && Boolean(document.fullscreenEnabled);
 
   const title = work ? work.title[locale] || work.title.en || work.title.zh : null;
-
-  useLayoutEffect(() => {
-    setIsLoading(true);
-  }, [work?.id]);
 
   // Sync browser tab title to active exhibit
   useEffect(() => {
@@ -118,17 +112,6 @@ export function Stage({
     }
   };
 
-  const handleIframeLoad = () => {
-    setIsLoading(false);
-    if (document.querySelector('dialog[open]')) return;
-    try {
-      iframeRef.current?.focus();
-      iframeRef.current?.contentWindow?.focus();
-    } catch {
-      // Cross-origin or sandbox restrictions may block contentWindow.focus
-    }
-  };
-
   if (!work || !title) {
     return (
       <main className="flex h-[100dvh] flex-col items-center justify-center px-4 text-center">
@@ -162,7 +145,6 @@ export function Stage({
       batch.find((w) => w.id !== work.id) || sameTopicWorks.find((w) => w.id !== work.id);
     onSwitchWork(work.id, second ? undefined : alternate?.id);
     if (!second) {
-      setIsLoading(true);
       setReloadKey((v) => v + 1);
     }
   };
@@ -209,7 +191,7 @@ export function Stage({
   const different = second && (second.variant || 'standard') !== track;
 
   return (
-    <div
+    <main
       ref={stageRef}
       className="flex h-[100dvh] w-full flex-col overflow-hidden overscroll-none bg-[var(--bg)]"
     >
@@ -271,7 +253,6 @@ export function Stage({
           <button
             type="button"
             onClick={() => {
-              setIsLoading(true);
               setReloadKey((k) => k + 1);
             }}
             aria-label={t('stage.reload')}
@@ -370,12 +351,6 @@ export function Stage({
 
       {/* Sandboxed immersive canvas */}
       <div className="relative min-h-0 flex-1 overflow-hidden bg-[var(--surface-muted)]">
-        {isLoading && (
-          <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-[var(--bg)]/80 backdrop-blur-xs">
-            <span className="text-xs tracking-wide text-[var(--ink-muted)]">{t('stage.loading')}</span>
-          </div>
-        )}
-
         {fsNotice && (
           <div
             role="status"
@@ -389,19 +364,102 @@ export function Stage({
         {/* Strict sandbox: scripts + pointer lock only (no allow-same-origin, no top-navigation, no popups) */}
         <div className={second ? 'pb-pair' : 'h-full'}>
           {(second ? [work, second] : [work]).map((item, index) => (
-            <iframe
+            <ExhibitFrame
               key={index + '-' + item.id + '-' + reloadKey}
-              ref={index === 0 ? iframeRef : undefined}
-              src={resolveAssetUrl(item.entry)}
-              title={labelFor(item, locale) + ' · ' + item.title[locale]}
-              sandbox="allow-scripts allow-pointer-lock"
-              referrerPolicy="no-referrer"
-              onLoad={index === 0 ? handleIframeLoad : undefined}
-              className="block h-full w-full min-h-0 min-w-0 border-0"
+              item={item}
+              primary={index === 0}
+              locale={locale}
             />
           ))}
         </div>
       </div>
+    </main>
+  );
+}
+
+// Each side can recover without restarting its partner. A failed document also fires "load".
+function ExhibitFrame({ item, primary, locale }: { item: WorkItem; primary: boolean; locale: Locale }) {
+  const zh = locale === 'zh';
+  const [attempt, setAttempt] = useState(0);
+  const [state, setState] = useState<'loading' | 'slow' | 'ready' | 'failed'>('loading');
+  const frame = useRef<HTMLIFrameElement>(null);
+  const src = resolveAssetUrl(item.entry);
+  useEffect(() => {
+    if (state !== 'loading') return;
+    const timeout = window.setTimeout(() => setState('slow'), 8000);
+    return () => window.clearTimeout(timeout);
+  }, [state, attempt]);
+  const loaded = async (el: HTMLIFrameElement) => {
+    if (el !== frame.current) return;
+    const timings = performance.getEntriesByName?.(el.src, 'resource');
+    const last = timings?.[timings.length - 1] as PerformanceResourceTiming | undefined;
+    if (last && last.responseStatus >= 400) {
+      setState('failed');
+      return;
+    }
+    // A zero status alone is inconclusive. Confirm only suspicious same-site requests.
+    if (last && last.responseStatus===0 && last.decodedBodySize===0 && last.transferSize===0) {
+      try {
+        const result = await fetch(el.src, {
+          method: 'HEAD',
+          cache: 'no-store',
+          signal: AbortSignal.timeout(5000),
+        });
+        if (!result.ok) throw Error('Exhibit unavailable');
+      } catch {
+        if (frame.current === el) setState('failed');
+        return;
+      }
+    }
+    if (frame.current !== el) return;
+    setState('ready');
+    if (primary && !document.querySelector('dialog[open]') && document.activeElement === document.body)
+      el.focus({ preventScroll: true });
+  };
+  return (
+    <div className="pb-frame" aria-busy={state === 'loading'}>
+      <iframe
+        key={attempt}
+        ref={frame}
+        src={src}
+        title={labelFor(item, locale) + ' · ' + item.title[locale]}
+        sandbox="allow-scripts allow-pointer-lock"
+        referrerPolicy="no-referrer"
+        onLoad={(event) => void loaded(event.currentTarget)}
+        className="block h-full w-full min-h-0 min-w-0 border-0"
+      />
+      {state !== 'ready' && (
+        <div role="status" className={'pb-frame-status ' + state}>
+          {state === 'loading' ? (
+            zh ? (
+              '正在加载作品…'
+            ) : (
+              'Loading exhibit…'
+            )
+          ) : (
+            <>
+              <span>
+                {state === 'slow'
+                  ? zh
+                    ? '作品还在加载，可以继续等待。'
+                    : 'Still loading. You can keep waiting.'
+                  : zh
+                    ? '作品加载失败，请检查网络。'
+                    : 'Exhibit unavailable. Check your connection.'}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setState('loading');
+                  setAttempt((n) => n + 1);
+                }}
+              >
+                {zh ? '重试' : 'Retry'}
+              </button>
+            </>
+          )}
+        </div>
+      )}
     </div>
   );
 }

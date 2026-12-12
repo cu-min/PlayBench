@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { gzipSync } from 'node:zlib';
+import { brotliDecompressSync, gunzipSync, gzipSync } from 'node:zlib';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const VALID_CATEGORIES = new Set(['classics', '3d', 'physics', 'games', 'ui', 'wildcards']);
@@ -72,6 +72,14 @@ test('works.json manifest integrity & strict public asset checks', async () => {
     }
 
     assertCaseExactFile(path.join(ROOT, 'public'), w.entry);
+    const entry = fs.readFileSync(path.join(ROOT, 'public', w.entry), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+    assert.doesNotMatch(
+      entry,
+      /<(?:script|iframe|img|source|audio|video)\b[^>]*?\s(?:src|poster)\s*=\s*["']?\s*(?:https?:)?\/\//i,
+      'Remote startup dependency in ' + w.id
+    );
+    for (const map of entry.matchAll(/<script\b[^>]*type=["']importmap["'][^>]*>([\s\S]*?)<\/script>/gi))
+      assert.doesNotMatch(map[1], /["'](?:https?:)?\/\//i, w.id);
     assertCaseExactFile(path.join(ROOT, 'public'), w.cover);
 
     // Verify production resolveAssetUrl stays inside root & subpath deployments
@@ -110,6 +118,8 @@ test('hash route parser handles home, valid ids, and rejects malformed routes', 
   assert.deepEqual(utils.parseRouteFromHash(''), { kind: 'home' });
   assert.deepEqual(utils.parseRouteFromHash('#'), { kind: 'home' });
   assert.deepEqual(utils.parseRouteFromHash('#/'), { kind: 'home' });
+  assert.deepEqual(utils.parseRouteFromHash('#/studio'), { kind: 'home', studio: true });
+  assert.deepEqual(utils.parseRouteFromHash('#/studio/unknown'), { kind: 'not-found' });
 
   assert.deepEqual(utils.parseRouteFromHash('#/work/pelican-bicycle'), {
     kind: 'work',
@@ -175,7 +185,12 @@ test('dist build artifacts match manifest and resolve cleanly under root & subpa
       );
     }
     const onDisk = path.join(distDir, rel.replace(/^\.\//, ''));
-    assert.ok(fs.existsSync(onDisk), `missing built bundle referenced by dist/index.html: ${onDisk}`);
+    assert.ok(fs.existsSync(onDisk), 'Missing bundle ' + rel);
+    if (/\.(?:js|css)$/.test(rel)) {
+      const original = fs.readFileSync(onDisk);
+      assert.ok(brotliDecompressSync(fs.readFileSync(onDisk + '.br')).equals(original), rel);
+      assert.ok(gunzipSync(fs.readFileSync(onDisk + '.gz')).equals(original), rel);
+    }
   }
 });
 
@@ -185,6 +200,7 @@ test('Reviewed benchmark packages keep their licenses, local dependencies, hashe
   const sources = readJSON(path.join(ROOT, 'docs/bench-sources.json'));
   const assets = path.join(ROOT, 'public');
   for (const work of works) {
+    if (work.studio) assert.equal(sources[work.id]?.origin, "PlayBench", work.id);
     if (work.authorUrl?.includes('/blob/')) assert.ok(sources[work.id], work.id);
     if (sources[work.id]) checkEntry(work, sources[work.id], assets, assets);
   }

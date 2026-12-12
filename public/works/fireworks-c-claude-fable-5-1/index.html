@@ -113,7 +113,8 @@ function sizeCanvas(c, w, h, scale) {
   c.getContext('2d').setTransform(scale, 0, 0, scale, 0, 0);
 }
 function resize() {
-  W = innerWidth; H = innerHeight;
+  // An iframe can briefly be 0 x 0 while it is attached or resized.
+  W = Math.max(16, window.innerWidth); H = Math.max(16, window.innerHeight);
   DPR = Math.min(devicePixelRatio || 1, Q < 0.7 ? 1 : 1.5);
   U = Math.min(W, H); HZ = Math.round(H * 0.70); WH = H - HZ; FGH = Math.max(54, Math.round(H * 0.085)); G = H * 0.36;
   stage.style.width = W + 'px'; stage.style.height = H + 'px';

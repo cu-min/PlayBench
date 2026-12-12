@@ -248,7 +248,8 @@ let time = 0;
 
 function resize() {
   DPR = Math.min(window.devicePixelRatio || 1, 1.5);
-  W = window.innerWidth; H = window.innerHeight;
+  // An iframe can briefly be 0 x 0 while it is attached or resized.
+  W = Math.max(16, window.innerWidth); H = Math.max(16, window.innerHeight);
   for (const c of [bgC, midC, fxC, skyC]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
   for (const c of [bg, mid, fx, sky]) c.setTransform(DPR, 0, 0, DPR, 0, 0);
   S = clamp(Math.min(H / 900, W / 1000), 0.5, 1.4);

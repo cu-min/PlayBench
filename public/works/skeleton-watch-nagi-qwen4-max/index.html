@@ -660,7 +660,7 @@ const plateGroup = new THREE.Group();
   const hubs = [P.barrel, P.center, P.third, P.fourth, P.escape, P.pallet, P.balance];
   hubs.forEach((p, i) => {
     const len = Math.hypot(p.x, p.y);
-    const edge = new THREE.Vector2(p.x/len*14.2, p.y/len*14.2);
+    const edge = len > 0 ? new THREE.Vector2(p.x/len*14.2, p.y/len*14.2) : new THREE.Vector2(0,14.2);
     const arm = extrude(capsuleShape(edge, p, 1.0, 1.45), 0.85, M.perlage, 0.05);
     arm.position.z = 0.002 * (i + 1);
     plateGroup.add(arm);

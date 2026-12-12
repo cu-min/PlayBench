@@ -1,6 +1,8 @@
 {
   "heptagon-codex": {
-    "entrySha256": "cd8ccac05eee3968710a0e73d48d023380375229fac1a870c57f0447790a24fe"
+    "entrySha256": "cd8ccac05eee3968710a0e73d48d023380375229fac1a870c57f0447790a24fe",
+    "origin": "PlayBench",
+    "sourceHash": "6d3562e9eb3bda51660d53a0588af1a90ccc2af046d259fc960d129e11d5aaa2"
   },
   "heptagon-hype-minimax": {
     "sourceHash": "d690b73016fc0e3203e429c7c0d6386351f87a2f29dbcd40eb38e001fce0cd11",
@@ -713,7 +715,7 @@
     "sourceHash": "e68f13356e476acd4261ed1019663918e054a751b35ef1a4c2ce00403db174af",
     "license": "LICENSE-DATA",
     "harness": "Claude Code · High",
-    "entrySha256": "8ac11014e53bb6e0e6008037fdb71546a8abce15da8bd51b0569a4c95e670746",
+    "entrySha256": "911ff89dcb0004e42b418f1cbea365c0293aeb140ae96c715c2e60892401cd87",
     "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
   },
   "skeleton-watch-nagi-claude-fable-5": {
@@ -811,7 +813,7 @@
     "sourceHash": "f9c6b4f6508b4f5992c28ef3b193cc6d0f1973dbb77fe7e6642545edfa1d7f3c",
     "license": "LICENSE-DATA",
     "harness": "Claude Code · High",
-    "entrySha256": "5393358e8d8c67d80c515cbdd54b91bff40603e412d6c3959c73db42d13ed6dd",
+    "entrySha256": "a2ef07261e55999750f46f2cfe8440e84b85bb284ac54c258141301b8a3a5f61",
     "caseHash": "0539fb4d1cfcae92d85b22b272609cda74ae035cba9a05bcd7f23121918f8daf"
   },
   "water-clock-tower-nagi-deepseek-v4-1-flash-1017": {
@@ -825,7 +827,7 @@
     "sourceHash": "f3c732f3cb0a2fb9f26fc915558bce43aa464e09161d58a3b9e549d2659b7a37",
     "license": "LICENSE-DATA",
     "harness": "AntiGravity · High",
-    "entrySha256": "2eca382b3200a14e86f114b969dc668fe91796a1d5cc7fe8a536d49a6c92cbd7",
+    "entrySha256": "7d86f77a2248e9e4bedb5fcc77561ad0798b05e892225e705969cd4b6221a59b",
     "caseHash": "0539fb4d1cfcae92d85b22b272609cda74ae035cba9a05bcd7f23121918f8daf"
   },
   "water-clock-tower-nagi-gpt-6-1-sol": {
@@ -1031,7 +1033,7 @@
     "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
     "sourceHash": "a01e03ed68aad43aa54fa9a0a59566579c994e58159a13f375f86a703247ba23",
     "license": "LICENSE",
-    "entrySha256": "4bce4e528acd97a30df99fcb3195e472b569a71b939e198d6fa1a63161634a15",
+    "entrySha256": "81240b4678e2d8a18f8902094087dffabd36e03659e6549bf3e6ae2fed2d8d0d",
     "requested": "grok-4.6-xhigh",
     "effective": "grok-4.6",
     "harness": "grok · xhigh"
@@ -1238,7 +1240,7 @@
     "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
     "sourceHash": "b25f7c4300696da909acc9c12ebe2eb60ae88646f4709501c14789e67938ca77",
     "license": "LICENSE",
-    "entrySha256": "f83bf41d56ff4613793fe84fd83d72794e43fcbe610a3aa936226bb48f3c8c22",
+    "entrySha256": "8b04c215f21a22e95245ce46b8b2eef1a513d5290b1abebfbd8acdd816d41fa0",
     "requested": "gpt-6-luna-max",
     "effective": "gpt-6-luna",
     "harness": "codex-app · max"
@@ -1247,7 +1249,7 @@
     "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
     "sourceHash": "8cc10db4a1a82be66ba0b8330566d00bb873c43e7c7d0e09e59d2cb6abc4ee2d",
     "license": "LICENSE",
-    "entrySha256": "5413533956e2894065c72644429b89f2a26ae08bcd770d9a090c6e70213bc62c",
+    "entrySha256": "a671637e3d35d9ed1100408b69c6f5dfe4ca24509777699faf890f59c0d6a66e",
     "requested": "gpt-6-luna-max",
     "effective": "gpt-6-luna",
     "harness": "codex-app · max"
@@ -1256,7 +1258,7 @@
     "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
     "sourceHash": "ed325c9e3ed526c92dd8c958f16863f53243651171eb23836b44ce022ffcd2d7",
     "license": "LICENSE",
-    "entrySha256": "c34cb22c13fa54b4eba6d369ed7917f9bc7953d111604a12f727f4876717e959",
+    "entrySha256": "e80c3a423a4c5c847c3fbc7d2f2f186acc88a04f23f763c35e8cfaeb0292157d",
     "requested": "gpt-6-luna-max",
     "effective": "gpt-6-luna",
     "harness": "codex-app · max"
@@ -1724,7 +1726,7 @@
     "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
     "sourceHash": "e8bb592923842e863083c480657464f4266ba9f96c4973465c9b8d5714bec971",
     "license": "LICENSE",
-    "entrySha256": "5796f1bda7137128f8c805eab5626e41c1a773207d811bd23a8fefa68dfff6b9",
+    "entrySha256": "6778ee64fce8d99b350912517abf4853ac39dde54cd5ba4bb7c8aef7ba56be16",
     "requested": "claude-fable-5-1-xhigh",
     "effective": "not captured",
     "harness": "claude-code · xhigh"
@@ -2606,7 +2608,7 @@
     "questionHash": "013466579191349653497314b330486b3b1b0e199058d4b5ef216ff1f10aed2d",
     "sourceHash": "11e65dacd10624a8c1e9781c2fe1b7722358069330aed0d87a212b9644649486",
     "license": "LICENSE",
-    "entrySha256": "10abb8fd5551a5a5291ef20275238bcfbe81f1602e6c4deabd26cc616fc90c27",
+    "entrySha256": "b140a6381e44850fa3612b5939efc9a9e19c83434d848fb9eb9a128dda965f39",
     "requested": "claude-fable-5-1-xhigh",
     "effective": "not captured",
     "harness": "claude-code · xhigh"
@@ -2615,7 +2617,7 @@
     "questionHash": "b2f6070661363e2d67b9b39d2c7f8be03861b8ed49380d6e8cd4ed9302d7cde4",
     "sourceHash": "3e62bf2a151587ef6f2e57c00b2b80df61ac24bf2b5366a341fbb6d13ad4fe5d",
     "license": "LICENSE",
-    "entrySha256": "6cc792b98751e98968db4cea135c536c2e50c54440d22f72fef12edd170cd78d",
+    "entrySha256": "febf7cbba57f861cebe81386337e35cc756cb63b5480dd1d0c279771cab52dcc",
     "requested": "claude-fable-5-1-xhigh",
     "effective": "not captured",
     "harness": "claude-code · xhigh"
@@ -2624,7 +2626,7 @@
     "questionHash": "560eafb9ce8162920878bfb22ba1c653c1e1f8808653c19f89f5e515904cc521",
     "sourceHash": "0d06999a7a1788b33fc5ea01c0e499bc171cc67fbd7c9e56058e2988f5e78fef",
     "license": "LICENSE",
-    "entrySha256": "d816ded3b8ddc36295a3793023143c39c1f18f1d862badb18445a1d6ffff1e04",
+    "entrySha256": "0ccafd21716ac50a875d60303c25645b0edc8a30a5586be44cc672796d5b86d0",
     "requested": "claude-fable-5-1-xhigh",
     "effective": "not captured",
     "harness": "claude-code · xhigh"
@@ -2815,7 +2817,7 @@
     "questionHash": "b79fdf5c12981c5db10e7d26257dcfcc09c792b4f6e44b467b75c4214c8a9201",
     "license": "LICENSE",
     "harness": "OpenRouter / MiniMax: MiniMax M2.7",
-    "entrySha256": "f8bbc6f111ec12d359be94cf3a6c32106a564941f14e642dec0068ca6ad948e0"
+    "entrySha256": "05c637ee75bc83c466523d03a4ff59bedaafe7e6f65cc58a3a921368b5745e2b"
   },
   "lab-terrain-painter": {
     "sourceHash": "bd8084f069af88dcb56c0ec5df76d7a8fa9310416f200276f2c4a7de7b5f96a3",
@@ -2844,5 +2846,26 @@
   "voxel-pagoda": {
     "origin": "PlayBench",
     "entrySha256": "371549c6cca85f66e94b50de62f082c2e3069beddbf1de6b9c9fe4482df5b650"
+  },
+  "cube-lab": {
+    "origin": "PlayBench",
+    "sourceHash": "9593797d8b82158ec6f3e42cbe7bc8cd6eb24c2081bc231d1a1cf5e032a62871",
+    "entrySha256": "4e79db09e05ade0b71557be710d007d5f392301c07e4190a6854564130442b30"
+  },
+  "storm-survival": {
+    "origin": "PlayBench",
+    "sourceHash": "a1c5c4993b14beeaaecbbc1c98065a40912b13a5ef0f28a26b8ee47d93c69ef7",
+    "entrySha256": "869ad98eb2d7a88a0ebcec05cd5b844fed7ddd881668a096ea18c45742635ed7"
+  },
+  "tinyworld": {
+    "origin": "PlayBench",
+    "sourceHash": "a2f5a02185ac2e0b8fb40f6b285da6556e867e4993682a714e88890fce64fd82",
+    "entrySha256": "a6b17b1562507c963dd52e249f9e0eeed263c1302ad4a2586b70193648b8adaa"
+  },
+  "pelican-seabreeze": {
+    "origin": "PlayBench",
+    "sourceHash": "708c017ecd13ad43a4938214423f01734a7a167c90540e934dac9e3cb0644833",
+    "entrySha256": "96bf3c066cffd78c7fcca0c4479d2c110bcf520fd5cc1a3055e71cb579d43309",
+    "svgSha256": "708c017ecd13ad43a4938214423f01734a7a167c90540e934dac9e3cb0644833"
   }
 }

@@ -70,7 +70,7 @@ export function Header({ theme, onThemeChange, onLogoClick, onOpenSubmit }: Head
             onClick={() => setLocale(nextLocale)}
             aria-label={t('nav.languageToggle')}
             title={t('nav.languageToggle')}
-            className="inline-flex h-8 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-xs font-medium text-[var(--ink)] transition-all hover:border-[var(--border-strong)] active:scale-95 cursor-pointer"
+            className="inline-flex h-8 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--border-strong)] active:scale-95 cursor-pointer"
           >
             {locale === 'zh' ? 'EN' : '中'}
           </button>
@@ -82,7 +82,7 @@ export function Header({ theme, onThemeChange, onLogoClick, onOpenSubmit }: Head
             aria-pressed={isDark}
             aria-label={themeLabel}
             title={themeLabel}
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] transition-all hover:border-[var(--border-strong)] active:scale-95 cursor-pointer"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] transition-colors hover:border-[var(--border-strong)] active:scale-95 cursor-pointer"
           >
             {isDark ? (
               <Sun className="h-3.5 w-3.5" strokeWidth={2} />
@@ -96,7 +96,7 @@ export function Header({ theme, onThemeChange, onLogoClick, onOpenSubmit }: Head
             type="button"
             onClick={onOpenSubmit}
             aria-label={t('nav.submit')}
-            className="inline-flex h-8 w-8 min-[385px]:w-[96px] shrink-0 items-center justify-center gap-1 rounded-full bg-[var(--ink)] text-xs font-medium text-[var(--bg)] shadow-xs transition-all hover:opacity-90 active:scale-[0.97] cursor-pointer whitespace-nowrap"
+            className="inline-flex h-8 w-8 min-[385px]:w-[96px] shrink-0 items-center justify-center gap-1 rounded-full bg-[var(--ink)] text-xs font-medium text-[var(--bg)] shadow-xs transition-opacity hover:opacity-90 active:scale-[0.97] cursor-pointer whitespace-nowrap"
           >
             <Plus className="h-3.5 w-3.5 shrink-0" strokeWidth={2.25} />
             <span className="hidden min-[385px]:inline">{t('nav.submit')}</span>

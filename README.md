@@ -25,7 +25,7 @@
 ## Highlights
 
 - **Play in 3 Seconds** — No accounts, no prompt walls, no ads. Open the gallery, pick an exhibit, and interact immediately.
-- **445 Curated Exhibits Across 6 Categories** — Classic Benchmarks, 3D Worlds, Physics & FX, Mini Games, Creative UI, and Wildcards.
+- **449 Curated Exhibits Across 6 Categories** — Classic Benchmarks, 3D Worlds, Physics & FX, Mini Games, Creative UI, and Wildcards.
 - [Compare two models side by side. Sources, credits and updates](./docs/benchmarks.md) · [LLM Test Bench](https://github.com/Techdread/llm-test-bench) · [NAGI BENCH](https://bench.nagi.fun/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) · [Rollercoaster Bench](https://github.com/gvastethecreator/rollercoaster-bench) · [NeuroStack](https://github.com/neurostack-lab/llm-hype-tests) · [Weather Card Benchmark](https://github.com/2nd1st/weather-card-benchmark) · [Open-Meteo](https://open-meteo.com/)
 - **Multi-Model & Same-Topic Comparison** — Filter by AI model (untagged open-source works cleanly hide model badges) and switch across models on the same benchmark topic in one click.
 - **Strict Iframe Sandbox & Portable Static Build** — Exhibits run inside `sandbox="allow-scripts allow-pointer-lock"` (`referrerPolicy="no-referrer"`). Zero backend, relative asset paths (`base: './'`) + Hash routing work out of the box on GitHub Pages, Cloudflare Pages, Vercel, or Nginx.

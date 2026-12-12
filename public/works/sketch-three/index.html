@@ -22,7 +22,7 @@
                 <a href="https://github.com/soulwire/sketch.js" target="_blank">View on Github</a>
             </nav>
         </header>
-        <script src="http://cdnjs.cloudflare.com/ajax/libs/three.js/r58/three.min.js"></script>
+        <script src="../../vendor/three/0.128.0/0.128.0.js"></script>
         <script src="js/sketch.js"></script>
         <script>
 
@@ -36,7 +36,7 @@
             element: renderer.domElement,
 
             // Use existing context
-            context: renderer.context,
+            context: renderer.getContext(),
 
             setup: function() {
 
@@ -45,7 +45,7 @@
 
                 scene = new THREE.Scene();
 
-                geometry = new THREE.CubeGeometry( 200, 200, 200 );
+                geometry = new THREE.BoxGeometry( 200, 200, 200 );
                 material = new THREE.MeshBasicMaterial( { color: 0xFFFFFF, wireframe: true } );
 
                 mesh = new THREE.Mesh( geometry, material );

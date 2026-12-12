@@ -216,7 +216,8 @@
   // ------------------------------------------------------------ scene
   function resize() {
     DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
+    // An iframe can briefly be 0 x 0 while it is attached or resized.
+    W = Math.max(16, window.innerWidth); H = Math.max(16, window.innerHeight);
     S = clamp(H / 900, 0.55, 1.4);
     horizonY = Math.round(H * 0.78);
     for (const c of [canvas, sky]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }

@@ -56,7 +56,7 @@
 			uniform vec3 e8;
 			uniform vec3 e9;
 			
-			float distance(vec2 p1, vec2 p2)
+			float pointDistance(vec2 p1, vec2 p2)
 			{
 				float dx = p1.x-p2.x;
 				float dy = p1.y-p2.y;
@@ -71,7 +71,7 @@
 				
 				vec2 ep = -1.0 + 2.0 * e.xy / resolution.xy;
 				
-				float dist = ( 1.0 - min( distance( ep, p ) * 2.0, 1.0 ) );
+				float dist = ( 1.0 - min( pointDistance( ep, p ) * 2.0, 1.0 ) );
 				
 				return dist * 0.3 * e.z;
 			}
@@ -84,7 +84,7 @@
 				
 				vec2 ep = -1.0 + 2.0 * e.xy / resolution.xy;
 				
-				float dist = ( 1.0 - min( distance( ep, p ) * 2.0, 1.0 ) );
+				float dist = ( 1.0 - min( pointDistance( ep, p ) * 2.0, 1.0 ) );
 				
 				float a = atan(p.y-ep.y,p.x-ep.x);
 				float r = sqrt(dot(p-ep,p-ep));
@@ -113,7 +113,7 @@
 				light += lightEffect( e7, p );
 				light += lightEffect( e8, p );
 				light += lightEffect( e9, p );
-				light += ( 1.0 - ( distance( m, p ) ) ) * 0.08;
+				light += ( 1.0 - ( pointDistance( m, p ) ) ) * 0.08;
 				light = min( light, 1.0 );
 				
 			 	vec2 uv = pos;
@@ -155,19 +155,6 @@
 	    				Created by <a href="http://hakim.se/">Hakim El Hattab</a> | <a href="http://twitter.com/hakimel">@hakimel</a>
     				</p>
 	    		</section>
-	    		
-	    		<!-- Social sharing -->
-	    		<section id="share">
-	    			<h3>Share</h3>
-					<iframe id="facebook-button" src="http://www.facebook.com/plugins/like.php?href=http%3A%2F%2Fhakim.se%2Fexperiments%2Fhtml5%2Fcoil%2F&layout=box_count&show_faces=false&width=90&action=like&font=arial&colorscheme=light&height=21" scrolling="no" frameborder="0" style="border:none; overflow:hidden; width:55px; height:60px;" allowTransparency="true"></iframe> 
-					<div id="retweet-button"> 
-						<a href="http://twitter.com/share" class="twitter-share-button" data-url="http://hakim.se/experiments/html5/coil/" data-text="Use your trail to enclose enemies in this reflex HTML5 game, Coil by @hakimel" data-count="vertical" data-related="hakimel">Tweet</a> 
-						<script type="text/javascript" src="http://platform.twitter.com/widgets.js"></script> 
-					</div> 
-					<div id="flattr-button">
-	    				<a class="FlattrButton" style="display:none;" href="http://hakim.se/experiments/html5/coil/"></a>
-	    			</div> 
-	    		</section>
 	    		</section>
 	    		
     		</div>
@@ -195,18 +182,6 @@
 		<script src="js/header.js"></script>
 		<script src="js/util.js"></script>
 		<script src="js/coil.js"></script>
-		
-		<script type="text/javascript">
-		/* <![CDATA[ */
-		    (function() {
-		        var s = document.createElement('script'), t = document.getElementsByTagName('script')[0];
-		        s.type = 'text/javascript';
-		        s.async = true;
-		        s.src = 'http://api.flattr.com/js/0.6/load.js?mode=auto';
-		        t.parentNode.insertBefore(s, t);
-		    })();
-		/* ]]> */
-		</script>
 		
     </body>
 </html>

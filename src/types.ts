@@ -18,6 +18,7 @@ export interface WorkItem {
   };
   category: CategoryId;
   featured?: boolean;
+  studio?: boolean;
   topic?: string;
   variant?: string;
   harness?: string;

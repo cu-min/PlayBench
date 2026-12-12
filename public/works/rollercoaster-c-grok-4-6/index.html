@@ -1263,7 +1263,7 @@
       }, reduced ? 800 : 4200);
 
       $("loader").style.display = "none";
-      canvas.focus();
+      if (navigator.userActivation?.isActive) canvas.focus();
 
       window.__emberline = {
         setU(v) { u = wrap01(v); },

@@ -25,7 +25,7 @@
 ## Points forts
 
 - **Jouable en 3 secondes** — Aucun compte, aucune publicité, uniquement des œuvres web vivantes.
-- **445 œuvres dans 6 catégories** — Benchmarks classiques, Mondes 3D, Physique & FX, Mini-jeux, UI créative et Cartes blanches.
+- **449 œuvres dans 6 catégories** — Benchmarks classiques, Mondes 3D, Physique & FX, Mini-jeux, UI créative et Cartes blanches.
 - [Comparaison côte à côte, sources et crédits](./docs/benchmarks.md) · [LLM Test Bench](https://github.com/Techdread/llm-test-bench) · [NAGI BENCH](https://bench.nagi.fun/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) · [Rollercoaster Bench](https://github.com/gvastethecreator/rollercoaster-bench) · [NeuroStack](https://github.com/neurostack-lab/llm-hype-tests) · [Weather Card Benchmark](https://github.com/2nd1st/weather-card-benchmark) · [Open-Meteo](https://open-meteo.com/)
 - **Filtre par modèle & comparaison par sujet** — Comparez plusieurs modèles sur un même défi en un clic.
 - **Isolation Sandbox & 100 % statique** — Déploiement immédiat sur GitHub Pages, Cloudflare Pages, Vercel ou Nginx.

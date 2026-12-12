@@ -203,11 +203,9 @@
   <div id="hotbar"></div>
   <div id="hearts"></div>
 </div>
-<script type="importmap">
-{ "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js" } }
-</script>
+<script src="../../vendor/three/0.170.0/0.170.0.js"></script>
 <script type="module">
-import * as THREE from 'three';
+const THREE = PB_LIB.three;
 
 const CHUNK = 16;
 const HEIGHT = 208;

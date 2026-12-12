@@ -136,7 +136,7 @@ function _loadAssets(manifest, completeCallback, progressCallback){
 		}
 
 		// Otherwise, is an image (or json). Leave it to PIXI.
-	    loader.add(key, src);
+	    loader.add(key, src, {crossOrigin:"anonymous"});
 
 	}
 	loader.on('progress', _onAssetLoad);

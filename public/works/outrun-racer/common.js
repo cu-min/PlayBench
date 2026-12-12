@@ -208,7 +208,13 @@ var Game = {  // a modified version of the game loop from my previous boulderdas
     music.loop = true;
     music.volume = 0.05; // shhhh! annoying music!
     music.muted = (Dom.storage.muted === "true");
-    music.play();
+    const startMusic = () => {
+      document.removeEventListener('pointerdown', startMusic);
+      document.removeEventListener('keydown', startMusic);
+      music.play().catch(() => { music.muted = true; });
+    };
+    document.addEventListener('pointerdown', startMusic);
+    document.addEventListener('keydown', startMusic);
     Dom.toggleClassName('mute', 'on', music.muted);
     Dom.on('mute', 'click', function() {
       Dom.storage.muted = music.muted = !music.muted;

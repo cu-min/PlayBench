@@ -22,6 +22,7 @@ assert.ok(Array.isArray(additions) && additions.length > 0);
 assert.deepEqual(Object.keys(receipts).sort(), additions.map((w) => w.id).sort());
 for (const work of additions) {
   const { id, vendor, model } = work;
+  assert.ok(!work.studio && receipts[id].origin !== 'PlayBench', 'External batches cannot claim Studio attribution');
   assert.match(id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
   assert.ok(!Object.hasOwn(sources, id) && !fs.existsSync(path.join(assets, 'works', id)), id);
   assert.ok(!catalog.works.some((w) => w.id === id || identity(w) === identity(work)), id);

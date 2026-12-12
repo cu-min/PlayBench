@@ -24,7 +24,7 @@ function create2dArray(rows, columns){
 }
 
 function onDOMReady(event){
-	preloadAudio();
+
 	gridElements = create2dArray(trackCount, stepCount);
 	setupStepSequencer();
 	setupSettings();
@@ -166,16 +166,7 @@ function playSound(path){
 	var audio = new Audio(path);
 	audio.play();
 }
-//plays each .mp3 file with an unhearable but non-zero volume 
-//hacky but the easy way to consistently force browsers to cache 
-function preloadAudio(){
-	for(var i = 0; i < trackCount; i++){
-		var audio = new Audio(wavs[i]);
-		audio.preload = "auto";
-		audio.volume = 0.000000001;
-		audio.play();
-	}
-}
+
 
 //fills the table used for the step sequencer
 function setupStepSequencer(){

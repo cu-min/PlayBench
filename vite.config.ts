@@ -1,8 +1,34 @@
 import { defineConfig, type Plugin } from 'vite';
 import { fileURLToPath } from 'node:url';
+import { brotliCompressSync, gzipSync } from 'node:zlib';
 import { works } from './src/data/works.json';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+
+// Sidecars stay tied to the hashed entry. Never precompress mutable HTML or exhibit URLs.
+function compressBundles(): Plugin {
+  return {
+    name: 'playbench-precompress',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle(_, bundle) {
+      for (const asset of Object.values(bundle)) {
+        if (!/^assets\/.+[-\w]{8}\.(?:js|css)$/.test(asset.fileName)) continue;
+        const input = asset.type === 'chunk' ? asset.code : asset.source;
+        this.emitFile({
+          type: 'asset',
+          fileName: asset.fileName + '.br',
+          source: brotliCompressSync(input),
+        });
+        this.emitFile({
+          type: 'asset',
+          fileName: asset.fileName + '.gz',
+          source: gzipSync(input, { level: 9 }),
+        });
+      }
+    },
+  };
+}
 
 // Generate only during builds. Neither the host nor the visitor needs an image service.
 function thumbnails(): Plugin {
@@ -32,6 +58,8 @@ export default defineConfig({
   base: './',
   // Exhibits under public/ have their own import maps, isolated from the host app.
   optimizeDeps: { entries: ['index.html'] },
+  // Public assets are read from sandboxed frames with an opaque origin.
+  preview: { headers: { 'Access-Control-Allow-Origin': '*' } },
   // Use the same lightweight React-compatible runtime for the gallery and direct links.
   resolve: {
     alias: [
@@ -42,5 +70,5 @@ export default defineConfig({
     ],
   },
   build: { rollupOptions: { output: { manualChunks: { catalog: ['./src/data/works.json'] } } } },
-  plugins: [react(), tailwindcss(), thumbnails()],
+  plugins: [react(), tailwindcss(), thumbnails(), compressBundles()],
 });

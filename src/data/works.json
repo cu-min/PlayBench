@@ -147,7 +147,8 @@
       "model": "GPT-6.2 Sol",
       "entry": "works/rubiks-cube-3d/index.html",
       "cover": "works/rubiks-cube-3d/cover.jpg",
-      "addedAt": "2026-11-24"
+      "addedAt": "2026-11-24",
+      "topic": "rubiks-cube-3d"
     },
     {
       "id": "falling-sand-lab",
@@ -1415,7 +1416,7 @@
       "topic": "spinning-heptagon",
       "category": "classics",
       "vendor": "OpenAI",
-      "model": "Codex",
+      "model": "GPT-6.3 Astra",
       "title": {
         "zh": "七边形弹球",
         "en": "Heptagon bounce"
@@ -1423,7 +1424,9 @@
       "variant": "custom",
       "entry": "works/heptagon-codex/index.html",
       "cover": "works/heptagon-codex/cover.jpg",
-      "addedAt": "2026-12-12"
+      "addedAt": "2026-12-12",
+      "harness": "Codex · xhigh",
+      "studio": true
     },
     {
       "id": "heptagon-hype-minimax",
@@ -7457,6 +7460,72 @@
       },
       "entry": "works/voxel-pagoda/index.html",
       "cover": "works/voxel-pagoda/cover.jpg",
+      "addedAt": "2026-12-12"
+    },
+    {
+      "id": "cube-lab",
+      "title": {
+        "zh": "魔方实验室",
+        "en": "Cube Lab"
+      },
+      "category": "3d",
+      "topic": "rubiks-cube-3d",
+      "variant": "studio",
+      "vendor": "OpenAI",
+      "model": "GPT-6.3 Astra",
+      "harness": "Codex · xhigh",
+      "studio": true,
+      "entry": "works/cube-lab/index.html",
+      "cover": "works/cube-lab/cover.jpg",
+      "addedAt": "2026-12-12"
+    },
+    {
+      "id": "storm-survival",
+      "title": {
+        "zh": "深海巨浪求生",
+        "en": "Storm Survival"
+      },
+      "category": "3d",
+      "topic": "storm-survival",
+      "vendor": "OpenAI",
+      "model": "GPT-6.3 Astra",
+      "harness": "Codex · xhigh",
+      "studio": true,
+      "entry": "works/storm-survival/index.html",
+      "cover": "works/storm-survival/cover.jpg",
+      "addedAt": "2026-12-12"
+    },
+    {
+      "id": "tinyworld",
+      "title": {
+        "zh": "TinyWorld · 微缩星球",
+        "en": "TinyWorld · Miniature Planet"
+      },
+      "category": "3d",
+      "topic": "tinyworld",
+      "vendor": "OpenAI",
+      "model": "GPT-6.3 Astra",
+      "harness": "Codex · xhigh",
+      "studio": true,
+      "entry": "works/tinyworld/index.html",
+      "cover": "works/tinyworld/cover.jpg",
+      "addedAt": "2026-12-12"
+    },
+    {
+      "id": "pelican-seabreeze",
+      "title": {
+        "zh": "海风骑行 · 鹈鹕骑车",
+        "en": "Pelican · Seaside Ride"
+      },
+      "category": "classics",
+      "topic": "pelican-bicycle",
+      "variant": "studio",
+      "vendor": "OpenAI",
+      "model": "GPT-6.3 Astra",
+      "harness": "Codex · xhigh",
+      "studio": true,
+      "entry": "works/pelican-seabreeze/index.html",
+      "cover": "works/pelican-seabreeze/cover.jpg",
       "addedAt": "2026-12-12"
     }
   ]

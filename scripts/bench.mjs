@@ -26,7 +26,11 @@ export function checkEntry(w, receipt, assets, shared) {
   assert.equal(w.entry, `works/${w.id}/index.html`);
   assert.equal(w.cover, `works/${w.id}/cover.jpg`);
   assert.ok(fs.statSync(file('cover.jpg')).size > 100, w.id);
-  if (!['heptagon-codex', 'mars-transfer', 'voxel-pagoda', 'hypercube-bounce'].includes(w.id)) {
+  if (w.studio) {
+    assert.equal(receipt.origin, 'PlayBench');
+    assert.match(receipt.sourceHash, hex);
+    assert.equal(w.authorUrl, undefined);
+  } else if (!['mars-transfer', 'voxel-pagoda', 'hypercube-bounce'].includes(w.id)) {
     const match = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/blob\/[0-9a-f]{40}\/.+$/.exec(
       w.authorUrl
     );

@@ -253,18 +253,11 @@
   </button>
 </div>
 
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-  }
-}
-</script>
+<script src="../../vendor/three/0.160.0/0.160.0-a6d5f3276.js"></script>
 
 <script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const THREE = PB_LIB.three;
+const { OrbitControls } = PB_LIB.m0;
 
 // ==================== 场景初始化 ====================
 const container = document.getElementById('canvas-container');

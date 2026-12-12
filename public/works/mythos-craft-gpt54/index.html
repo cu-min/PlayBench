@@ -100,7 +100,7 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+  <script src="../../vendor/three/0.159.0/0.159.0.js"></script>
   <script>
     (() => {
       if (!window.THREE) {
@@ -223,6 +223,57 @@
       let dayClock = 0;
       let activeTarget = null;
 
+      class PerlinNoise {
+        constructor(seed) {
+          const p = Array.from({ length: 256 }, (_, index) => index);
+          const rand = mulberry32(seed);
+          for (let i = p.length - 1; i > 0; i--) {
+            const j = Math.floor(rand() * (i + 1));
+            const temp = p[i]; p[i] = p[j]; p[j] = temp;
+          }
+          this.perm = new Uint16Array(512);
+          for (let i = 0; i < 512; i++) this.perm[i] = p[i & 255];
+        }
+        fade(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
+        lerp(a, b, t) { return a + (b - a) * t; }
+        grad(hash, x, y, z) {
+          const h = hash & 15;
+          const u = h < 8 ? x : y;
+          const v = h < 4 ? y : (h === 12 || h === 14 ? x : z);
+          return ((h & 1) === 0 ? u : -u) + ((h & 2) === 0 ? v : -v);
+        }
+        noise3(x, y, z) {
+          const X = Math.floor(x) & 255;
+          const Y = Math.floor(y) & 255;
+          const Z = Math.floor(z) & 255;
+          const xf = x - Math.floor(x);
+          const yf = y - Math.floor(y);
+          const zf = z - Math.floor(z);
+          const u = this.fade(xf), v = this.fade(yf), w = this.fade(zf);
+          const p = this.perm;
+          const aaa = p[p[p[X] + Y] + Z];
+          const aba = p[p[p[X] + Y + 1] + Z];
+          const aab = p[p[p[X] + Y] + Z + 1];
+          const abb = p[p[p[X] + Y + 1] + Z + 1];
+          const baa = p[p[p[X + 1] + Y] + Z];
+          const bba = p[p[p[X + 1] + Y + 1] + Z];
+          const bab = p[p[p[X + 1] + Y] + Z + 1];
+          const bbb = p[p[p[X + 1] + Y + 1] + Z + 1];
+          return this.lerp(
+            this.lerp(
+              this.lerp(this.grad(aaa, xf, yf, zf), this.grad(baa, xf - 1, yf, zf), u),
+              this.lerp(this.grad(aba, xf, yf - 1, zf), this.grad(bba, xf - 1, yf - 1, zf), u), v
+            ),
+            this.lerp(
+              this.lerp(this.grad(aab, xf, yf, zf - 1), this.grad(bab, xf - 1, yf, zf - 1), u),
+              this.lerp(this.grad(abb, xf, yf - 1, zf - 1), this.grad(bbb, xf - 1, yf - 1, zf - 1), u), v
+            ), w
+          );
+        }
+        noise2(x, y) { return this.noise3(x, y, 0); }
+      }
+
+      const perlin = new PerlinNoise(1337);
       const fixedLandmarks = [
         createLandmark("citadel", 0, 0, "Asterion Citadel"),
         createLandmark("worldTree", 58, -42, "Elderbloom"),
@@ -1129,57 +1180,6 @@
         };
       }
 
-      class PerlinNoise {
-        constructor(seed) {
-          const p = Array.from({ length: 256 }, (_, index) => index);
-          const rand = mulberry32(seed);
-          for (let i = p.length - 1; i > 0; i--) {
-            const j = Math.floor(rand() * (i + 1));
-            const temp = p[i]; p[i] = p[j]; p[j] = temp;
-          }
-          this.perm = new Uint16Array(512);
-          for (let i = 0; i < 512; i++) this.perm[i] = p[i & 255];
-        }
-        fade(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
-        lerp(a, b, t) { return a + (b - a) * t; }
-        grad(hash, x, y, z) {
-          const h = hash & 15;
-          const u = h < 8 ? x : y;
-          const v = h < 4 ? y : (h === 12 || h === 14 ? x : z);
-          return ((h & 1) === 0 ? u : -u) + ((h & 2) === 0 ? v : -v);
-        }
-        noise3(x, y, z) {
-          const X = Math.floor(x) & 255;
-          const Y = Math.floor(y) & 255;
-          const Z = Math.floor(z) & 255;
-          const xf = x - Math.floor(x);
-          const yf = y - Math.floor(y);
-          const zf = z - Math.floor(z);
-          const u = this.fade(xf), v = this.fade(yf), w = this.fade(zf);
-          const p = this.perm;
-          const aaa = p[p[p[X] + Y] + Z];
-          const aba = p[p[p[X] + Y + 1] + Z];
-          const aab = p[p[p[X] + Y] + Z + 1];
-          const abb = p[p[p[X] + Y + 1] + Z + 1];
-          const baa = p[p[p[X + 1] + Y] + Z];
-          const bba = p[p[p[X + 1] + Y + 1] + Z];
-          const bab = p[p[p[X + 1] + Y] + Z + 1];
-          const bbb = p[p[p[X + 1] + Y + 1] + Z + 1];
-          return this.lerp(
-            this.lerp(
-              this.lerp(this.grad(aaa, xf, yf, zf), this.grad(baa, xf - 1, yf, zf), u),
-              this.lerp(this.grad(aba, xf, yf - 1, zf), this.grad(bba, xf - 1, yf - 1, zf), u), v
-            ),
-            this.lerp(
-              this.lerp(this.grad(aab, xf, yf, zf - 1), this.grad(bab, xf - 1, yf, zf - 1), u),
-              this.lerp(this.grad(abb, xf, yf - 1, zf - 1), this.grad(bbb, xf - 1, yf - 1, zf - 1), u), v
-            ), w
-          );
-        }
-        noise2(x, y) { return this.noise3(x, y, 0); }
-      }
-
-      const perlin = new PerlinNoise(1337);
       function fbm2(x, y, octaves) {
         let amplitude = 1, frequency = 1, sum = 0, max = 0;
         for (let i = 0; i < octaves; i++) {

@@ -26,6 +26,20 @@
   </head>
   <body class="antialiased selection:bg-neutral-900 selection:text-white dark:selection:bg-neutral-100 dark:selection:text-neutral-950">
     <div id="root"></div>
+    <div id="startup" role="status">
+      <strong>PlayBench</strong>
+      <p lang="zh-CN">加载时间较长，请检查网络或重新打开页面。</p>
+      <p lang="en">Taking longer than expected. Check your connection or reload.</p>
+      <button type="button" onclick="location.reload()">重试 / Retry</button>
+    </div>
+    <style>
+      #startup { display:none }
+      #root:empty + #startup {display:grid;justify-items:center;align-content:center;gap:10px;padding:20px;text-align:center;min-height:80vh;visibility:hidden;animation:startup 0s 7s forwards;font:15px system-ui,sans-serif}
+      #startup strong {font-size:24px}
+      #startup button {border:0;border-radius:22px;background:#ff6026;color:#19120d;padding:10px 20px;cursor:pointer}
+      @keyframes startup {to{visibility:visible}}
+    </style>
+    <noscript>请启用 JavaScript 后重新加载。Enable JavaScript to open PlayBench.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

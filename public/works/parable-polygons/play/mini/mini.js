@@ -363,3 +363,7 @@ window.IS_IN_SIGHT = false;
 window.onload=function(){
 	reset();
 }
+window.addEventListener("message", function(event) {
+  if (event.source !== window.parent || !event.data) return;
+  if (typeof event.data.visible === "boolean") window.IS_IN_SIGHT = event.data.visible;
+});
