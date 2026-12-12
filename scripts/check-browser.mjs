@@ -109,6 +109,14 @@ await runBrowser(async ({ browser, base, origin }) => {
   assert.equal(await page.locator('.pb-filter b').textContent(), '3');
   await tap('#filters button');
   await page.keyboard.press('Escape');
+  await page.locator('#filters').waitFor({ state: 'hidden' });
+  assert.equal(await page.locator('.pb-filter').first().getAttribute('aria-expanded'), 'false');
+  await tap('.pb-filter');
+  await tap('#filters input[type=checkbox]');
+  await page.locator('#filters button').first().focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Escape');
+  await page.locator('#filters').waitFor({ state: 'hidden' });
   await cards(groups.size);
   await page.locator('.pb-search input').fill('七边形');
   await cards(1);
@@ -172,9 +180,9 @@ await runBrowser(async ({ browser, base, origin }) => {
   await page.goto(base + '#/work/pelican-hype-opus?vs=heptagon-codex');
   await ready(1);
   await page.goto(base + '#/work/%E0%A4%A');
-  await page.locator('main button').waitFor();
+  await page.locator('main > button').waitFor();
   assert.equal(await page.locator('iframe').count(), 0);
-  await tap('main button');
+  await tap('main > button');
   await cards(groups.size);
   if (!webkit) {
     let offline = true;
@@ -190,6 +198,33 @@ await runBrowser(async ({ browser, base, origin }) => {
     assert.equal(await first.evaluate((el) => el.isConnected), true);
     console.log('OK network retry preserves other frame');
   }
+  // Exercise embedded-browser fallbacks without modifying the user's browser.
+  await page.addInitScript(() => {
+    if (window !== top) return;
+    if (window.HTMLDialogElement) HTMLDialogElement.prototype.showModal = undefined;
+    const original = window.matchMedia.bind(window);
+    window.matchMedia = (q) => {
+      const media = original(q);
+      return {
+        matches: media.matches,
+        addListener: media.addListener.bind(media),
+        removeListener: media.removeListener.bind(media),
+      };
+    };
+  });
+  await page.goto(base + '?legacy=1#/');
+  await cards(groups.size);
+  await tap('.pb-card .pb-share');
+  await page.locator('.pb-dialog-shade + .pb-share-modal[open]').waitFor();
+  await tap('.pb-copy');
+  assert.ok((await page.evaluate(() => window.copied)).startsWith(base + '#/work/'));
+  await page.keyboard.press('Escape');
+  await page.locator('.pb-dialog-shade').waitFor({ state: 'detached' });
+  await tap('header button:nth-of-type(3)');
+  await page.locator('.pb-dialog-shade + .playbench-dialog[open]').waitFor();
+  await page.keyboard.press('Escape');
+  await page.locator('.pb-dialog-shade').waitFor({ state: 'detached' });
+  console.log('OK legacy modal and theme fallbacks');
   await context.close();
   assert.deepEqual(failures, []);
 });

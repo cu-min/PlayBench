@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "check:browser": "node scripts/check-browser.mjs",
+    "check:delivery": "node scripts/check-delivery.mjs",
     "check:exhibits": "node scripts/check-exhibits.mjs",
     "check:load": "node scripts/load-check.mjs",
     "check": "tsc --noEmit && node --test scripts/self-check.mjs",

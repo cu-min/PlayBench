@@ -4875,15 +4875,16 @@ function frameCamera(){
   }
   camera.updateProjectionMatrix();
 }
+const handheld=matchMedia('(pointer:coarse)').matches;
 let resolution=1,lastDPR=0;
 function resize(){
-  const w=innerWidth,h=innerHeight;
+  const w=Math.max(2,innerWidth),h=Math.max(2,innerHeight);
   lastDPR=devicePixelRatio;
-  const scale=Math.min(devicePixelRatio,1.8,Math.sqrt(2420000/(w*h)))*resolution;
+  const scale=Math.min(devicePixelRatio,handheld?1.55:1.8,Math.sqrt((handheld?1550000:2420000)/(w*h)))*resolution;
   renderer.setSize(Math.round(w*scale),Math.round(h*scale),false);
   shared.uSize.value.set(canvas.width,canvas.height);
   skyRT.setSize(Math.round(canvas.width*.49),Math.round(canvas.height*.49));
-  camera.aspect=w/h;camera.updateProjectionMatrix();dirty=true;
+  camera.aspect=w/h;camera.updateProjectionMatrix();invalidate();
 }
 function bindSlider(id,unit){
   const input=el(id),out=el(id+'Num');
@@ -4891,7 +4892,7 @@ function bindSlider(id,unit){
     const v=+input.value;
     input.style.setProperty('--v',100*(v-input.min)/(input.max-input.min)+'%');
     input.setAttribute('aria-valuetext',v+(unit==='m'?' 米':'%'));
-    out.innerHTML=v+'<span>'+unit+'</span>';dirty=true;
+    out.innerHTML=v+'<span>'+unit+'</span>';invalidate();
   };
   input.addEventListener('input',change);change();
 }
@@ -4900,7 +4901,7 @@ function choose(third){
   shared.uOutside.value=+third;
   el('first').setAttribute('aria-pressed',!third);el('third').setAttribute('aria-pressed',third);
   if(matchMedia('(max-width:740px),(max-height:490px)').matches)fold(true);
-  dirty=true;
+  invalidate();
 }
 function fold(closed){
   el('controls').classList.toggle('closed',closed);el('fold').setAttribute('aria-expanded',!closed);
@@ -4909,9 +4910,9 @@ function updateButton(id,title,key,inside){
   const o=el(id);o.title=title+' ('+key+')';o.setAttribute('aria-label',title);o.querySelector('svg').innerHTML=inside;
 }
 function togglePause(){
-  state.paused=!state.paused;
+  state.paused=!state.paused;then=0;
   updateButton('pause',state.paused?'播放':'暂停','空格',state.paused?'<path fill="currentColor" d="M6 4 19 12 6 20Z"/>':'<path stroke-width="3.6" d="M8 5v14M16 5v14"/>');
-  dirty=true;
+  invalidate();
 }
 let hideTimer;
 function wake(){
@@ -4937,7 +4938,7 @@ function gap(){
   const [a,b]=Array.from(fingers.values());return Math.hypot(a.x-b.x,a.y-b.y)
 }
 function resetView(){
-  Object.assign(look,{yaw:0,tilt:0});Object.assign(orbit,{yaw:.78,tilt:.378,r:17.3});dirty=true;
+  Object.assign(look,{yaw:0,tilt:0});Object.assign(orbit,{yaw:.78,tilt:.378,r:17.3});invalidate();
 }
 canvas.addEventListener('pointerdown',e=>{
   canvas.setPointerCapture(e.pointerId);fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -4953,12 +4954,12 @@ canvas.addEventListener('pointermove',e=>{
   }else{
     look.yaw+=dx*.004;look.tilt=clamp(look.tilt+dy*.004,-1.27,1.14);
   }
-  dirty=true;
+  invalidate();
 });
 for(const ev of ['pointercancel','lostpointercapture','pointerup'])canvas.addEventListener(ev,e=>fingers.delete(e.pointerId));
 canvas.addEventListener('wheel',e=>{
   if(!state.third)return;
-  e.preventDefault();orbit.r=clamp(orbit.r*Math.exp(e.deltaY*.001),8,52);dirty=true;
+  e.preventDefault();orbit.r=clamp(orbit.r*Math.exp(e.deltaY*.001),8,52);invalidate();
 },{passive:false});
 canvas.addEventListener('dblclick',resetView);
 window.addEventListener('pointermove',wake);
@@ -4978,7 +4979,7 @@ function readouts(){
   el('pitch').textContent=fixed(state.pitch/rad)+'°';
   el('roll').textContent=fixed(state.roll/rad)+'°';
 }
-let dirty=true,then=0,lastInfo=-1,avg=16,frames=0;
+let dirty=true,then=0,lastInfo=-1,avg=16,frames=0,frameId=0;
 function render(now){
   if(!started||document.hidden)return;
   if(state.paused&&!dirty){then=now;return}
@@ -5010,16 +5011,37 @@ function render(now){
     }
   }
 }
-function loop(now){render(now);requestAnimationFrame(loop)}
+function queueFrame(){
+  if(!frameId&&started&&!document.hidden)frameId=requestAnimationFrame(loop);
+}
+function invalidate(){
+  dirty=true;
+  queueFrame();
+}
+function loop(now){
+  frameId=0;
+  if(!started||document.hidden)return;
+  if(dirty||!handheld||!then||now-then>=16)render(now);
+  if(!state.paused||dirty)queueFrame();
+}
+function suspend(){
+  cancelAnimationFrame(frameId);
+  frameId=0;
+  then=0;
+}
+function syncVisibility(){
+  suspend();
+  if(!document.hidden)invalidate();
+}
 function boot(){
   bindSlider('height','m');bindSlider('storm','%');
   resize();makeOcean();makeBoat();makeWeather();physics(0,true);
   started=true;render(performance.now());el('message').hidden=true;
   window.addEventListener('resize',resize);
-  document.addEventListener('visibilitychange',()=>{then=0;dirty=true});
-  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();started=false;el('message').textContent='图形上下文中断，正在恢复…';el('message').hidden=false});
-  canvas.addEventListener('webglcontextrestored',()=>{started=true;dirty=true;then=0;el('message').hidden=true});
-  requestAnimationFrame(loop);
+  document.addEventListener('visibilitychange',syncVisibility);
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();started=false;suspend();el('message').textContent='图形上下文中断，正在恢复…';el('message').hidden=false});
+  canvas.addEventListener('webglcontextrestored',()=>{started=true;invalidate();then=0;el('message').hidden=true});
+  queueFrame();
 }
 boot();
 

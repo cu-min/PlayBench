@@ -855,7 +855,7 @@
     "sourceHash": "aa8ac31adf6a91fcc1b60186d035a9798635e0b1616c59f4610822aa98e37bfa",
     "license": "LICENSE-DATA",
     "harness": "DeepSeek Harness · Max",
-    "entrySha256": "60abd8e2a505db7c47173bca28eb0efa6b27130d7fdbbbf1a27a311e78a63a33",
+    "entrySha256": "7698f3239750e97fa4a254a2798139e4089cc05cf4d0f98190b5e6c5b47a69c8",
     "caseHash": "0539fb4d1cfcae92d85b22b272609cda74ae035cba9a05bcd7f23121918f8daf"
   },
   "rollercoaster-c-claude-sonnet-4-6": {
@@ -2850,17 +2850,17 @@
   "cube-lab": {
     "origin": "PlayBench",
     "sourceHash": "9593797d8b82158ec6f3e42cbe7bc8cd6eb24c2081bc231d1a1cf5e032a62871",
-    "entrySha256": "4e79db09e05ade0b71557be710d007d5f392301c07e4190a6854564130442b30"
+    "entrySha256": "12f45fbc16f25965f9d75f47b0a14d97a81cd02d970f506bb4e13fa312fd617e"
   },
   "storm-survival": {
     "origin": "PlayBench",
     "sourceHash": "a1c5c4993b14beeaaecbbc1c98065a40912b13a5ef0f28a26b8ee47d93c69ef7",
-    "entrySha256": "869ad98eb2d7a88a0ebcec05cd5b844fed7ddd881668a096ea18c45742635ed7"
+    "entrySha256": "c6c20957675529537b6d96e65f7bc388ffe29d280e405fec5159e6a87db0eeca"
   },
   "tinyworld": {
     "origin": "PlayBench",
     "sourceHash": "a2f5a02185ac2e0b8fb40f6b285da6556e867e4993682a714e88890fce64fd82",
-    "entrySha256": "a6b17b1562507c963dd52e249f9e0eeed263c1302ad4a2586b70193648b8adaa"
+    "entrySha256": "bd352dd59863701c334ffca0fc094ef00cd0e8657fd1513f2ad22376636ec399"
   },
   "pelican-seabreeze": {
     "origin": "PlayBench",

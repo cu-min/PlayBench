@@ -54,6 +54,16 @@
   #gateTip { position:absolute; bottom: 9vh; font: 400 clamp(11px,1.05vw,13px)/1.8 "PingFang SC",sans-serif;
              color:#5c6774; letter-spacing:.1em; text-align:center; }
 
+  @media (max-height: 430px) {
+    #gate { padding: 6px; gap: 1.2vh; overflow: auto; justify-content: safe center; }
+    #gate > * { flex-shrink: 0; }
+    #gate h1 { font-size: 24px; }
+    #gate h2 { line-height: 1.4; }
+    #play { padding: .65em 2.5em; }
+    #gateTip { position: static; }
+  }
+  #gateTip { pointer-events: none; }
+
   /* ---------- 播放控制 ---------- */
   #ctrl { position: fixed; right: 2.2vw; bottom: 9.4vh; z-index: 24; display: flex; gap: 10px;
           opacity: 0; transition: opacity .5s ease; }

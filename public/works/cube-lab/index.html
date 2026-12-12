@@ -4440,7 +4440,9 @@ function createView(canvas, cells) {
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(2.5, Math.max(1.5, window.devicePixelRatio||1)));
+    const handheld=matchMedia('(pointer:coarse)').matches;
+    const budget=handheld?1600000:3000000;
+    renderer.setPixelRatio(Math.min(handheld?2:2.5, Math.max(1.5, window.devicePixelRatio||1), Math.sqrt(budget/Math.max(1,w*h))));
     renderer.setSize(w,h,false);
     camera.aspect = w/h;
     // 所有观察角度和转层过程共用固定的包围球，竖屏时同时限制宽度。

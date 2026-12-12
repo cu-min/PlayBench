@@ -7,6 +7,7 @@ import {
   type CategoryId,
   type VendorModels,
 } from '../types';
+import { openDialog } from '../dialog';
 import { CategoryIcon } from './CategoryIcon';
 
 const VENDORS = modelsCatalog as VendorModels[];
@@ -34,12 +35,11 @@ export function SubmitModal({ open, onClose }: SubmitModalProps) {
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
+    let cleanup: (() => void) | undefined;
 
     if (open) {
       setCopyState('idle');
-      if (!dialog.open) {
-        dialog.showModal();
-      }
+      cleanup = openDialog(dialog, onClose);
       document.body.style.overflow = 'hidden';
     } else {
       if (dialog.open) {
@@ -49,6 +49,7 @@ export function SubmitModal({ open, onClose }: SubmitModalProps) {
     }
 
     return () => {
+      cleanup?.();
       document.body.style.overflow = '';
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);

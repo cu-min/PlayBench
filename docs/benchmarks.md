@@ -29,17 +29,20 @@
 
 - [LLM Test Bench](https://github.com/Techdread/llm-test-bench/tree/5546dc4a44ac254382cc926828866ef456c20db0/_showcase) · MIT, © 2026 LLM Test Bench contributors. Seven showcase entries were bundled with local Three.js libraries or an SVG wrapper. The cycling animation names a harness only, so no exact model is attributed. The entries include source references, licenses and fresh covers.
 
-Some exhibits include compatibility edits for sandboxed frames, sizing, startup timing, shaders and local assets. The two water clocks that use WebAssembly permit WebAssembly compilation. Some legacy works have external trackers, remote fonts and automatic playback removed. The Flowers exhibit uses local copies of Bootstrap 4.6.2, Popper 1.16.1, jQuery 3.7.1 and FileSaver.js 2.0.5 with licenses in `public/vendor/flowers/`. Treat the gallery as an interactive demonstration. These edits can affect rendering and behavior.
+Some exhibits include compatibility edits for sandboxed frames, sizing, startup timing, shaders and local assets. Four water clocks share a byte-identical, integrity-checked WebAssembly binary in production. Each exhibit creates its own instance. Some legacy works have external trackers, remote fonts and automatic playback removed. The Flowers exhibit uses local copies of Bootstrap 4.6.2, Popper 1.16.1, jQuery 3.7.1 and FileSaver.js 2.0.5 with licenses in `public/vendor/flowers/`. Treat the gallery as an interactive demonstration. These edits can affect rendering and behavior.
 
 ## 本机验证
 
-入口 JS 和 CSS 同时生成 Brotli 与 gzip 文件。自建服务器通过 [Caddy 的预压缩选项](https://caddyserver.com/docs/caddyfile/directives/file_server) 按请求协商格式。仅带内容哈希的入口资源适合长期缓存。封面和作品的固定地址可能更新。
+入口 JS、CSS、共享 WebAssembly 模块以及作品目录中大于等于 64 KiB 的 HTML、脚本、样式和 SVG 同时生成 Brotli 与 gzip 文件。自建服务器通过 [Caddy 的预压缩选项](https://caddyserver.com/docs/caddyfile/directives/file_server) 按请求协商格式。仅带内容哈希的入口资源适合长期缓存。封面和作品的固定地址可能更新。
 
 构建时用 sharp 在 `dist/previews/` 生成最大 480 × 270 的 WebP 覆盖全目录，线上无需安装图像处理服务。开发预览和缩略图失败时使用原图。Tailwind 仅扫描站点源码与入口，展品的样式在各自沙盒内加载。
 
 构建后运行 `npm run check` 和 `npm run check:load`。前者逐张解码缩略图，并检查平均体积不超过 12 KiB，首页 HTML、图标和入口资源合计 gzip 后不超过 96 KiB。后者在 127.0.0.1 单独启动 Vite 预览服务，依次发起 10、50、100 路并发，每路顺序读取首页、资源包、封面及作品。检查状态码及字节数，测试完成后关闭专用服务。该测试不包含公网网络传输、CDN 缓存或用户设备上的 WebGL 渲染。
 
+水运仪象台的四份导出文件在源码目录保留内嵌模块。构建阶段验证二进制摘要，生成带内容哈希的独立文件。主页面只响应指定作品窗口发来的固定消息，短暂复用同一份校验过的二进制。直接打开作品时从相对路径加载。沙盒、物理状态与交互独立。
+
 - 本机安装 Chrome 后，执行 `npm run check:browser` 测试子路径、手机和桌面布局、中英文、键盘操作、分享与复制失败、筛选、双屏和单侧断网重试。axe 只检查站点外壳。
+- `npm run check:delivery` 验证四件作品和双屏只请求一次共享模块，并测试直达链接、触控视口的像素上限与页面隐藏后的帧循环。需要支持 WebGL 的 Chrome。
 - `npm run check:exhibits` 逐件打开作品，检查资源、脚本错误、沙盒属性及画面是否可能空白。可在 `--` 后传入作品 ID。默认使用 390 × 844 触控视口。设置环境变量 `PB_DESKTOP=1` 后复测 1280 × 800。两次应串行运行，降低显存峰值。结果只覆盖启动时的可观察行为。
 
 ## 手动增量更新
@@ -53,3 +56,11 @@ Some exhibits include compatibility edits for sandboxed frames, sizing, startup 
 ## 版本发布
 
 完成修改并通过检查后，将本次改动提交到 GitHub 主分支，确认 Pages 构建与发布结果。同一版本同步发布到生产站，按版本需要同步服务配置。先备份当前版本，再校验增量文件，最后切换入口。保留上一版资源，避免正在浏览的页面失效。在生产站和子路径分别核对作品、双屏分享、缩略图及返回首页。纯静态更新无需重启服务。
+
+## 自建静态站发布
+
+GitHub Pages 仍由主分支的发布流程构建。自建站可在 Linux 和 Python 3.11 以上使用 `scripts/publish-static.py`。先执行 `python3 -B scripts/test-publish.py` 在临时目录验证。不要在真实站点演练故障。
+
+1. 用同一份提交构建并自检。只从可信构建包生成 `manifest.json`，内容是所有发布文件的相对路径到 SHA-256 的映射。路径使用正斜线。与上一版比对，把新增及变动文件按原目录放入 `updates/`。检查每个压缩文件与原件同步。禁止复用带哈希的路径覆盖旧内容。
+2. 在站点根目录以外、同一文件系统上创建私有的版本目录，校验上传文件和脚本的摘要。在版本目录执行 `python3 publish-static.py check <站点绝对路径> <上版入口摘要>`，再将 `check` 改为 `publish`。脚本保留挂载目录，在 `before/` 建立硬链接快照。所有后续写入都必须创建新文件再原子替换，直接写旧文件会同时改坏快照。
+3. 发布中途发生可捕获的写入错误时自动恢复。发布后复验入口、作品、共享模块、压缩协商及子路径。需要恢复时在同一版本目录使用 `rollback` 和相同的站点路径及上版摘要。新哈希资源保留供已打开的页面使用。冲突时停止，先核实当前版本。快照不是异机备份。

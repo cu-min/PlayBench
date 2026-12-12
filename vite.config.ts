@@ -2,15 +2,20 @@ import { defineConfig, type Plugin } from 'vite';
 import { fileURLToPath } from 'node:url';
 import { brotliCompressSync, gzipSync } from 'node:zlib';
 import { works } from './src/data/works.json';
+import { prepareDelivery } from './scripts/delivery.mjs';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-// Sidecars stay tied to the hashed entry. Never precompress mutable HTML or exhibit URLs.
+// Emit hashed entry bundles first. Process large public assets after Vite copies them.
 function compressBundles(): Plugin {
   return {
     name: 'playbench-precompress',
     apply: 'build',
     enforce: 'post',
+    writeBundle({ dir }) {
+      if (!dir) throw new Error('Expected a build directory');
+      prepareDelivery(dir);
+    },
     generateBundle(_, bundle) {
       for (const asset of Object.values(bundle)) {
         if (!/^assets\/.+[-\w]{8}\.(?:js|css)$/.test(asset.fileName)) continue;

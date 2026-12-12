@@ -929,3 +929,31 @@ body:has(.pb-share-modal[open]) {
     min-height: 36px;
   }
 }
+
+dialog:not([open]) {
+  display: none;
+}
+.pb-dialog-shade {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 13, 18, 0.54);
+  z-index: 9998;
+  touch-action: none;
+}
+.pb-dialog-shade + dialog[open] {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  height: fit-content;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+@supports not (height: 100dvh) {
+  main[class*="100dvh"] {
+    height: 100vh;
+  }
+  .pb-share-modal, .playbench-dialog {
+    max-height: 90vh;
+  }
+}

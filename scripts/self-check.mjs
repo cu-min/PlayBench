@@ -337,3 +337,29 @@ test('preview images decode and the compressed entry fits the transfer budget', 
   assert.ok(shellBytes <= 96 * 1024, 'Review entry bundle growth before publishing');
   assert.ok(previewBytes <= works.length * 12 * 1024, 'Review thumbnail size growth');
 });
+
+test('Clock module is byte-identical to the source and heavy files have matching sidecars', async (t) => {
+  const dist = path.join(ROOT, 'dist');
+  if (!fs.existsSync(dist)) return t.skip('dist/ not built yet');
+  const { createHash } = await import('node:crypto');
+  const { clockPath, clockHash, clockIds, largeFiles } = await import('./delivery.mjs');
+  const binary = fs.readFileSync(path.join(dist, clockPath));
+  assert.equal(createHash('sha256').update(binary).digest('hex'), clockHash);
+  assert.ok(WebAssembly.validate(binary));
+  const data = binary.toString('base64');
+  for (const id of clockIds) {
+    const entry = path.join('works', id, 'index.html');
+    assert.ok(fs.readFileSync(path.join(ROOT, 'public', entry), 'utf8').includes(data), id);
+    const html = fs.readFileSync(path.join(dist, entry), 'utf8');
+    assert.ok(!html.includes(data) && html.includes(clockPath), id);
+    assert.ok(!html.includes("'unsafe-eval'"), id);
+  }
+  const files = largeFiles(dist);
+  for (const name of files) {
+    const file = path.join(dist, name);
+    const raw = fs.readFileSync(file);
+    assert.ok(brotliDecompressSync(fs.readFileSync(file + '.br')).equals(raw), name);
+    assert.ok(gunzipSync(fs.readFileSync(file + '.gz')).equals(raw), name);
+  }
+  t.diagnostic('Verified precompressed resources: ' + files.length);
+});

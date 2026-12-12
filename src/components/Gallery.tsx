@@ -132,7 +132,10 @@ export function Gallery({ works, rows, filters: f, change, onOpenWork }: Props) 
       if (img.dataset.cover) img.src = img.dataset.cover;
     };
     if (!('IntersectionObserver' in window)) {
-      images.forEach(show);
+      images.forEach((img) => {
+        img.loading = 'lazy';
+        show(img);
+      });
       return;
     }
     const observer = new IntersectionObserver((entries) => {
@@ -280,7 +283,11 @@ export function Gallery({ works, rows, filters: f, change, onOpenWork }: Props) 
                   <button
                     type="button"
                     disabled={!active}
-                    onClick={() => update({ model: '', sort: 'hot', compareOnly: false })}
+                    onClick={() => {
+                      // Reset becomes disabled. Keep keyboard focus in the panel's trigger.
+                      trigger.current?.focus({ preventScroll: true });
+                      update({ model: '', sort: 'hot', compareOnly: false });
+                    }}
                   >
                     {zh ? '重置' : 'Reset'}
                   </button>

@@ -1,0 +1,10 @@
+{
+  "ids": [
+    "water-clock-qwen",
+    "water-clock-tower-nagi-claude-fable-5-2",
+    "water-clock-tower-nagi-gemini-4-neon",
+    "water-clock-tower-nagi-glm-5-3-flash"
+  ],
+  "path": "assets/clock-17cfa80eebd8de0291b9.wasm",
+  "integrity": "sha256-F8+oDuvY3gKRuUhJbb/7pyS5i0iWh/gnLKI2p7vx3Us="
+}

@@ -39,6 +39,10 @@ export function App() {
     if (theme !== 'system' || !window.matchMedia) return;
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const onChange = () => applyTheme('system');
+    if (typeof mq.addEventListener !== 'function') {
+      mq.addListener(onChange);
+      return () => mq.removeListener(onChange);
+    }
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, [theme]);

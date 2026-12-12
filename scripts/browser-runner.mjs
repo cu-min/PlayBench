@@ -4,7 +4,7 @@ import { preview } from 'vite';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 
-export async function runBrowser(run) {
+export async function runBrowser(run, scale = 1) {
   const server = await preview({
     root: fileURLToPath(new URL('../', import.meta.url)),
     configFile: false,
@@ -26,7 +26,7 @@ export async function runBrowser(run) {
     browser =
       process.env.PB_BROWSER === 'webkit'
         ? await webkit.launch({ executablePath: process.env.PB_WEBKIT_PATH })
-        : await chromium.launch({ channel: process.env.PB_BROWSER || 'chrome', args: ['--mute-audio'] });
+        : await chromium.launch({ channel: process.env.PB_BROWSER || 'chrome', args: ['--mute-audio', '--force-device-scale-factor=' + scale] });
     await run({ browser, base: origin + '/PlayBench/', origin });
   } finally {
     await browser?.close();

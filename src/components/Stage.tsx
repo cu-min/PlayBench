@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { serveClock } from '../clock';
 import { ArrowLeft, Columns2, PanelTop, Maximize2, Minimize2, RotateCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { Locale, WorkItem } from '../types';
@@ -51,7 +52,7 @@ export function Stage({
   // Note: when focus is inside the sandboxed iframe (e.g. 2048 / arcade games), arrow keys go to the game.
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || document.querySelector('dialog[open]')) return;
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || document.querySelector('dialog[open]')) return;
       const target = e.target as HTMLElement | null;
       if (
         target &&
@@ -384,6 +385,7 @@ function ExhibitFrame({ item, primary, locale }: { item: WorkItem; primary: bool
   const [state, setState] = useState<'loading' | 'slow' | 'ready' | 'failed'>('loading');
   const frame = useRef<HTMLIFrameElement>(null);
   const src = resolveAssetUrl(item.entry);
+  useLayoutEffect(() => serveClock(item.id, frame.current), [item.id, attempt]);
   useEffect(() => {
     if (state !== 'loading') return;
     const timeout = window.setTimeout(() => setState('slow'), 8000);
@@ -398,17 +400,21 @@ function ExhibitFrame({ item, primary, locale }: { item: WorkItem; primary: bool
       return;
     }
     // A zero status alone is inconclusive. Confirm only suspicious same-site requests.
-    if (last && last.responseStatus===0 && last.decodedBodySize===0 && last.transferSize===0) {
+    if (last && last.responseStatus === 0 && last.decodedBodySize === 0 && last.transferSize === 0) {
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 5000);
       try {
         const result = await fetch(el.src, {
           method: 'HEAD',
           cache: 'no-store',
-          signal: AbortSignal.timeout(5000),
+          signal: controller.signal,
         });
         if (!result.ok) throw Error('Exhibit unavailable');
       } catch {
         if (frame.current === el) setState('failed');
         return;
+      } finally {
+        window.clearTimeout(timer);
       }
     }
     if (frame.current !== el) return;

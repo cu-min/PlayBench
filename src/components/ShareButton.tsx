@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import type { Locale, WorkItem } from '../types';
 import { labelFor, topicName, trackName } from '../topics';
 import { shareUrl } from '../utils';
+import { openDialog } from '../dialog';
 import { Cover } from './Cover';
 
 type Props = { work: WorkItem; second?: WorkItem; compact?: boolean };
@@ -55,8 +56,12 @@ function ShareDialog({
   const zh = locale === 'zh';
   const url = shareUrl(window.location.href, work.id, second?.id);
   useLayoutEffect(() => {
-    dialog.current?.showModal();
+    if (dialog.current) return openDialog(dialog.current, close);
   }, []);
+  const dismiss = () => {
+    if (dialog.current?.open && typeof dialog.current.close === 'function') dialog.current.close();
+    else close();
+  };
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(url);
@@ -74,7 +79,7 @@ function ShareDialog({
       ref={dialog}
       onClose={close}
       onClick={(e) => {
-        if (e.target === e.currentTarget) dialog.current?.close();
+        if (e.target === e.currentTarget) dismiss();
       }}
     >
       <div className="pb-share-body">
@@ -82,7 +87,7 @@ function ShareDialog({
           <h2>{action}</h2>
           <button
             type="button"
-            onClick={() => dialog.current?.close()}
+            onClick={dismiss}
             aria-label={zh ? '关闭' : 'Close'}
           >
             <X size={18} />
