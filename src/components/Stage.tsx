@@ -1,13 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  Columns2,
-  PanelTop,
-  Maximize2,
-  Minimize2,
-  RotateCw,
-} from 'lucide-react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ArrowLeft, Columns2, PanelTop, Maximize2, Minimize2, RotateCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { Locale, WorkItem } from '../types';
 import { ShareButton } from './ShareButton';
@@ -49,7 +41,7 @@ export function Stage({
 
   const title = work ? work.title[locale] || work.title.en || work.title.zh : null;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setIsLoading(true);
   }, [work?.id]);
 
@@ -65,7 +57,7 @@ export function Stage({
   // Note: when focus is inside the sandboxed iframe (e.g. 2048 / arcade games), arrow keys go to the game.
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || document.querySelector('dialog[open]')) return;
       const target = e.target as HTMLElement | null;
       if (
         target &&
@@ -128,6 +120,7 @@ export function Stage({
 
   const handleIframeLoad = () => {
     setIsLoading(false);
+    if (document.querySelector('dialog[open]')) return;
     try {
       iframeRef.current?.focus();
       iframeRef.current?.contentWindow?.focus();
@@ -204,7 +197,7 @@ export function Stage({
           title={[current.author, current.harness].filter(Boolean).join(' · ')}
         >
           <span>{current.author}</span>
-          <ArrowUpRight size={16} />
+          <small>{zh ? '来源' : 'Source'}</small>
         </a>
       )}
     </div>
@@ -249,7 +242,6 @@ export function Stage({
                 <span className="truncate underline-offset-2 group-hover/author:underline">
                   by {author}
                 </span>
-                <ArrowUpRight className="h-3 w-3 shrink-0 opacity-60 transition-transform duration-150 group-hover/author:translate-x-[1px] group-hover/author:-translate-y-[1px] group-hover/author:opacity-100" />
               </a>
             ) : (
               <span
@@ -269,7 +261,7 @@ export function Stage({
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
-          <ShareButton id={work.id} second={second?.id} label={title} />
+          <ShareButton key={work.id + '/' + (second?.id || '')} work={work} second={second} />
           {showTopicSwitcher && (
             <button className="pb-dual" aria-pressed={!!second} onClick={togglePair}>
               {second ? <PanelTop size={15} /> : <Columns2 size={15} />}
@@ -368,7 +360,6 @@ export function Stage({
                   rel="noopener noreferrer"
                 >
                   {zh ? '更多模型 · 站外' : 'More on OneShotLM'}
-                  <ArrowUpRight size={14} />
                 </a>
               )}
             </>

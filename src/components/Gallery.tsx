@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef } from 'react';
-import { ArrowUpRight, ArrowUpDown, ChevronDown, Columns2, Flame, Play, Search, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { SlidersHorizontal, Columns2, Play, Search, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { CATEGORIES, type CategoryId, type Locale, type WorkItem } from '../types';
-import { buildWorkHash, resolveAssetUrl } from '../utils';
+import { Cover } from './Cover';
+import { buildWorkHash } from '../utils';
 import { categoryFor, compareEditions, groupWorks, modelCount, topicName, topics } from '../topics';
 import { CategoryIcon } from './CategoryIcon';
 import { ShareButton } from './ShareButton';
@@ -34,7 +35,8 @@ export function galleryRows(works: WorkItem[], filters: Filters) {
       if (filters.category !== 'all' && filters.category !== cat) return [];
       const count = modelCount(items);
       if (filters.compareOnly && count < 2) return [];
-      const matches = items.filter(
+      const editions = [...items].sort(compareEditions);
+      const matches = editions.filter(
         (w) =>
           (!filters.model || w.model === filters.model) &&
           (!query ||
@@ -57,14 +59,9 @@ export function galleryRows(works: WorkItem[], filters: Filters) {
               .includes(query))
       );
       if (!matches.length) return [];
-      matches.sort(compareEditions);
       const hero = matches.find((w) => w.id === topics[key]?.pick) || matches[0];
       const latest = items.reduce((s, w) => (s > w.addedAt ? s : w.addedAt), '');
-      const listed = [
-        ...new Set(
-          [hero.model, ...[...items].sort(compareEditions).map((w) => w.model)].filter(Boolean)
-        ),
-      ];
+      const listed = [...new Set([hero.model, ...editions.map((w) => w.model)].filter(Boolean))];
       const heat = items.reduce((sum, w) => sum + (opens[w.id] || 0), 0);
       return [{ key, hero, cat, count, listed, latest, items, heat }];
     })
@@ -95,19 +92,43 @@ export function Gallery({ works, rows, filters: f, change, onOpenWork }: Props) 
   const zh = l === 'zh';
   const update = (delta: Partial<Filters>) => change({ ...f, ...delta });
   const groups = useMemo(() => [...groupWorks(works).values()], [works]);
-  const models = [
-    ...new Set(
-      works
-        .filter((w) => f.category === 'all' || categoryFor(w) === f.category)
-        .map((w) => w.model)
-        .filter((m): m is string => !!m)
-    ),
-  ].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+  const models = useMemo(
+    () =>
+      [
+        ...new Set(
+          works
+            .filter((w) => f.category === 'all' || categoryFor(w) === f.category)
+            .map((w) => w.model)
+            .filter((m): m is string => !!m)
+        ),
+      ].sort(new Intl.Collator('en', { numeric: true }).compare),
+    [works, f.category]
+  );
   const featured = works.find((w) => w.featured);
   const pairs = groups.filter((g) => modelCount(g) > 1).length;
   const gallery = useRef<HTMLElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const active = Number(!!f.model) + Number(f.compareOnly) + Number(f.sort !== 'hot');
+  const dismiss = () => {
+    setExpanded(false);
+    trigger.current?.focus({ preventScroll: true });
+  };
   useEffect(() => {
-    const images = gallery.current?.querySelectorAll<HTMLImageElement>('img[data-cover]');
+    if (!expanded) return;
+    const outside = (e: Event) => {
+      if (!panel.current?.contains(e.target as Node)) setExpanded(false);
+    };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('focusin', outside);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('focusin', outside);
+    };
+  }, [expanded]);
+  useEffect(() => {
+    const images = gallery.current?.querySelectorAll<HTMLImageElement>('img[data-cover]:not([src])');
     if (!images?.length) return;
     const show = (img: HTMLImageElement) => {
       if (img.dataset.cover) img.src = img.dataset.cover;
@@ -116,22 +137,19 @@ export function Gallery({ works, rows, filters: f, change, onOpenWork }: Props) 
       images.forEach(show);
       return;
     }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries)
-          if (entry.isIntersecting) {
-            show(entry.target as HTMLImageElement);
-            observer.unobserve(entry.target);
-          }
-      },
-      { rootMargin: '110px 0px' }
-    );
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries)
+        if (entry.isIntersecting) {
+          show(entry.target as HTMLImageElement);
+          observer.unobserve(entry.target);
+        }
+    });
     images.forEach((img) => observer.observe(img));
     return () => observer.disconnect();
   }, [rows]);
   const sortLabel = zh ? '排序' : 'Order';
   const modelLabel = t('gallery.modelFilterLabel');
-  const title = zh ? '搜索题目、作品或模型' : 'Search topics, exhibits or models';
+  const title = zh ? '搜索作品或模型' : 'Search exhibits or models';
   const ranking =
     f.sort === 'opens' && ranked
       ? (zh ? '按题组累计打开次数' : 'Total exhibit opens') + ' · ' + popularity.asOf
@@ -139,7 +157,7 @@ export function Gallery({ works, rows, filters: f, change, onOpenWork }: Props) 
         ? '经典热门按公开评测题单和社区常见程度整理'
         : 'Classics are curated from public benchmarks and recurring community prompts';
   return (
-    <main className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+    <main ref={gallery} className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
       <div className="pb-intro">
         <div>
           <h1>
@@ -168,7 +186,7 @@ export function Gallery({ works, rows, filters: f, change, onOpenWork }: Props) 
         </div>
         {featured && (
           <button className="pb-pick" onClick={() => onOpenWork(featured.id)}>
-            <img src={resolveAssetUrl(featured.cover)} alt="" />
+            <Cover work={featured} deferred />
             <span>
               <small>{zh ? '精选试玩' : 'Spotlight'}</small>
               {featured.title[l]}
@@ -177,74 +195,120 @@ export function Gallery({ works, rows, filters: f, change, onOpenWork }: Props) 
           </button>
         )}
       </div>
-      <nav className="pb-category no-scrollbar" aria-label={zh ? '分类' : 'Categories'}>
-        {(['all', ...CATEGORIES] as const).map((cat) => {
-          const active = f.category === cat;
-          return (
-            <button key={cat} aria-pressed={active} onClick={() => update({ category: cat, model: '' })}>
-              {cat !== 'all' && <CategoryIcon category={cat} active={active} />}
-              {t('categories.' + cat)}{' '}
-              <span>
-                {cat === 'all' ? groups.length : groups.filter((g) => categoryFor(g[0]) === cat).length}
-              </span>
-            </button>
-          );
-        })}
-      </nav>
-      <div className="pb-toolbar">
-        <label className="pb-search">
-          <Search size={16} />
-          <input
-            aria-label={title}
-            value={f.query}
-            onChange={(e) => update({ query: e.target.value })}
-            placeholder={title}
-          />
-          {f.query && (
-            <button aria-label={zh ? '清空搜索' : 'Clear search'} onClick={() => update({ query: '' })}>
-              <X size={15} />
-            </button>
-          )}
-        </label>
-        <label className="pb-select">
-          <select
-            aria-label={modelLabel}
-            value={f.model}
-            onChange={(e) => update({ model: e.target.value })}
+      <div className="pb-controls">
+        <nav className="pb-category no-scrollbar" aria-label={zh ? '分类' : 'Categories'}>
+          {(['all', ...CATEGORIES] as const).map((cat) => {
+            const active = f.category === cat;
+            return (
+              <button
+                key={cat}
+                aria-pressed={active}
+                onClick={() => update({ category: cat, model: '' })}
+              >
+                {cat !== 'all' && <CategoryIcon category={cat} active={active} />}
+                {t('categories.' + cat)}{' '}
+                <span>
+                  {cat === 'all'
+                    ? groups.length
+                    : groups.filter((g) => categoryFor(g[0]) === cat).length}
+                </span>
+              </button>
+            );
+          })}
+        </nav>
+        <div className="pb-toolbar">
+          <label className="pb-search">
+            <Search size={16} />
+            <input
+              aria-label={title}
+              value={f.query}
+              onChange={(e) => update({ query: e.target.value })}
+              placeholder={title}
+            />
+            {f.query && (
+              <button
+                aria-label={zh ? '清空搜索' : 'Clear search'}
+                onClick={() => update({ query: '' })}
+              >
+                <X size={15} />
+              </button>
+            )}
+          </label>
+          <div
+            className="pb-options"
+            ref={panel}
+            onKeyDown={(event) => {
+              if (expanded && event.key === 'Escape') {
+                event.preventDefault();
+                dismiss();
+              }
+            }}
           >
-            <option value="">{t('gallery.allModels')}</option>
-            {models.map((m) => (
-              <option key={m}>{m}</option>
-            ))}
-          </select>
-          <ChevronDown size={14} />
-        </label>
-        <button
-          className="pb-filter"
-          aria-pressed={f.compareOnly}
-          onClick={() => update({ compareOnly: !f.compareOnly })}
-        >
-          <Columns2 size={15} />
-          {zh ? '只看同题' : 'Compare only'}
-        </button>
-        <label className="pb-select sort" title={ranking}>
-          {f.sort === 'hot' ? <Flame size={15} color="#ef7435" /> : <ArrowUpDown size={14} />}
-          <select
-            aria-label={sortLabel}
-            value={f.sort}
-            onChange={(e) => update({ sort: e.target.value as Filters['sort'] })}
-          >
-            <option value="hot">{zh ? '经典热门' : 'Classics'}</option>
-            {ranked && <option value="opens">{zh ? '本站热度' : 'Site opens'}</option>}
-            <option value="models">{zh ? '模型最多' : 'Most models'}</option>
-            <option value="latest">{zh ? '最近上新' : 'Newest'}</option>
-          </select>
-          <ChevronDown size={14} />
-        </label>
+            <button
+              ref={trigger}
+              type="button"
+              className="pb-filter"
+              aria-expanded={expanded}
+              aria-controls={expanded ? 'filters' : undefined}
+              data-active={active > 0}
+              onClick={() => setExpanded(!expanded)}
+            >
+              <SlidersHorizontal size={15} />
+              {zh ? '筛选' : 'Filters'}
+              {active > 0 && <b>{active}</b>}
+            </button>
+            {expanded && (
+              <div id="filters" className="pb-filter-panel">
+                <label>
+                  {modelLabel}
+                  <select value={f.model} onChange={(e) => update({ model: e.target.value })}>
+                    <option value="">{t('gallery.allModels')}</option>
+                    {models.map((m) => (
+                      <option key={m} value={m}>
+                        {m}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  {sortLabel}
+                  <select
+                    value={f.sort}
+                    onChange={(e) => update({ sort: e.target.value as Filters['sort'] })}
+                  >
+                    <option value="hot">{zh ? '经典热门' : 'Classics'}</option>
+                    {ranked && <option value="opens">{zh ? '本站热度' : 'Site opens'}</option>}
+                    <option value="models">{zh ? '模型最多' : 'Most models'}</option>
+                    <option value="latest">{zh ? '最近上新' : 'Newest'}</option>
+                  </select>
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={f.compareOnly}
+                    onChange={(e) => update({ compareOnly: e.target.checked })}
+                  />
+                  {zh ? '只看多模型对比' : 'Multiple models only'}
+                </label>
+                <div>
+                  <button
+                    type="button"
+                    disabled={!active}
+                    onClick={() => update({ model: '', sort: 'hot', compareOnly: false })}
+                  >
+                    {zh ? '重置' : 'Reset'}
+                  </button>
+                  <button type="button" onClick={dismiss}>
+                    {zh ? '完成' : 'Done'}
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
       {rows.length > 0 ? (
         <section
-          ref={gallery}
           aria-label="Exhibits"
           className="grid grid-cols-1 gap-5 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
         >
@@ -267,15 +331,7 @@ export function Gallery({ works, rows, filters: f, change, onOpenWork }: Props) 
                   }}
                 >
                   <div className="pb-poster">
-                    <img
-                      key={hero.cover}
-                      loading={i < 2 ? 'eager' : 'lazy'}
-                      fetchPriority={i < 2 ? 'high' : 'auto'}
-                      decoding="async"
-                      src={i < 2 ? resolveAssetUrl(hero.cover) : undefined}
-                      data-cover={i < 2 ? undefined : resolveAssetUrl(hero.cover)}
-                      alt={name}
-                    />
+                    <Cover key={hero.cover} work={hero} deferred={i > 0} priority={i === 0} />
                     {f.sort === 'hot' && i < 3 && !f.query && !f.model && (
                       <b className="pb-rank" aria-label={(zh ? '推荐顺序 ' : 'Recommended ') + (i + 1)}>
                         {i + 1}
@@ -300,7 +356,6 @@ export function Gallery({ works, rows, filters: f, change, onOpenWork }: Props) 
                   <div className="pb-card-title">
                     <CategoryIcon category={cat} />
                     <h2 title={name}>{name}</h2>
-                    <ArrowUpRight size={16} />
                   </div>
                 </a>
                 <div className="pb-card-footer">
@@ -328,13 +383,13 @@ export function Gallery({ works, rows, filters: f, change, onOpenWork }: Props) 
                       <span>{hero.model}</span>
                     ) : hero.authorUrl ? (
                       <a href={hero.authorUrl} rel="noopener noreferrer" target="_blank">
-                        by {hero.author} ↗
+                        by {hero.author}
                       </a>
                     ) : (
                       <span>{hero.author}</span>
                     )}
                   </div>
-                  <ShareButton id={hero.id} label={name} compact />
+                  <ShareButton work={hero} compact />
                 </div>
               </article>
             );

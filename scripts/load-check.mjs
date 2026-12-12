@@ -12,11 +12,11 @@ const files = [
   'index.html',
   ...assets,
   'favicon.svg',
-  'works/pelican-svg-claude/cover.jpg',
-  'works/heptagon-hype-opus/cover.jpg',
+  'previews/pelican-svg-claude.webp',
+  'previews/hexagon-bounce-gemini.webp',
+  'previews/heptagon-hype-opus.webp',
   'works/heptagon-hype-opus/index.html',
   'works/heptagon-hype-deepseek/index.html',
-  'works/lab-pelican-bike/scene.svg',
 ];
 const sizes = files.map((f) => fs.statSync(path.join(dist, f)).size);
 const server = await preview({

@@ -95,10 +95,11 @@ export function Header({ theme, onThemeChange, onLogoClick, onOpenSubmit }: Head
           <button
             type="button"
             onClick={onOpenSubmit}
-            className="inline-flex h-8 w-[96px] shrink-0 items-center justify-center gap-1 rounded-full bg-[var(--ink)] text-xs font-medium text-[var(--bg)] shadow-xs transition-all hover:opacity-90 active:scale-[0.97] cursor-pointer whitespace-nowrap"
+            aria-label={t('nav.submit')}
+            className="inline-flex h-8 w-8 min-[385px]:w-[96px] shrink-0 items-center justify-center gap-1 rounded-full bg-[var(--ink)] text-xs font-medium text-[var(--bg)] shadow-xs transition-all hover:opacity-90 active:scale-[0.97] cursor-pointer whitespace-nowrap"
           >
             <Plus className="h-3.5 w-3.5 shrink-0" strokeWidth={2.25} />
-            <span>{t('nav.submit')}</span>
+            <span className="hidden min-[385px]:inline">{t('nav.submit')}</span>
           </button>
         </div>
       </div>

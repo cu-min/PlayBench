@@ -1,91 +1,138 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Check, Copy, Share2, X } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
+import type { Locale, WorkItem } from '../types';
+import { labelFor, topicName, trackName } from '../topics';
 import { shareUrl } from '../utils';
+import { Cover } from './Cover';
 
-type Props = { id: string; second?: string; label: string; compact?: boolean };
+type Props = { work: WorkItem; second?: WorkItem; compact?: boolean };
 
-export function ShareButton({ id, second, label, compact }: Props) {
-  const zh = useTranslation().i18n.language.startsWith('zh');
-  const [state, setState] = useState<'idle' | 'copied' | 'manual'>('idle');
-  const timer = useRef<number | undefined>(undefined);
-  const field = useRef<HTMLInputElement>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const url = shareUrl(window.location.href, id, second);
+export function ShareButton({ work, second, compact }: Props) {
+  const locale: Locale = useTranslation().i18n.language.startsWith('zh') ? 'zh' : 'en';
+  const [open, setOpen] = useState(false);
+  const zh = locale === 'zh';
   const action = zh ? (second ? '分享对比' : '分享作品') : second ? 'Share comparison' : 'Share exhibit';
-  const copied = zh ? '链接已复制' : 'Link copied';
-  useEffect(() => {
-    setState('idle');
-    return () => window.clearTimeout(timer.current);
-  }, [url]);
-  useEffect(() => {
-    if (state === 'manual') {
-      dialog.current?.showModal();
-      field.current?.select();
-    }
-  }, [state]);
-  const copy = async () => {
-    window.clearTimeout(timer.current);
-    try {
-      await navigator.clipboard.writeText(url);
-      setState('copied');
-      timer.current = window.setTimeout(() => setState('idle'), 2000);
-    } catch {
-      setState('manual');
-      field.current?.select();
-    }
-  };
   return (
     <>
       <button
         type="button"
-        aria-label={action + ' · ' + label}
+        aria-label={action + ' · ' + topicName(work, locale)}
         title={action}
+        aria-haspopup="dialog"
         className={compact ? 'pb-share compact' : 'pb-share'}
-        onClick={copy}
+        onClick={() => setOpen(true)}
       >
-        {state === 'copied' ? <Check size={16} /> : <Share2 size={15} />}
+        <Share2 size={15} />
         {!compact && <span>{zh ? '分享' : 'Share'}</span>}
       </button>
-      {state !== 'idle' &&
+      {open &&
         createPortal(
-          state === 'copied' ? (
-            <div className="pb-share-toast" role="status">
-              <Check size={15} />
-              {copied}
-            </div>
-          ) : (
-            <dialog
-              ref={dialog}
-              aria-label={action}
-              className="pb-share-modal"
-              onClose={() => setState('idle')}
-            >
-              <div>
-                <b>{action}</b>
-                <button onClick={() => dialog.current?.close()} aria-label={zh ? '关闭' : 'Close'}>
-                  <X size={18} />
-                </button>
-              </div>
-              <p>{zh ? '请长按或选中下方链接复制。' : 'Select the link below and copy it.'}</p>
-              <div>
-                <input
-                  aria-label={zh ? '分享链接' : 'Share URL'}
-                  ref={field}
-                  value={url}
-                  readOnly
-                  onFocus={(e) => e.target.select()}
-                  onClick={(e) => e.currentTarget.select()}
-                />
-                <button onClick={copy} aria-label={zh ? '复制链接' : 'Copy link'}>
-                  <Copy size={18} />
-                </button>
-              </div>
-            </dialog>
-          ),
+          <ShareDialog
+            work={work}
+            second={second}
+            action={action}
+            locale={locale}
+            close={() => setOpen(false)}
+          />,
           document.fullscreenElement || document.body
         )}
     </>
+  );
+}
+
+function ShareDialog({
+  work,
+  second,
+  action,
+  locale,
+  close,
+}: Props & { action: string; locale: Locale; close: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const field = useRef<HTMLInputElement>(null);
+  const [state, setState] = useState<'idle' | 'copied' | 'manual'>('idle');
+  const zh = locale === 'zh';
+  const url = shareUrl(window.location.href, work.id, second?.id);
+  useLayoutEffect(() => {
+    dialog.current?.showModal();
+  }, []);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setState('copied');
+    } catch {
+      setState('manual');
+      field.current?.focus();
+      field.current?.select();
+    }
+  };
+  return (
+    <dialog
+      className="pb-share-modal"
+      aria-label={action}
+      ref={dialog}
+      onClose={close}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) dialog.current?.close();
+      }}
+    >
+      <div className="pb-share-body">
+        <div className="pb-share-head">
+          <h2>{action}</h2>
+          <button
+            type="button"
+            onClick={() => dialog.current?.close()}
+            aria-label={zh ? '关闭' : 'Close'}
+          >
+            <X size={18} />
+          </button>
+        </div>
+        <div className="pb-share-preview">
+          <strong>{topicName(work, locale)}</strong>
+          {(second ? [work, second] : [work]).map((item, i) => (
+            <div className="pb-share-entry" key={item.id}>
+              <Cover work={item} />
+              <div>
+                {second && <b>{i === 0 ? 'A' : 'B'}</b>}
+                {labelFor(item, locale)}
+                {item.topic && <small>{trackName(item, locale)}</small>}
+              </div>
+            </div>
+          ))}
+        </div>
+        <input
+          readOnly
+          ref={field}
+          aria-label={zh ? '分享链接' : 'Share URL'}
+          value={url}
+          onFocus={(event) => event.currentTarget.select()}
+          onClick={(event) => {
+            event.currentTarget.select();
+            void copy();
+          }}
+        />
+        {state === 'manual' && (
+          <p role="status">
+            {zh
+              ? '链接已选中，请长按或用快捷键复制。'
+              : 'Link selected. Long press or use your copy shortcut.'}
+          </p>
+        )}
+        <button type="button" className="pb-copy" onClick={copy} aria-live="polite">
+          {state === 'copied' ? (
+            <>
+              <Check size={17} />
+              {zh ? '链接已复制' : 'Link copied'}
+            </>
+          ) : (
+            <>
+              <Copy size={17} />
+              {zh ? '复制链接' : 'Copy link'}
+            </>
+          )}
+        </button>
+      </div>
+    </dialog>
   );
 }

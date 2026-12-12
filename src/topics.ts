@@ -108,6 +108,7 @@ function position(list: string[], value: string) {
   const i = list.indexOf(value);
   return i < 0 ? list.length : i;
 }
+const modelOrder = new Intl.Collator('en', { numeric: true });
 export function compareEditions(a: WorkItem, b: WorkItem) {
   const order = [
     'standard',
@@ -127,6 +128,6 @@ export function compareEditions(a: WorkItem, b: WorkItem) {
   return (
     position(order, a.variant || 'standard') - position(order, b.variant || 'standard') ||
     position(highlights, a.model || '') - position(highlights, b.model || '') ||
-    (a.model || '~').localeCompare(b.model || '~', 'en', { numeric: true })
+    modelOrder.compare(a.model || '~', b.model || '~')
   );
 }

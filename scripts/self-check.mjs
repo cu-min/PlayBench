@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { gzipSync } from 'node:zlib';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const VALID_CATEGORIES = new Set(['classics', '3d', 'physics', 'games', 'ui', 'wildcards']);
@@ -286,4 +287,27 @@ test('Classic ordering applies within categories and keeps all cycling variants 
   }
   assert.ok(priority('pelican-bicycle') < priority('spinning-hexagon'));
   assert.ok(priority('spinning-hexagon') < priority('spinning-heptagon'));
+});
+
+test('preview images decode and the compressed entry fits the transfer budget', async (t) => {
+  const dist = path.join(ROOT, 'dist');
+  if (!fs.existsSync(dist)) return t.skip('dist/ not built yet');
+  const { default: sharp } = await import('sharp');
+  const { works } = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/works.json'), 'utf8'));
+  const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+  const files = ['index.html', 'favicon.svg', ...Array.from(
+    html.matchAll(/(?:src|href)="\.\/(assets\/[^"]+)"/g), m => m[1]
+  )];
+  const shellBytes = files.reduce((sum, file) =>
+    sum + gzipSync(fs.readFileSync(path.join(dist, file)), {level:5}).length, 0);
+  let previewBytes = 0;
+  for (const { id } of works) {
+    const buffer = fs.readFileSync(path.join(dist, 'previews', id + '.webp'));
+    const { info } = await sharp(buffer).raw().toBuffer({ resolveWithObject: true });
+    assert.ok(info.width <= 480 && info.height <= 270, id);
+    previewBytes += buffer.length;
+  }
+  t.diagnostic('Shell gzip bytes ' + shellBytes + ', mean WebP bytes ' + Math.round(previewBytes / works.length));
+  assert.ok(shellBytes <= 96 * 1024, 'Review entry bundle growth before publishing');
+  assert.ok(previewBytes <= works.length * 12 * 1024, 'Review thumbnail size growth');
 });
