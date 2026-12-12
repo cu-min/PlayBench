@@ -855,7 +855,7 @@
     "sourceHash": "aa8ac31adf6a91fcc1b60186d035a9798635e0b1616c59f4610822aa98e37bfa",
     "license": "LICENSE-DATA",
     "harness": "DeepSeek Harness · Max",
-    "entrySha256": "7698f3239750e97fa4a254a2798139e4089cc05cf4d0f98190b5e6c5b47a69c8",
+    "entrySha256": "b55b39da5add5f9da127a329aba3d7758e2ea1d3b9b204c6e2a411443881547c",
     "caseHash": "0539fb4d1cfcae92d85b22b272609cda74ae035cba9a05bcd7f23121918f8daf"
   },
   "rollercoaster-c-claude-sonnet-4-6": {

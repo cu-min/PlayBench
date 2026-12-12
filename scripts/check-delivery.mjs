@@ -64,6 +64,19 @@ await runBrowser(async ({ browser, base, origin }) => {
       await frame.waitForFunction(
         () => window.completedModules > 0 && document.querySelector('canvas')?.width > 1
       );
+      if (frame.url().includes('glm-5-3-flash')) {
+        await frame.waitForFunction(() => window.__filmT > .25 && parseFloat(document.querySelector('#scrubFill').style.width) > 0);
+        const play = frame.locator('#btnPlay');
+        await play.click();
+        const paused = await frame.evaluate(() => window.__filmT);
+        await page.waitForTimeout(250);
+        assert.equal(await frame.evaluate(() => window.__filmT), paused);
+        await play.click();
+        await frame.waitForFunction((t) => window.__filmT > t + .2, paused);
+        await frame.locator('#btnReplay').click();
+        await frame.waitForFunction((t) => window.__filmT > 0 && window.__filmT < t, paused);
+        console.log('OK GLM clock playback, pause, resume and replay');
+      }
     }
   };
   for (const id of clockIds) await clock(id);
