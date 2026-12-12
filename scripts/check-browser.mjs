@@ -5,7 +5,6 @@ import { runBrowser } from './browser-runner.mjs';
 import { groupWorks } from '../src/topics.ts';
 
 const { works } = JSON.parse(readFileSync(new URL('../src/data/works.json', import.meta.url)));
-const studio = works.filter((w) => w.studio);
 const groups = groupWorks(works);
 const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const webkit = process.env.PB_BROWSER === 'webkit';
@@ -115,14 +114,16 @@ await runBrowser(async ({ browser, base, origin }) => {
   await cards(1);
   await tap('.pb-search button');
   await cards(groups.size);
-  await tap('.pb-pick');
-  await cards(studio.length);
-  assert.equal(page.url().split('#').pop(), '/studio');
-  assert.deepEqual(
-    (await page.locator('.pb-card>a').evaluateAll((links) => links.map((a) => a.hash.slice(7)))).sort(),
-    studio.map((w) => w.id).sort()
-  );
-  await check('studio');
+  assert.equal(await page.locator('.pb-pick, a[href="#/studio"]').count(), 0);
+  await page.goto(base + '?utm_source=sample#/studio');
+  await cards(groups.size);
+  await page.waitForFunction(() => location.hash === '#/');
+  for (const id of ['heptagon-codex', 'cube-lab', 'tinyworld', 'storm-survival', 'pelican-seabreeze']) {
+    await page.locator('.pb-search input').fill(id);
+    await cards(1);
+    await page.locator('.pb-card a[href="#/work/' + id + '"]').waitFor();
+  }
+  await check('search');
   await tap('.pb-card .pb-share');
   assert.equal(await page.evaluate(() => window.copied), undefined);
   await check('share');
@@ -134,8 +135,8 @@ await runBrowser(async ({ browser, base, origin }) => {
   await tap('.pb-card a[href="#/work/pelican-seabreeze"]');
   await ready(1);
   await tap('header button');
-  await cards(studio.length);
-  await tap('.pb-pick');
+  await cards(1);
+  await tap('.pb-search button');
   await cards(groups.size);
   await tap('header button:nth-of-type(3)');
   await page.locator('.playbench-dialog[open]').waitFor();

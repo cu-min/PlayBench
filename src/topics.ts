@@ -10,10 +10,9 @@ export const topics: Record<string, Topic> = {
     pick: 'heptagon-hype-opus',
   },
   'rubiks-cube-3d': {
-    zh: '3D 魔方实验室',
-    en: '3D Cube Lab',
+    zh: '三阶魔方',
+    en: '3×3 Rubik’s cube',
     category: '3d',
-    pick: 'cube-lab',
   },
   rollercoaster: {
     zh: '第一视角过山车',
@@ -61,8 +60,6 @@ const tracks: Record<string, [string, string]> = {
   C: ['精细呈现', 'Polished'],
   min: ['基础版', 'Minimal'],
   q: ['进阶版', 'Detailed'],
-  studio: ['本站创作', 'Studio'],
-  custom: ['本站变体', 'Site variant'],
   related: ['相近作品', 'Related'],
   standard: ['原题', 'Original'],
   flint: ['极简 · 第二批', 'Minimal II'],
@@ -129,8 +126,6 @@ export function compareEditions(a: WorkItem, b: WorkItem) {
     'animated',
     'basic',
     'rk4',
-    'studio',
-    'custom',
     'related',
   ];
   return (

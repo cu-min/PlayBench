@@ -1,9 +1,7 @@
 /* Catalogue and comparison stage */
-.pb-intro,
 .pb-category,
 .pb-category button,
 .pb-toolbar,
-.pb-pick,
 .pb-search,
 .pb-filter,
 .pb-card-title,
@@ -17,8 +15,6 @@
   align-items: center;
 }
 .pb-intro {
-  justify-content: space-between;
-  gap: 22px;
   padding: 36px 0 28px;
 }
 .pb-intro h1 {
@@ -36,32 +32,6 @@
   font-weight: 600;
   color: var(--ink);
 }
-.pb-pick {
-  padding: 6px 15px 6px 6px;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  gap: 13px;
-  background: var(--surface);
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 550;
-  text-align: left;
-}
-.pb-pick:not(:has(img)) {
-  padding: 10px 15px;
-}
-.pb-pick img {
-  width: 104px;
-  aspect-ratio: 16/9;
-  object-fit: cover;
-  border-radius: 10px;
-}
-.pb-pick small {
-  display: block;
-  color: var(--ink-muted);
-  margin-top: 2px;
-}
-.pb-pick:hover,
 .pb-filter:hover,
 .pb-category button:hover {
   border-color: var(--border-strong);
@@ -429,48 +399,8 @@
   grid-column: span 2;
 }
 @media (max-width: 900px) {
-  .pb-pick {
-    font-size: 12px;
-    gap: 5px;
-    padding: 8px 10px;
-    flex-shrink: 0;
-    border-radius: 18px;
-  }
-  .pb-pick img,
-  .pb-pick small {
-    display: none;
-  }
-  .pb-intro {
-    gap: 8px;
-    flex-wrap: wrap;
-  }
   .pb-intro h1 {
     font-size: clamp(20px, 5.5vw, 28px);
-  }
-  .pb-intro p {
-    font-size: 12px;
-  }
-  @media (max-width: 510px) {
-    .pb-intro {
-      position: relative;
-    }
-    .pb-intro > div {
-      width: 100%;
-    }
-    .pb-intro h1 {
-      padding-right: 89px;
-    }
-    .pb-pick {
-      position: absolute;
-      right: 0;
-      top: 20px;
-    }
-    .pb-pick svg {
-      display: none;
-    }
-    .pb-intro:lang(en) h1 {
-      font-size: 19px;
-    }
   }
   .pb-models {
     flex-wrap: wrap;

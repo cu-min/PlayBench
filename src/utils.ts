@@ -4,14 +4,13 @@ export const THEME_STORAGE_KEY = 'playbench.theme';
 export const LANG_STORAGE_KEY = 'playbench.lang';
 
 export type AppRoute =
-  | { kind: 'home'; studio?: boolean }
+  | { kind: 'home' }
   | { kind: 'work'; id: string; second?: string }
   | { kind: 'not-found' };
 
 /** A share link preserves the entry and optionally the comparison partner. */
 export function parseRouteFromHash(hash: string): AppRoute {
-  if (!hash || hash === '#' || hash === '#/') return { kind: 'home' };
-  if (hash === '#/studio') return { kind: 'home', studio: true };
+  if (!hash || hash === '#' || hash === '#/' || hash === '#/studio') return { kind: 'home' };
   const match = hash.match(/^#\/work\/([^/?#]+)\/?(?:\?vs=([^/?#&]+))?$/);
   if (!match) return { kind: 'not-found' };
   try {

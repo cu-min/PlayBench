@@ -17,7 +17,6 @@ import {
 import { compareEditions } from './topics';
 
 const MANIFEST = manifestData as WorksManifest;
-const studioWorks = MANIFEST.works.filter((w) => w.studio);
 
 export function App() {
   const [theme, setTheme] = useState<ThemeMode>(readStoredTheme);
@@ -25,9 +24,6 @@ export function App() {
   const [filters, setFilters] = useState(initialFilters);
   const [submitOpen, setSubmitOpen] = useState(false);
 
-  const studioRef = useRef(route.kind === 'home' && !!route.studio);
-  if (route.kind === 'home') studioRef.current = !!route.studio;
-  const studio = studioRef.current;
   const savedScrollYRef = useRef<number | null>(null);
   const prevRouteKindRef = useRef<AppRoute['kind']>(route.kind);
 
@@ -50,11 +46,9 @@ export function App() {
   // Sync hash route (also capture scroll position if user navigates from home via browser forward/hash)
   useEffect(() => {
     const onHashChange = () => {
+      // Canonicalize old links to the gallery without adding a back-button stop.
+      if (window.location.hash === '#/studio') window.history.replaceState(window.history.state, '', '#/');
       const next = parseRouteFromHash(window.location.hash);
-      if (next.kind === 'home' && !!next.studio !== studioRef.current) {
-        setFilters(initialFilters);
-        savedScrollYRef.current = null;
-      }
       setRoute((prev) => {
         if (prev.kind === 'home' && next.kind !== 'home' && savedScrollYRef.current === null) {
           savedScrollYRef.current = window.scrollY;
@@ -62,6 +56,7 @@ export function App() {
         return next;
       });
     };
+    if (window.location.hash === '#/studio') onHashChange();
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
@@ -72,14 +67,14 @@ export function App() {
     prevRouteKindRef.current = route.kind;
 
     if (route.kind === 'home') {
-      document.title = studio ? 'PlayBench · Studio' : 'PlayBench';
+      document.title = 'PlayBench';
       if (prevKind !== 'home' && savedScrollYRef.current !== null) {
         const y = savedScrollYRef.current;
         savedScrollYRef.current = null;
         window.scrollTo({ top: y, behavior: 'auto' });
       }
     }
-  }, [route.kind, studio]);
+  }, [route.kind]);
 
   const sortedWorks = useMemo(() => {
     return [...MANIFEST.works].sort((a, b) =>
@@ -87,8 +82,7 @@ export function App() {
     );
   }, []);
 
-  const exhibits = studio ? studioWorks : sortedWorks;
-  const rows = useMemo(() => galleryRows(exhibits, filters), [exhibits, filters]);
+  const rows = useMemo(() => galleryRows(sortedWorks, filters), [sortedWorks, filters]);
   const activeWork = useMemo(() => {
     if (route.kind !== 'work') return null;
     return sortedWorks.find((w) => w.id === route.id) ?? null;
@@ -127,9 +121,10 @@ export function App() {
         behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
       });
     }
-    const next = !resetFilters && studio ? '#/studio' : '#/';
-    if (window.location.hash !== next) window.location.hash = next;
-    setRoute(parseRouteFromHash(next));
+    if (window.location.hash !== '#/' && window.location.hash !== '') {
+      window.location.hash = '#/';
+    }
+    setRoute({ kind: 'home' });
   };
 
   const navigateWork = (workId: string, second?: string) => {
@@ -166,15 +161,7 @@ export function App() {
         onOpenSubmit={() => setSubmitOpen(true)}
       />
       <Gallery
-        works={exhibits}
-        studio={studio}
-        studioWorks={studioWorks}
-        toggleStudio={() => {
-          setFilters(initialFilters);
-          savedScrollYRef.current = null;
-          window.location.hash = studio ? '#/' : '#/studio';
-          window.scrollTo(0, 0);
-        }}
+        works={sortedWorks}
         rows={rows}
         filters={filters}
         change={setFilters}

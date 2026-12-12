@@ -23,7 +23,6 @@
         "en": "WebGL Fluid Simulation"
       },
       "category": "physics",
-      "featured": true,
       "author": "Pavel Dobryakov",
       "authorUrl": "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation",
       "entry": "works/webgl-fluid/index.html",
@@ -1421,12 +1420,11 @@
         "zh": "七边形弹球",
         "en": "Heptagon bounce"
       },
-      "variant": "custom",
+      "variant": "related",
       "entry": "works/heptagon-codex/index.html",
       "cover": "works/heptagon-codex/cover.jpg",
       "addedAt": "2026-12-12",
-      "harness": "Codex · xhigh",
-      "studio": true
+      "harness": "Codex · xhigh"
     },
     {
       "id": "heptagon-hype-minimax",
@@ -7470,11 +7468,9 @@
       },
       "category": "3d",
       "topic": "rubiks-cube-3d",
-      "variant": "studio",
       "vendor": "OpenAI",
       "model": "GPT-6.3 Astra",
       "harness": "Codex · xhigh",
-      "studio": true,
       "entry": "works/cube-lab/index.html",
       "cover": "works/cube-lab/cover.jpg",
       "addedAt": "2026-12-12"
@@ -7490,7 +7486,6 @@
       "vendor": "OpenAI",
       "model": "GPT-6.3 Astra",
       "harness": "Codex · xhigh",
-      "studio": true,
       "entry": "works/storm-survival/index.html",
       "cover": "works/storm-survival/cover.jpg",
       "addedAt": "2026-12-12"
@@ -7506,7 +7501,6 @@
       "vendor": "OpenAI",
       "model": "GPT-6.3 Astra",
       "harness": "Codex · xhigh",
-      "studio": true,
       "entry": "works/tinyworld/index.html",
       "cover": "works/tinyworld/cover.jpg",
       "addedAt": "2026-12-12"
@@ -7519,11 +7513,10 @@
       },
       "category": "classics",
       "topic": "pelican-bicycle",
-      "variant": "studio",
+      "variant": "related",
       "vendor": "OpenAI",
       "model": "GPT-6.3 Astra",
       "harness": "Codex · xhigh",
-      "studio": true,
       "entry": "works/pelican-seabreeze/index.html",
       "cover": "works/pelican-seabreeze/cover.jpg",
       "addedAt": "2026-12-12"

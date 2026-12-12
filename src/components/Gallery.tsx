@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { SlidersHorizontal, Columns2, Play, Search, X, Layers, ArrowLeft } from 'lucide-react';
+import { SlidersHorizontal, Columns2, Play, Search, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { CATEGORIES, type CategoryId, type Locale, type WorkItem } from '../types';
 import { Cover } from './Cover';
@@ -71,7 +71,6 @@ export function galleryRows(works: WorkItem[], filters: Filters) {
       if (filters.sort === 'opens' && b.heat !== a.heat) return b.heat - a.heat;
       return (
         priority(a.key) - priority(b.key) ||
-        Number(!!b.hero.featured) - Number(!!a.hero.featured) ||
         b.count - a.count ||
         b.latest.localeCompare(a.latest)
       );
@@ -80,25 +79,13 @@ export function galleryRows(works: WorkItem[], filters: Filters) {
 
 interface Props {
   works: WorkItem[];
-  studio: boolean;
-  studioWorks: WorkItem[];
-  toggleStudio: () => void;
   rows: ReturnType<typeof galleryRows>;
   filters: Filters;
   change: (value: Filters) => void;
   onOpenWork: (id: string) => void;
 }
 
-export function Gallery({
-  works,
-  studio,
-  studioWorks,
-  toggleStudio,
-  rows,
-  filters: f,
-  change,
-  onOpenWork,
-}: Props) {
+export function Gallery({ works, rows, filters: f, change, onOpenWork }: Props) {
   const { t, i18n } = useTranslation();
   const l: Locale = i18n.language.startsWith('zh') ? 'zh' : 'en';
   const zh = l === 'zh';
@@ -116,8 +103,6 @@ export function Gallery({
       ].sort(new Intl.Collator('en', { numeric: true }).compare),
     [works, f.category]
   );
-  const featured = studioWorks.find((w) => w.id === 'tinyworld');
-  const switchText = studio ? (zh ? '全部作品' : 'All exhibits') : zh ? '本站精选' : 'Studio';
   const pairs = groups.filter((g) => modelCount(g) > 1).length;
   const gallery = useRef<HTMLElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -172,86 +157,50 @@ export function Gallery({
   return (
     <main ref={gallery} className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
       <div className="pb-intro">
-        <div>
-          <h1>
-            {studio ? (
-              zh ? (
-                '本站精选'
-              ) : (
-                'PlayBench Studio'
-              )
-            ) : zh ? (
-              <>
-                同一道题，<em>换个模型玩。</em>
-              </>
-            ) : (
-              <>
-                One challenge, <em>many models.</em>
-              </>
-            )}
-          </h1>
-          <p>
-            {studio ? (
-              zh ? (
-                '共 ' + works.length + ' 件原创作品'
-              ) : (
-                works.length + ' original works'
-              )
-            ) : zh ? (
-              <>
-                共 <b>{works.length}</b> 件作品，<b>{pairs}</b> 组多模型对比，覆盖{' '}
-                <b>{modelCount(works)}</b> 个模型
-              </>
-            ) : (
-              <>
-                {works.length} exhibits · {pairs} comparisons · {modelCount(works)} models
-              </>
-            )}
-          </p>
-        </div>
-        <a
-          className="pb-pick"
-          href={studio ? '#/' : '#/studio'}
-          onClick={(e) => {
-            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-            e.preventDefault();
-            toggleStudio();
-          }}
-        >
-          {!studio && featured && <Cover work={featured} deferred />}
-          {studio ? <ArrowLeft size={16} /> : <Layers size={16} />}
-          <span>
-            {switchText}
-            {!studio && (
-              <small>
-                {studioWorks.length} {zh ? '件作品' : 'works'}
-              </small>
-            )}
-          </span>
-        </a>
+        <h1>
+          {zh ? (
+            <>
+              同一道题，<em>换个模型玩。</em>
+            </>
+          ) : (
+            <>
+              One challenge, <em>many models.</em>
+            </>
+          )}
+        </h1>
+        <p>
+          {zh ? (
+            <>
+              共 <b>{works.length}</b> 件作品，<b>{pairs}</b> 组多模型对比，覆盖{' '}
+              <b>{modelCount(works)}</b> 个模型
+            </>
+          ) : (
+            <>
+              {works.length} exhibits · {pairs} comparisons · {modelCount(works)} models
+            </>
+          )}
+        </p>
       </div>
       <div className="pb-controls">
         <nav className="pb-category no-scrollbar" aria-label={zh ? '分类' : 'Categories'}>
-          {(['all', ...CATEGORIES] as const)
-            .filter((cat) => !studio || cat === 'all' || groups.some((g) => categoryFor(g[0]) === cat))
-            .map((cat) => {
-              const active = f.category === cat;
-              return (
-                <button
-                  key={cat}
-                  aria-pressed={active}
-                  onClick={() => update({ category: cat, model: '' })}
-                >
-                  {cat !== 'all' && <CategoryIcon category={cat} active={active} />}
-                  {t('categories.' + cat)}{' '}
-                  <span>
-                    {cat === 'all'
-                      ? groups.length
-                      : groups.filter((g) => categoryFor(g[0]) === cat).length}
-                  </span>
-                </button>
-              );
-            })}
+          {(['all', ...CATEGORIES] as const).map((cat) => {
+            const active = f.category === cat;
+            return (
+              <button
+                key={cat}
+                aria-pressed={active}
+                onClick={() => update({ category: cat, model: '' })}
+              >
+                {cat !== 'all' && <CategoryIcon category={cat} active={active} />}
+                {t('categories.' + cat)}{' '}
+                <span>
+                  {cat === 'all'
+                    ? groups.length
+                    : groups.filter((g) => categoryFor(g[0]) === cat).length}
+                </span>
+              </button>
+            );
+          })}
         </nav>
         <div className="pb-toolbar">
           <label className="pb-search">
@@ -319,16 +268,14 @@ export function Gallery({
                     <option value="latest">{zh ? '最近上新' : 'Newest'}</option>
                   </select>
                 </label>
-                {!studio && (
-                  <label>
-                    <input
-                      type="checkbox"
-                      checked={f.compareOnly}
-                      onChange={(e) => update({ compareOnly: e.target.checked })}
-                    />
-                    {zh ? '只看多模型对比' : 'Multiple models only'}
-                  </label>
-                )}
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={f.compareOnly}
+                    onChange={(e) => update({ compareOnly: e.target.checked })}
+                  />
+                  {zh ? '只看多模型对比' : 'Multiple models only'}
+                </label>
                 <div>
                   <button
                     type="button"
@@ -352,7 +299,7 @@ export function Gallery({
           className="grid grid-cols-1 gap-5 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
         >
           {rows.map(({ key, hero, cat, count, listed, items }, i) => {
-            const name = studio ? hero.title[l] : topicName(hero, l);
+            const name = topicName(hero, l);
             const isGroup = items.length > 1;
             const versions = new Set(items.map((w) => w.variant || 'standard')).size;
             return (
@@ -371,7 +318,7 @@ export function Gallery({
                 >
                   <div className="pb-poster">
                     <Cover key={hero.cover} work={hero} deferred={i > 0} priority={i === 0} />
-                    {!studio && f.sort === 'hot' && i < 3 && !f.query && !f.model && (
+                    {f.sort === 'hot' && i < 3 && !f.query && !f.model && (
                       <b className="pb-rank" aria-label={(zh ? '推荐顺序 ' : 'Recommended ') + (i + 1)}>
                         {i + 1}
                       </b>

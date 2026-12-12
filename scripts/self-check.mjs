@@ -67,9 +67,7 @@ test('works.json manifest integrity & strict public asset checks', async () => {
     if (w.authorUrl !== undefined) {
       assert.match(w.authorUrl, /^https?:\/\//i, `authorUrl must be http(s) URL: ${w.authorUrl}`);
     }
-    if (w.featured !== undefined) {
-      assert.equal(typeof w.featured, 'boolean', `featured must be boolean when present`);
-    }
+    assert.ok(!Object.hasOwn(w, 'studio') && !Object.hasOwn(w, 'featured'), w.id);
 
     assertCaseExactFile(path.join(ROOT, 'public'), w.entry);
     const entry = fs.readFileSync(path.join(ROOT, 'public', w.entry), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
@@ -118,7 +116,7 @@ test('hash route parser handles home, valid ids, and rejects malformed routes', 
   assert.deepEqual(utils.parseRouteFromHash(''), { kind: 'home' });
   assert.deepEqual(utils.parseRouteFromHash('#'), { kind: 'home' });
   assert.deepEqual(utils.parseRouteFromHash('#/'), { kind: 'home' });
-  assert.deepEqual(utils.parseRouteFromHash('#/studio'), { kind: 'home', studio: true });
+  assert.deepEqual(utils.parseRouteFromHash('#/studio'), { kind: 'home' });
   assert.deepEqual(utils.parseRouteFromHash('#/studio/unknown'), { kind: 'not-found' });
 
   assert.deepEqual(utils.parseRouteFromHash('#/work/pelican-bicycle'), {
@@ -200,7 +198,6 @@ test('Reviewed benchmark packages keep their licenses, local dependencies, hashe
   const sources = readJSON(path.join(ROOT, 'docs/bench-sources.json'));
   const assets = path.join(ROOT, 'public');
   for (const work of works) {
-    if (work.studio) assert.equal(sources[work.id]?.origin, "PlayBench", work.id);
     if (work.authorUrl?.includes('/blob/')) assert.ok(sources[work.id], work.id);
     if (sources[work.id]) checkEntry(work, sources[work.id], assets, assets);
   }
@@ -291,6 +288,19 @@ test('Classic ordering applies within categories and keeps all cycling variants 
   for (const key of classics) assert.ok(groups.has(key), key);
   const birds = groups.get('pelican-bicycle');
   assert.ok(!groups.has('pelican-line'));
+  for (const [key, id, category] of [
+    ['pelican-bicycle', 'pelican-seabreeze', 'classics'],
+    ['spinning-heptagon', 'heptagon-codex', 'classics'],
+    ['rubiks-cube-3d', 'cube-lab', '3d'],
+    ['tinyworld', 'tinyworld', '3d'],
+    ['storm-survival', 'storm-survival', '3d'],
+  ]) {
+    const item = groups.get(key)?.find((entry) => entry.id === id);
+    assert.ok(item, id);
+    assert.equal(categoryFor(item), category);
+    assert.ok(!item.variant || item.variant === 'related');
+  }
+  assert.ok(modelCount(groups.get('rubiks-cube-3d')) >= 2);
   assert.ok(modelCount(birds) >= 79);
   assert.ok(birds.some((x) => x.id === 'pelican-hype-opus' && trackName(x, 'zh') === '极简 SVG'));
   assert.ok(birds.some((x) => x.id === 'pelican-svg-claude' && trackName(x, 'zh') === '海边骑行'));
