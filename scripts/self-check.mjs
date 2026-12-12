@@ -213,6 +213,21 @@ test('Topic cards respect prompt order, standalone works and model counts', asyn
   for (const items of groups.values()) assert.equal(new Set(items.map(categoryFor)).size, 1);
 });
 
+test('Every local script referenced by an exhibit is present in the published tree', () => {
+  const { works } = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/works.json'), 'utf8'));
+  const base = path.join(ROOT, fs.existsSync(path.join(ROOT, 'dist/index.html')) ? 'dist' : 'public');
+  for (const work of works) {
+    const html = fs.readFileSync(path.join(base, work.entry), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+    for (const [, src] of html.matchAll(/<script\b[^>]*?\bsrc=["']([^"']+)["']/gi)) {
+      if (/^(?:[\w-]+:|\/\/|#)/.test(src)) continue;
+      const file = path.posix.join(path.posix.dirname(work.entry), src.split(/[?#]/)[0]);
+      assert.match(file, /^(works|vendor)\//, work.id);
+      assert.ok(fs.statSync(path.join(base, file), { throwIfNoEntry: false })?.isFile(),
+        `Missing script for ${work.id}: ${file}`);
+    }
+  }
+});
+
 test('Virtual guitar includes all compiled scripts and editor files locally', () => {
   const dir = path.join(ROOT, 'public/works/virtual-guitar');
   const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');

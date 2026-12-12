@@ -4,7 +4,7 @@
   <script>(function(){function m(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null;},setItem:function(k,v){d[k]=String(v);},removeItem:function(k){delete d[k];},clear:function(){d={};},key:function(i){return Object.keys(d)[i]||null;},get length(){return Object.keys(d).length;}};}try{var x=window.localStorage;x.getItem("_");}catch(e){try{Object.defineProperty(window,"localStorage",{value:m(),configurable:true});}catch(_){}}try{var y=window.sessionStorage;y.getItem("_");}catch(e){try{Object.defineProperty(window,"sessionStorage",{value:m(),configurable:true});}catch(_){}}})();</script>
 	<meta charset="UTF-8">
 	<title>texgen.js editor</title>
-	<script src="../src/TexGen.js"></script>
+	<script src="./build/texgen.min.js"></script>
 	<script src="ext/three.min.js"></script>
 	<script src="ext/ui.js"></script>
     <script src="main.js"></script>

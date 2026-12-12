@@ -1,4 +1,5 @@
 node_modules
 dist
+!public/works/tower-stacker/dist/
 .DS_Store
 *.local
