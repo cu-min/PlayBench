@@ -25,8 +25,8 @@
 ## 主な特徴
 
 - **3 秒ですぐプレイ** — アカウント登録・広告・煩雑なプロンプト表示を排除し、作品そのものに集中できる美術館スタイル。
-- **6 カテゴリ × 全 435 作品** — 定番ベンチマーク、3D ワールド、物理・シェーダー、ミニゲーム、クリエイティブ UI、自由発想を網羅。
-- [2画面比較・出典・クレジット](./docs/benchmarks.md) · [NAGI BENCH](https://bench.nagi.fun/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) · [Rollercoaster Bench](https://github.com/gvastethecreator/rollercoaster-bench) · [NeuroStack](https://github.com/neurostack-lab/llm-hype-tests) · [Weather Card Benchmark](https://github.com/2nd1st/weather-card-benchmark) · [Open-Meteo](https://open-meteo.com/)
+- **6 カテゴリ × 全 445 作品** — 定番ベンチマーク、3D ワールド、物理・シェーダー、ミニゲーム、クリエイティブ UI、自由発想を網羅。
+- [2画面比較・出典・クレジット](./docs/benchmarks.md) · [LLM Test Bench](https://github.com/Techdread/llm-test-bench) · [NAGI BENCH](https://bench.nagi.fun/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) · [Rollercoaster Bench](https://github.com/gvastethecreator/rollercoaster-bench) · [NeuroStack](https://github.com/neurostack-lab/llm-hype-tests) · [Weather Card Benchmark](https://github.com/2nd1st/weather-card-benchmark) · [Open-Meteo](https://open-meteo.com/)
 - **モデル別フィルタ＆同一お題比較** — AI モデルごとに絞り込み可能（オープンソース人間作品はモデルバッジを自動非表示）。同一トピックの別モデル作品もワンクリックで切替。
 - **厳格なサンドボックス＆静的ホスティング** — `sandbox="allow-scripts allow-pointer-lock"` で安全に隔離。バックエンド不要で GitHub Pages / Cloudflare Pages / Vercel / Nginx へそのまま配置可能。
 

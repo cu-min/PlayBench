@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src data:; worker-src blob:; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;background:radial-gradient(circle,#162237,#090f1f 63%,#060a12);font:14px system-ui;color:#faf4ed;overflow:hidden}
+canvas{display:block;width:100vw;height:100dvh}header,footer{position:fixed;left:5vw;right:5vw;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{top:4vh}footer{bottom:4vh}b{font-size:clamp(18px,3vw,26px)}small{font:12px monospace;color:#ffaf7f;display:block;letter-spacing:2px;margin-bottom:4px}output{text-align:right;color:#ffca9f}
+input{flex:1;min-width:40px;accent-color:#ff9558}button{border-radius:15px;background:#16283c;color:white;border:1px solid #496079;padding:7px 14px;cursor:pointer}
+</style></head><body>
+<canvas></canvas><header><div><small>MARS · RETURN</small><b>地球 ⇄ 火星</b></div><output></output></header>
+<footer><button>暂停</button><input aria-label="任务时间" type="range" value="56" min="0" step="0.1"><button>重飞</button></footer>
+<script>
+const canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),line=document.querySelector('input'),[pause,restart]=document.querySelectorAll('button');
+const TAU=2*Math.PI,R=1.524,A=(1+R)/2,e=(R-1)/(R+1),earth=TAU/365.25,mars=earth/R**1.5,leg=Math.PI*A**1.5/earth;
+const wait=(2*TAU-2*leg*earth)/(earth-mars),depart=leg+wait,total=depart+leg,angle=1.23;
+const marsPhase=angle+Math.PI-leg*mars;
+line.max=total;
+let day=55,playing=true,last=performance.now(),w,h,scale;
+const polar=(r,u)=>[r*Math.cos(u),r*Math.sin(u)];
+function trajectory(d,inward){
+ const M=Math.PI*(d/leg+(inward?1:0));let E=M;
+ for(let i=0;i<6;i++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+ const f=inward?marsPhase+depart*mars-Math.PI:angle,x=A*(Math.cos(E)-e),y=A*Math.sqrt(1-e*e)*Math.sin(E);
+ return [x*Math.cos(f)-y*Math.sin(f),x*Math.sin(f)+y*Math.cos(f)]
+}
+function project([x,y]){return [w/2+scale*(x-y*.14),h*.517-scale*y*.715]}
+function size(){const d=Math.min(2,devicePixelRatio);w=canvas.clientWidth;h=canvas.clientHeight;scale=Math.min(w*.252,h*.297);canvas.width=w*d;canvas.height=h*d;c.setTransform(d,0,0,d,0,0)}
+function curve(fn,color,width=1,dash=[]){c.lineWidth=width;c.strokeStyle=color;c.setLineDash(dash);c.beginPath();for(let i=0;i<=240;i++){let p=project(fn(i/240));if(!i)c.moveTo(...p);else c.lineTo(...p)}c.stroke();c.setLineDash([])}
+function planet(pos,r,col,label,dx=1){
+ const [x,y]=project(pos);c.fillStyle=col;c.shadowColor=col;c.shadowBlur=16;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.shadowBlur=0;
+ c.fillStyle='#fff5e7';c.font='bold 12px system-ui';c.textAlign=dx===1?'left':'right';c.fillText(label,x+dx*(r+6),y+4);
+}
+function frame(now){
+ if(playing){day+=Math.min(65,now-last)*.032;if(day>=total){day=total;playing=false;pause.textContent='重放'}}last=now;
+ c.clearRect(0,0,w,h);line.value=day;
+ for(let i=1;i<310;i++){c.fillStyle='rgba(200,224,255,'+(.12+i%11*.048)+')';c.fillRect(w*(i*.939345%1),h*(i*i*.55663%1),1.2,1.2)}
+ curve(z=>polar(1,z*TAU),'#408bbb');curve(z=>polar(R,z*TAU),'#91594b');
+ for(const inbound of [false,true])curve(z=>trajectory(leg*z,inbound),'#a1a7bd85',1,[4,5]);
+ const d=day<depart?Math.min(day,leg):day-depart;
+ curve(z=>trajectory(d*z,day>=depart),'#ffeaac',2.3);
+ let r=Math.max(9,scale*.07);planet([0,0],r,'#ffb44b','');
+ const home=polar(1,earth*day+angle),dest=polar(R,mars*day+marsPhase);
+ planet(home,r*.65,'#46beff','地球',home[0]<0?1:-1);planet(dest,r*.55,'#f97644','火星',dest[0]<0?1:-1);
+ const pos=day>leg&&day<depart?dest:trajectory(d,day>=depart);const [x,y]=project(pos);
+ c.strokeStyle='#fff';c.beginPath();c.arc(x,y,10,0,TAU);c.stroke();planet(pos,3,'#fff','');
+ document.querySelector('output').innerHTML='第 '+Math.floor(day)+' 天<br>'+(day<leg?'前往火星':day<depart?'等待返航窗口':day<total?'返回地球':'已返航');
+ requestAnimationFrame(frame)
+}
+pause.onclick=()=>{if(day>=total)day=0;playing=!playing;pause.textContent=playing?'暂停':'继续'};
+line.oninput=()=>{day=+line.value;playing=false;pause.textContent='继续'};restart.onclick=()=>{day=0;playing=true;pause.textContent='暂停'};
+addEventListener('resize',size);size();requestAnimationFrame(frame)
+</script></body></html>

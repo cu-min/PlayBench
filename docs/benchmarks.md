@@ -1,6 +1,14 @@
 # PlayBench 题库与来源
 
-这版将 435 件作品归为 76 张卡片，覆盖 6 个分类。其中 13 组含多个模型，另有一组生命游戏可对比模型和开源实现。旧作品的链接和 48 件无模型标注的开源作品保留。数字按 2026-12-12 的本地收录清单统计。
+2026-12-12 的本地版本共 445 件作品、83 张卡片、6 个分类、12 组多模型对比，覆盖 99 个模型标签。鹈鹕骑车合并后题组数减少，原有作品链接保留。另有一组生命游戏可对比模型与开源实现，一组双摆可切换两种实现。
+
+## 热门顺序与分享
+
+首页和各分类共用 [推荐顺序](../src/curation.ts)。经典题参考 [Simon Willison 的骑车鹈鹕](https://simonwillison.net/tags/pelican-riding-a-bicycle/)、[AI Test Museum](https://aitestmuseum.com/)、[KCORES LLM Arena](https://github.com/KCORES/kcores-llm-arena) 及已收录题库。先排跨来源反复出现的题，再结合可比较版本的丰富程度和玩法选取代表题。角标仅表示当前类别的推荐顺序。没有可比的全网点击数。各题目的模型顺序便于跨厂商切换，不能当作分数。
+
+鹈鹕骑车合并了 87 件作品、82 个去重模型标签，细分海边骑行、极简 SVG、另一批极简测试、动态版、相近实现。旧 ID 保留。本站另制作了四维超立方体弹球、体素樱花塔、地火往返。地火往返使用共面圆轨道与简化转移轨道，天体大小和屏幕投影仅作示意。
+
+作品卡片分享默认作品，舞台分享当前选中的一个或两个版本。`#/work/<id>?vs=<id>` 保留主副顺序，第二个 ID 必须属于同组。链接沿用当前站点根路径，移除原始查询参数。分享不保存运行进度或随机种子，预览链接仅本机可用。
 
 ## 比较口径
 
@@ -8,7 +16,7 @@
 - 过山车三种题面各 33 份。烟花有 18、17、16 份，蚁群有 17、17、16 份。天气卡片两种题面分别有 11 和 10 份。旋转七边形有三份原题和一份本站变体。更多七边形结果只链接至 [OneShotLM](https://oneshotlm.com/compare/bouncing-balls-heptagon/)，未计入本地数量。
 - 名称按上游请求模型或展示名归一化。Codex 指本站这次制作使用的工具。上游的实际模型字段、工具和思考档位在可用时写入 [来源记录](bench-sources.json)。部分运行没有返回实际型号，如工具报告与请求名有差异，应查运行回执。不能据此推断严格的能力排名。
 - 每次默认只运行当前作品。选择双屏会重新加载两个独立沙盒。不同页面的初始化时间、随机种子、WebGL 表现可能不同。手机为上下排布。
-- `src/data/popularity.json` 默认无样本，热门沿用策展顺序。可将仅来自本站、限定时间范围的 Caddy JSON 日志通过标准输入送给 `npm run popularity`。只统计符合条件的 iframe 打开次数，排除已知探测工具、爬虫及封面请求。重复加载和双屏会分别计数。加 `-- --apply` 才会更新本地的日期与作品 ID 汇总，空结果不会覆盖旧快照。首页按题组累加，平局按推荐顺序。禁止把原始日志放进仓库。
+- `src/data/popularity.json` 默认无样本，热门沿用策展顺序。可将仅来自本站、限定时间范围的 Caddy JSON 日志通过标准输入送给 `npm run popularity`。只统计符合条件的 iframe 打开次数，排除已知探测工具、爬虫及封面请求。重复加载和双屏会分别计数。加 `-- --apply` 才会更新本地的日期与作品 ID 汇总，空结果不会覆盖旧快照。导入有效数据后额外提供“本站热度”，按题组累加，平局按推荐顺序。禁止把原始日志放进仓库。
 
 ## 来源与改动 / Credits and modifications
 
@@ -19,9 +27,15 @@
 - New packages include screenshots and a restrictive content security policy. External fonts are removed where necessary. Source links point to the exact revision. Original licenses remain alongside the works.
 - The existing [Guitar](https://github.com/1j01/guitar) exhibit now includes six outputs compiled with CoffeeScript 2.7.0, the local [Ace 1.2.3](https://github.com/ajaxorg/ace/tree/v1.2.3) editor and its license. The bundled tabs and impulse allow playback without granting same-origin access.
 
+- [LLM Test Bench](https://github.com/Techdread/llm-test-bench/tree/5546dc4a44ac254382cc926828866ef456c20db0/_showcase) · MIT, © 2026 LLM Test Bench contributors. Seven showcase entries were bundled with local Three.js libraries or an SVG wrapper. The cycling animation names a harness only, so no exact model is attributed. The entries include source references, licenses and fresh covers.
+
+## 本机验证
+
+构建后运行 `npm run check` 和 `npm run check:load`。后者在 127.0.0.1 单独启动 Vite 预览服务，依次发起 10、50、100 路并发，每路顺序读取首页、资源包、封面及作品。检查状态码及字节数，测试完成后关闭专用服务。该测试不包含公网网络传输、CDN 缓存或用户设备上的 WebGL 渲染。
+
 ## 手动增量更新
 
-1. 使用 Node.js 24 和 curl，在项目根目录执行 `npm run sources:check`。脚本比较 [已复核版本](bench-revisions.json) 与四个公开仓库的当前目录，列出新增或修改的候选路径。`npm run sources:check -- --json` 输出逐仓库 JSON。网络失败、限流或目录被截断都会返回非零状态。检查没有定时器，不会抓取可执行内容或自动发布。
+1. 使用 Node.js 24 和 curl，在项目根目录执行 `npm run sources:check`。脚本比较 [已复核版本](bench-revisions.json) 与五个公开仓库的当前目录，列出新增或修改的候选路径。`npm run sources:check -- --json` 输出逐仓库 JSON。网络失败、限流或目录被截断都会返回非零状态。检查没有定时器，不会抓取可执行内容或自动发布。
 2. 核对候选的许可证、来源、模型、题面、依赖和运行回执。保留一个模型在同一题面的一次代表作。新题组在 `src/topics.ts` 增加双语名称和分类。新提示词单列 `variant`，补充双语名称。无法确认再分发权时只保留外部链接。
 3. 在仓库外准备批次目录。`catalog.json` 为 [works.json](../src/data/works.json) 中新增作品对象的数组，`bench-sources.json` 为按 ID 索引的对应记录，`works/<id>/` 内含 index.html、cover.jpg、LICENSE 或 LICENSE-DATA，按需附 scene.svg、DATA.txt。封面用 16:9 浏览器实拍。入口和 SVG 的 SHA-256 以 UTF-8、LF 换行计算，sourceHash 取上游源文件，questionHash 取题面或上游回执，caseHash 记录 NAGI 双语题面。共享依赖必须先单独复核、保留许可证并放进 `public/vendor/three/`。
 4. 在隔离浏览器里用与站内相同的 iframe 权限逐件加载，检查异常、空白、外部依赖与实际交互。用 `npm run sources:import -- <批次目录>` 预检。通过后加 `--apply` 只写入本地新目录和清单。导入器拒绝覆盖已有 ID。它不会替代代码审查。

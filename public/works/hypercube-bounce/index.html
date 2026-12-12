@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src data:; worker-src blob:; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e7f7fc;background:radial-gradient(ellipse at 50% 60%,#132e47,#071320 58%,#050b13);font:14px system-ui;overflow:hidden}
+canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}
+header,footer{position:absolute;display:flex;align-items:center;justify-content:space-between;left:4vw;right:4vw;gap:10px}
+header{top:5vh;pointer-events:none}footer{bottom:4vh;justify-content:center}
+small{display:block;font:11px monospace;letter-spacing:2px;color:#51ddd7;margin-bottom:4px}b{font-size:clamp(16px,3vw,26px)}output{color:#fcb57c;font:15px monospace}
+button{background:#102a3ee0;border:1px solid #375974;padding:8px 14px;border-radius:30px;color:inherit;cursor:pointer}button:hover{background:#335670}
+</style></head><body>
+<canvas></canvas><header><div><small>4D · TESSERACT</small><b>超立方体弹球</b></div><output></output></header>
+<footer><button id="stop">暂停</button><button id="speed">1× 速度</button><button id="replay">重置</button></footer>
+<script>
+const el=document.querySelector('canvas'),ctx=el.getContext('2d'),$=x=>document.getElementById(x);
+let W,H,S,a=0,b=0,t=0,last=0,paused=false,speed=1,p,v,collisions,tail;
+function reset(){p=[0,0,0,0];v=[.75,1.04,-.57,.44];t=0;a=b=0;tail=[];collisions=0}
+function fit(){const d=Math.min(devicePixelRatio,2);W=el.clientWidth;H=el.clientHeight;S=Math.min(W,H*.82)*.235;el.width=W*d;el.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+function turn(q,i,j,x){const c=Math.cos(x),s=Math.sin(x),y=q[i]*c-q[j]*s;q[j]=q[i]*s+q[j]*c;q[i]=y}
+function project(u){
+ let q=u.slice();turn(q,0,3,t*.38+.37);turn(q,2,3,t*.22-.17);turn(q,0,2,.5+a+t*.12);turn(q,1,2,.39+b);
+ const k=3.8/(3.8-q[3]),r=5.5/(5.5-q[2]*k);
+ return [W/2+q[0]*S*k*r,H*.504+q[1]*S*k*r,k*r]
+}
+const verts=Array.from({length:16},(_,i)=>Array.from({length:4},(_,n)=>i>>n&1?1:-1));
+const edges=verts.flatMap((_,i)=>[1,2,4,8].filter(m=>!(m&i)).map(m=>[i,i|m,m]));
+function draw(now){
+ const dt=paused?0:Math.min((now-last)/1000,.05)*speed;last=now;t+=dt;
+ if(dt){for(let i=0;i<4;i++){p[i]+=v[i]*dt;if(Math.abs(p[i])>.91){p[i]=Math.sign(p[i])*(1.82-Math.abs(p[i]));v[i]*=-1;collisions++}}
+ tail.push(p.slice());if(tail.length>68)tail.shift()}
+ ctx.clearRect(0,0,W,H);const V=verts.map(project);
+ for(const [i,j,m] of edges){
+ const x=V[i],y=V[j];ctx.lineWidth=Math.max(.75,(x[2]+y[2])*S*.006);
+ ctx.globalAlpha=Math.min(.97,(x[2]+y[2])*.33);ctx.strokeStyle=m===8?'#937cfa':i<8?'#47fcea':'#80adff';ctx.beginPath();ctx.moveTo(x[0],x[1]);ctx.lineTo(y[0],y[1]);ctx.stroke()}
+ for(const [x,y,d]of V){ctx.globalAlpha=.95;ctx.fillStyle='#dbfffc';ctx.beginPath();ctx.arc(x,y,Math.max(1,d*S*.015),0,Math.PI*2);ctx.fill()}
+ tail.forEach((u,i)=>{const [x,y,k]=project(u);ctx.fillStyle='#ff8354';ctx.globalAlpha=.37*i/tail.length;ctx.beginPath();ctx.arc(x,y,.057*S*k*i/tail.length,0,Math.PI*2);ctx.fill()});
+ const [x,y,k]=project(p),r=S*.09*k,g=ctx.createRadialGradient(x-r*.3,y-r*.45,r*.05,x,y,r);g.addColorStop(0,'#fffedc');g.addColorStop(.42,'#ffcb65');g.addColorStop(1,'#ff583b');ctx.globalAlpha=1;ctx.fillStyle=g;ctx.shadowColor='#ff6929';ctx.shadowBlur=22;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+ document.querySelector('output').textContent='碰撞 '+String(collisions).padStart(3,'0');requestAnimationFrame(draw)
+}
+el.onpointerdown=e=>el.setPointerCapture(e.pointerId);el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId)){a+=e.movementX*.012;b+=e.movementY*.012}};
+$('stop').onclick=()=>{$('stop').textContent=(paused=!paused)?'继续':'暂停'};
+$('replay').onclick=reset;$('speed').onclick=()=>{speed=speed===1?2:speed===2?.5:1;$('speed').textContent=speed+'× 速度'};
+reset();fit();addEventListener('resize',fit);requestAnimationFrame(draw);
+</script></body></html>

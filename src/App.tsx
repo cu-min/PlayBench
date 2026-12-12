@@ -20,9 +20,7 @@ const MANIFEST = manifestData as WorksManifest;
 
 export function App() {
   const [theme, setTheme] = useState<ThemeMode>(readStoredTheme);
-  const [route, setRoute] = useState<AppRoute>(() =>
-    parseRouteFromHash(window.location.hash)
-  );
+  const [route, setRoute] = useState<AppRoute>(() => parseRouteFromHash(window.location.hash));
   const [filters, setFilters] = useState(initialFilters);
   const [submitOpen, setSubmitOpen] = useState(false);
 
@@ -96,7 +94,13 @@ export function App() {
   // Previous / Next exhibit IDs for ← → keyboard browsing inside Stage
   const { prevWorkId, nextWorkId } = useMemo(() => {
     if (!activeWork) return { prevWorkId: null, nextWorkId: null };
-    const browseList = sameTopicWorks.length > 1 ? sameTopicWorks : rows.map(r => r.hero);
+    const samePrompt = sameTopicWorks.filter((w) => w.variant === activeWork.variant);
+    const browseList =
+      sameTopicWorks.length > 1
+        ? samePrompt.length > 1
+          ? samePrompt
+          : sameTopicWorks
+        : rows.map((r) => r.hero);
     const idx = browseList.findIndex((w) => w.id === activeWork.id);
     if (idx < 0 || browseList.length < 2) return { prevWorkId: null, nextWorkId: null };
     return {
@@ -111,9 +115,7 @@ export function App() {
       setFilters(initialFilters);
       window.scrollTo({
         top: 0,
-        behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-          ? 'auto'
-          : 'smooth',
+        behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
       });
     }
     if (window.location.hash !== '#/' && window.location.hash !== '') {
@@ -122,21 +124,22 @@ export function App() {
     setRoute({ kind: 'home' });
   };
 
-  const navigateWork = (workId: string) => {
+  const navigateWork = (workId: string, second?: string) => {
     if (route.kind === 'home') {
       savedScrollYRef.current = window.scrollY;
     }
-    const nextHash = buildWorkHash(workId);
+    const nextHash = buildWorkHash(workId, second);
     if (window.location.hash !== nextHash) {
       window.location.hash = nextHash;
     }
-    setRoute({ kind: 'work', id: workId });
+    setRoute(parseRouteFromHash(nextHash));
   };
 
   if (route.kind !== 'home') {
     return (
       <Stage
         work={activeWork}
+        secondId={route.kind === 'work' ? route.second : undefined}
         sameTopicWorks={sameTopicWorks}
         prevWorkId={prevWorkId}
         nextWorkId={nextWorkId}
@@ -154,7 +157,13 @@ export function App() {
         onLogoClick={() => navigateHome(true)}
         onOpenSubmit={() => setSubmitOpen(true)}
       />
-      <Gallery works={sortedWorks} rows={rows} filters={filters} change={setFilters} onOpenWork={navigateWork} />
+      <Gallery
+        works={sortedWorks}
+        rows={rows}
+        filters={filters}
+        change={setFilters}
+        onOpenWork={navigateWork}
+      />
       <SubmitModal open={submitOpen} onClose={() => setSubmitOpen(false)} />
     </div>
   );

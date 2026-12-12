@@ -1,6 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="8" fill="#1d1d1f"/>
-  <rect x="7.5" y="6" width="4.8" height="20" rx="2.4" fill="#ffffff"/>
-  <path d="M14.8 7.2L25.4 13.4C26.4 14 26.4 15.4 25.4 16L14.8 22.2V7.2Z" fill="#ffffff"/>
-  <circle cx="17.6" cy="14.7" r="2.2" fill="#2997ff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <rect width="100" height="100" rx="24" fill="#ff6026"/>
+  <g fill="#100f12">
+    <circle id="bubble" cx="63" cy="12.4" r="7"/>
+    <g id="flask">
+      <path d="M34 23H66C74 23 74 34 66 34H64V39Q64 42 67 47L86 76Q95 93 75 93H25Q5 93 14 76L33 47Q36 42 36 39V34H34C26 34 26 23 34 23Z"/>
+      <g id="eyes">
+        <g fill="#fff3d8">
+          <ellipse cx="39" cy="63.5" rx="12" ry="14" transform="rotate(19 39 63.5)"/>
+          <ellipse cx="62" cy="64" rx="10" ry="12.5" transform="rotate(19 62 64)"/>
+        </g>
+        <g id="pupils">
+          <ellipse cx="46.3" cy="62" rx="5.9" ry="7" transform="rotate(18 46.3 62)"/>
+          <ellipse cx="68" cy="62.5" rx="5.3" ry="6.3" transform="rotate(18 68 62.5)"/>
+        </g>
+      </g>
+      <path d="M45 80Q49 82 54 78Q58 76 56 81C53.5 87 45 86 43.5 82Q42.5 79 45 80Z" fill="#fff3d8"/>
+    </g>
+  </g>
 </svg>

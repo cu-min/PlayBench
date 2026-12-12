@@ -42,12 +42,14 @@ for (const work of additions) {
     names.map((x) => x.name)
   );
   checkEntry(work, receipts[id], batch, assets);
-  let family = models.find((o) => o.vendor === vendor);
-  if (!family) {
-    family = { vendor, models: [] };
-    models.push(family);
+  if (model) {
+    let family = models.find((o) => o.vendor === vendor);
+    if (!family) {
+      family = { vendor, models: [] };
+      models.push(family);
+    }
+    if (!family.models.includes(model)) family.models.push(model);
   }
-  if (!family.models.includes(model)) family.models.push(model);
   sources[id] = receipts[id];
   catalog.works.push(work);
 }

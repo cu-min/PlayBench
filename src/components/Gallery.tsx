@@ -1,10 +1,12 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { ArrowUpRight, ArrowUpDown, ChevronDown, Columns2, Flame, Play, Search, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { CATEGORIES, type CategoryId, type Locale, type WorkItem } from '../types';
 import { buildWorkHash, resolveAssetUrl } from '../utils';
 import { categoryFor, compareEditions, groupWorks, modelCount, topicName, topics } from '../topics';
 import { CategoryIcon } from './CategoryIcon';
+import { ShareButton } from './ShareButton';
+import { priority } from '../curation';
 import popularity from '../data/popularity.json';
 
 const opens: Record<string, number> = popularity.opens;
@@ -14,7 +16,7 @@ export interface Filters {
   category: CategoryId | 'all';
   model: string;
   query: string;
-  sort: 'hot' | 'models' | 'latest';
+  sort: 'hot' | 'models' | 'latest' | 'opens';
   compareOnly: boolean;
 }
 export const initialFilters: Filters = {
@@ -24,9 +26,6 @@ export const initialFilters: Filters = {
   sort: 'hot',
   compareOnly: false,
 };
-const order = Object.keys(topics);
-const rank = (key: string) => (order.includes(key) ? order.indexOf(key) : order.length);
-
 export function galleryRows(works: WorkItem[], filters: Filters) {
   const query = filters.query.trim().toLowerCase();
   return [...groupWorks(works)]
@@ -44,6 +43,10 @@ export function galleryRows(works: WorkItem[], filters: Filters) {
               w.title.en,
               topicName(w, 'zh'),
               topicName(w, 'en'),
+              w.topic === 'pelican-bicycle' ? '骑车 单车 鹈鹕骑自行车 pelican bicycle' : undefined,
+              w.topic?.startsWith('spinning-')
+                ? '物理 重力 碰撞 弹球 旋转 小球 bouncing ball physics'
+                : undefined,
               w.model,
               w.vendor,
               w.author,
@@ -68,9 +71,9 @@ export function galleryRows(works: WorkItem[], filters: Filters) {
     .sort((a, b) => {
       if (filters.sort === 'models' && b.count !== a.count) return b.count - a.count;
       if (filters.sort === 'latest' && b.latest !== a.latest) return b.latest.localeCompare(a.latest);
-      if (filters.sort === 'hot' && b.heat !== a.heat) return b.heat - a.heat;
+      if (filters.sort === 'opens' && b.heat !== a.heat) return b.heat - a.heat;
       return (
-        rank(a.key) - rank(b.key) ||
+        priority(a.key) - priority(b.key) ||
         Number(!!b.hero.featured) - Number(!!a.hero.featured) ||
         b.count - a.count ||
         b.latest.localeCompare(a.latest)
@@ -102,21 +105,54 @@ export function Gallery({ works, rows, filters: f, change, onOpenWork }: Props) 
   ].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
   const featured = works.find((w) => w.featured);
   const pairs = groups.filter((g) => modelCount(g) > 1).length;
+  const gallery = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const images = gallery.current?.querySelectorAll<HTMLImageElement>('img[data-cover]');
+    if (!images?.length) return;
+    const show = (img: HTMLImageElement) => {
+      if (img.dataset.cover) img.src = img.dataset.cover;
+    };
+    if (!('IntersectionObserver' in window)) {
+      images.forEach(show);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries)
+          if (entry.isIntersecting) {
+            show(entry.target as HTMLImageElement);
+            observer.unobserve(entry.target);
+          }
+      },
+      { rootMargin: '110px 0px' }
+    );
+    images.forEach((img) => observer.observe(img));
+    return () => observer.disconnect();
+  }, [rows]);
   const sortLabel = zh ? '排序' : 'Order';
   const modelLabel = t('gallery.modelFilterLabel');
   const title = zh ? '搜索题目、作品或模型' : 'Search topics, exhibits or models';
-  const ranking = ranked
-    ? (zh ? '按题目下所有版本的打开次数汇总' : 'Ranked by total opens across versions') +
-      ' · ' +
-      popularity.asOf
-    : zh
-      ? '暂无访问统计，热门按编辑推荐排序'
-      : 'Popular picks are curated until usage data is available';
+  const ranking =
+    f.sort === 'opens' && ranked
+      ? (zh ? '按题组累计打开次数' : 'Total exhibit opens') + ' · ' + popularity.asOf
+      : zh
+        ? '经典热门按公开评测题单和社区常见程度整理'
+        : 'Classics are curated from public benchmarks and recurring community prompts';
   return (
     <main className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
       <div className="pb-intro">
         <div>
-          <h1>{zh ? '同一道题，换个模型玩。' : 'One challenge, many models.'}</h1>
+          <h1>
+            {zh ? (
+              <>
+                同一道题，<em>换个模型玩。</em>
+              </>
+            ) : (
+              <>
+                One challenge, <em>many models.</em>
+              </>
+            )}
+          </h1>
           <p>
             {zh ? (
               <>
@@ -198,7 +234,8 @@ export function Gallery({ works, rows, filters: f, change, onOpenWork }: Props) 
             value={f.sort}
             onChange={(e) => update({ sort: e.target.value as Filters['sort'] })}
           >
-            <option value="hot">{zh ? '热门推荐' : 'Popular picks'}</option>
+            <option value="hot">{zh ? '经典热门' : 'Classics'}</option>
+            {ranked && <option value="opens">{zh ? '本站热度' : 'Site opens'}</option>}
             <option value="models">{zh ? '模型最多' : 'Most models'}</option>
             <option value="latest">{zh ? '最近上新' : 'Newest'}</option>
           </select>
@@ -207,12 +244,14 @@ export function Gallery({ works, rows, filters: f, change, onOpenWork }: Props) 
       </div>
       {rows.length > 0 ? (
         <section
+          ref={gallery}
           aria-label="Exhibits"
           className="grid grid-cols-1 gap-5 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
         >
           {rows.map(({ key, hero, cat, count, listed, items }, i) => {
             const name = topicName(hero, l);
             const isGroup = items.length > 1;
+            const versions = new Set(items.map((w) => w.variant || 'standard')).size;
             return (
               <article
                 key={key}
@@ -228,7 +267,20 @@ export function Gallery({ works, rows, filters: f, change, onOpenWork }: Props) 
                   }}
                 >
                   <div className="pb-poster">
-                    <img loading="lazy" decoding="async" src={resolveAssetUrl(hero.cover)} alt={name} />
+                    <img
+                      key={hero.cover}
+                      loading={i < 2 ? 'eager' : 'lazy'}
+                      fetchPriority={i < 2 ? 'high' : 'auto'}
+                      decoding="async"
+                      src={i < 2 ? resolveAssetUrl(hero.cover) : undefined}
+                      data-cover={i < 2 ? undefined : resolveAssetUrl(hero.cover)}
+                      alt={name}
+                    />
+                    {f.sort === 'hot' && i < 3 && !f.query && !f.model && (
+                      <b className="pb-rank" aria-label={(zh ? '推荐顺序 ' : 'Recommended ') + (i + 1)}>
+                        {i + 1}
+                      </b>
+                    )}
                     {isGroup && (
                       <span>
                         <Columns2 size={13} />
@@ -237,7 +289,7 @@ export function Gallery({ works, rows, filters: f, change, onOpenWork }: Props) 
                             ? count + ' 个模型'
                             : count + ' models'
                           : zh
-                            ? '同题作品'
+                            ? '作品对照'
                             : 'Compare'}
                       </span>
                     )}
@@ -251,21 +303,38 @@ export function Gallery({ works, rows, filters: f, change, onOpenWork }: Props) 
                     <ArrowUpRight size={16} />
                   </div>
                 </a>
-                <div className="pb-credit">
-                  {isGroup ? (
-                    <span>
-                      {listed.slice(0, 2).join('  ·  ')}
-                      {count > 2 ? '  +' + (count - 2) : ''}
-                    </span>
-                  ) : hero.model ? (
-                    <span>{hero.model}</span>
-                  ) : hero.authorUrl ? (
-                    <a href={hero.authorUrl} rel="noopener noreferrer" target="_blank">
-                      by {hero.author} ↗
-                    </a>
-                  ) : (
-                    <span>{hero.author}</span>
-                  )}
+                <div className="pb-card-footer">
+                  <div className="pb-credit">
+                    {isGroup ? (
+                      <span>
+                        {versions > 1 && !f.model && !f.query ? (
+                          zh ? (
+                            items.length + ' 件作品 · ' + versions + ' 个分组'
+                          ) : (
+                            items.length + ' exhibits · ' + versions + ' groups'
+                          )
+                        ) : (
+                          <>
+                            {listed.length
+                              ? listed.slice(0, 2).join(' · ')
+                              : zh
+                                ? items.length + ' 件作品'
+                                : items.length + ' exhibits'}
+                            {count > 2 ? '  +' + (count - 2) : ''}
+                          </>
+                        )}
+                      </span>
+                    ) : hero.model ? (
+                      <span>{hero.model}</span>
+                    ) : hero.authorUrl ? (
+                      <a href={hero.authorUrl} rel="noopener noreferrer" target="_blank">
+                        by {hero.author} ↗
+                      </a>
+                    ) : (
+                      <span>{hero.author}</span>
+                    )}
+                  </div>
+                  <ShareButton id={hero.id} label={name} compact />
                 </div>
               </article>
             );

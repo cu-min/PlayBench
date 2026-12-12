@@ -22,8 +22,8 @@ export const topics: Record<string, Topic> = {
     pick: 'skeleton-watch-nagi-gpt-6-3-astra',
   },
   'pelican-bicycle': {
-    zh: '鹈鹕海边骑行',
-    en: 'Pelican cycling by the sea',
+    zh: '鹈鹕骑自行车',
+    en: 'Pelican on a bicycle',
     category: 'classics',
     pick: 'pelican-svg-claude',
   },
@@ -45,7 +45,7 @@ export const topics: Record<string, Topic> = {
   'spinning-hexagon': { zh: '旋转六边形弹球', en: 'Spinning hexagon', category: 'classics' },
   'cs-dust2': { zh: 'Dust2 · 5v5', en: 'Dust2 · 5v5', category: 'games' },
   'beihai-meteorite': { zh: '陨石子弹', en: 'Meteorite', category: '3d' },
-  'pelican-line': { zh: '鹈鹕骑车 · 极简 SVG', en: 'Pelican · Simple SVG', category: 'classics' },
+  pendulum: { zh: '混沌双摆', en: 'Double pendulum', category: 'physics' },
   'game-of-life': { zh: '生命游戏', en: 'Game of Life', category: 'classics' },
 };
 
@@ -58,16 +58,31 @@ const tracks: Record<string, [string, string]> = {
   custom: ['本站变体', 'Site variant'],
   related: ['相近作品', 'Related'],
   standard: ['原题', 'Original'],
-  flint: ['另一批次', 'Other batch'],
+  flint: ['极简 · 第二批', 'Minimal II'],
+  minimal: ['极简 SVG', 'Minimal SVG'],
+  animated: ['动画版', 'Animated'],
+  basic: ['双摆', 'Two arms'],
+  rk4: ['多组对照', 'Multiple pendulums'],
 };
 export const trackName = (w: WorkItem, l: Locale) =>
-  tracks[w.variant || 'standard']?.[l === 'zh' ? 0 : 1] || w.variant;
+  w.topic === 'pelican-bicycle' && !w.variant
+    ? l === 'zh'
+      ? '海边骑行'
+      : 'Seaside'
+    : tracks[w.variant || 'standard']?.[l === 'zh' ? 0 : 1] || w.variant;
 export const topicName = (w: WorkItem, l: Locale) => topics[w.topic || '']?.[l] || w.title[l];
 export const categoryFor = (w: WorkItem) => topics[w.topic || '']?.category ?? w.category;
 export const modelCount = (entries: WorkItem[]) =>
   new Set(entries.map((w) => w.model).filter(Boolean)).size;
 export const keyFor = (w: WorkItem) => w.topic || w.id;
-export const labelFor = (w: WorkItem, l: Locale) => w.model || w.author || w.title[l];
+export const labelFor = (w: WorkItem, l: Locale) =>
+  w.model ||
+  (w.id === 'lab-pelican-bike'
+    ? l === 'zh'
+      ? 'Claude Code · 型号未标注'
+      : 'Claude Code · unspecified'
+    : w.author) ||
+  w.title[l];
 export function groupWorks(items: WorkItem[]) {
   const groups = new Map<string, WorkItem[]>();
   for (const w of items) {
@@ -77,11 +92,41 @@ export function groupWorks(items: WorkItem[]) {
   }
   return groups;
 }
+// A short cross-vendor starting set, followed by an alphabetical index.
+const highlights = [
+  'GPT-6.3 Astra',
+  'Claude Opus 5.5',
+  'Gemini 4 Neon',
+  'DeepSeek-V4 Pro',
+  'Qwen4-Max',
+  'Grok 4.7',
+  'Kimi K3',
+  'GLM-5.2',
+  'MiniMax M3',
+];
+function position(list: string[], value: string) {
+  const i = list.indexOf(value);
+  return i < 0 ? list.length : i;
+}
 export function compareEditions(a: WorkItem, b: WorkItem) {
-  const order = ['standard', 'A', 'B', 'C', 'min', 'q', 'custom', 'related', 'flint'];
+  const order = [
+    'standard',
+    'A',
+    'B',
+    'C',
+    'min',
+    'q',
+    'minimal',
+    'flint',
+    'animated',
+    'basic',
+    'rk4',
+    'custom',
+    'related',
+  ];
   return (
-    order.indexOf(a.variant || 'standard') - order.indexOf(b.variant || 'standard') ||
-    Number(b.model === 'GPT-6.3 Astra') - Number(a.model === 'GPT-6.3 Astra') ||
+    position(order, a.variant || 'standard') - position(order, b.variant || 'standard') ||
+    position(highlights, a.model || '') - position(highlights, b.model || '') ||
     (a.model || '~').localeCompare(b.model || '~', 'en', { numeric: true })
   );
 }

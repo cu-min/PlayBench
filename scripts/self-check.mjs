@@ -222,8 +222,10 @@ test('Every local script referenced by an exhibit is present in the published tr
       if (/^(?:[\w-]+:|\/\/|#)/.test(src)) continue;
       const file = path.posix.join(path.posix.dirname(work.entry), src.split(/[?#]/)[0]);
       assert.match(file, /^(works|vendor)\//, work.id);
-      assert.ok(fs.statSync(path.join(base, file), { throwIfNoEntry: false })?.isFile(),
-        `Missing script for ${work.id}: ${file}`);
+      assert.ok(
+        fs.statSync(path.join(base, file), { throwIfNoEntry: false })?.isFile(),
+        `Missing script for ${work.id}: ${file}`
+      );
     }
   }
 });
@@ -235,4 +237,53 @@ test('Virtual guitar includes all compiled scripts and editor files locally', ()
   assert.ok(scripts.includes('built/app.js') && scripts.includes('lib/ace/mode-ocaml.js'));
   for (const src of scripts)
     assertCaseExactFile(path.join(ROOT, 'public'), 'works/virtual-guitar/' + src);
+});
+
+test('Share URLs reopen single works and comparisons on root and nested deployments', async () => {
+  const { shareUrl, parseRouteFromHash } = await import('../src/utils.ts');
+  const a = 'pelican-hype-opus',
+    b = 'pelican-hype-deepseek';
+  for (const base of [
+    'https://example.org/',
+    'https://example.org/playbench/',
+    'https://example.org/PlayBench/',
+  ]) {
+    const pair = shareUrl(base + 'index.html?utm_campaign=preview#/work/stale', a, b);
+    assert.equal(pair, base + '#/work/' + a + '?vs=' + b);
+    assert.deepEqual(parseRouteFromHash(new URL(pair).hash), { kind: 'work', id: a, second: b });
+    assert.equal(shareUrl(pair, a), base + '#/work/' + a);
+    assert.equal(shareUrl(pair, a, a), base + '#/work/' + a);
+  }
+  for (const h of [
+    '#/work/x?vs=',
+    '#/work/x?vs=foo&b=1',
+    '#/work/x?vs=%2f',
+    '#/work/%2Ffoo',
+    '#/work/foo?vs=%E0%A4%A',
+  ]) {
+    assert.equal(parseRouteFromHash(h).kind, 'not-found', h);
+  }
+});
+
+test('Classic ordering applies within categories and keeps all cycling variants in one group', async () => {
+  const { groupWorks, categoryFor, trackName, modelCount } = await import('../src/topics.ts');
+  const { priority, classics } = await import('../src/curation.ts');
+  const works = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/works.json'), 'utf8')).works;
+  const groups = groupWorks(works);
+  assert.equal(new Set(classics).size, classics.length);
+  for (const key of classics) assert.ok(groups.has(key), key);
+  const birds = groups.get('pelican-bicycle');
+  assert.ok(!groups.has('pelican-line'));
+  assert.ok(modelCount(birds) >= 79);
+  assert.ok(birds.some((x) => x.id === 'pelican-hype-opus' && trackName(x, 'zh') === '极简 SVG'));
+  assert.ok(birds.some((x) => x.id === 'pelican-svg-claude' && trackName(x, 'zh') === '海边骑行'));
+  for (const category of VALID_CATEGORIES) {
+    const keys = [...groups].filter(([, group]) => categoryFor(group[0]) === category).map(([id]) => id);
+    assert.ok(
+      keys.some((id) => priority(id) < classics.length),
+      category
+    );
+  }
+  assert.ok(priority('pelican-bicycle') < priority('spinning-hexagon'));
+  assert.ok(priority('spinning-hexagon') < priority('spinning-heptagon'));
 });

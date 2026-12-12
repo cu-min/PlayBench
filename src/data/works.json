@@ -891,7 +891,9 @@
       "authorUrl": "https://github.com/theabbie/DoublePendulum",
       "entry": "works/double-pendulum/index.html",
       "cover": "works/double-pendulum/cover.jpg",
-      "addedAt": "2026-12-06"
+      "addedAt": "2026-12-06",
+      "topic": "pendulum",
+      "variant": "basic"
     },
     {
       "id": "drum-machine-16",
@@ -1213,7 +1215,9 @@
       "authorUrl": "https://github.com/museHD/DoublePendulum",
       "entry": "works/rk4-pendulum/index.html",
       "cover": "works/rk4-pendulum/cover.jpg",
-      "addedAt": "2026-12-06"
+      "addedAt": "2026-12-06",
+      "topic": "pendulum",
+      "variant": "rk4"
     },
     {
       "id": "seno-orbit",
@@ -1439,7 +1443,7 @@
     },
     {
       "id": "pelican-hype-minimax",
-      "topic": "pelican-line",
+      "topic": "pelican-bicycle",
       "category": "classics",
       "vendor": "MiniMax",
       "model": "MiniMax M3.1 Flash",
@@ -1451,7 +1455,8 @@
       "authorUrl": "https://github.com/neurostack-lab/llm-hype-tests/blob/3461406d13c6a15f0ea8dd7519426023a98a075b/pelican/minimax.svg",
       "entry": "works/pelican-hype-minimax/index.html",
       "cover": "works/pelican-hype-minimax/cover.jpg",
-      "addedAt": "2026-12-12"
+      "addedAt": "2026-12-12",
+      "variant": "minimal"
     },
     {
       "id": "heptagon-hype-opus",
@@ -1471,7 +1476,7 @@
     },
     {
       "id": "pelican-hype-opus",
-      "topic": "pelican-line",
+      "topic": "pelican-bicycle",
       "category": "classics",
       "vendor": "Anthropic",
       "model": "Claude Opus 5.5",
@@ -1483,7 +1488,8 @@
       "authorUrl": "https://github.com/neurostack-lab/llm-hype-tests/blob/3461406d13c6a15f0ea8dd7519426023a98a075b/pelican/opus.svg",
       "entry": "works/pelican-hype-opus/index.html",
       "cover": "works/pelican-hype-opus/cover.jpg",
-      "addedAt": "2026-12-12"
+      "addedAt": "2026-12-12",
+      "variant": "minimal"
     },
     {
       "id": "heptagon-hype-deepseek",
@@ -1503,7 +1509,7 @@
     },
     {
       "id": "pelican-hype-deepseek",
-      "topic": "pelican-line",
+      "topic": "pelican-bicycle",
       "category": "classics",
       "vendor": "DeepSeek",
       "model": "DeepSeek V4.1 Flash 1017",
@@ -1515,11 +1521,12 @@
       "authorUrl": "https://github.com/neurostack-lab/llm-hype-tests/blob/3461406d13c6a15f0ea8dd7519426023a98a075b/pelican/deepseek.svg",
       "entry": "works/pelican-hype-deepseek/index.html",
       "cover": "works/pelican-hype-deepseek/cover.jpg",
-      "addedAt": "2026-12-12"
+      "addedAt": "2026-12-12",
+      "variant": "minimal"
     },
     {
       "id": "pelican-hype-flint",
-      "topic": "pelican-line",
+      "topic": "pelican-bicycle",
       "category": "classics",
       "vendor": "Recursive",
       "model": "Flint",
@@ -1536,7 +1543,7 @@
     },
     {
       "id": "pelican-hype-gptoss",
-      "topic": "pelican-line",
+      "topic": "pelican-bicycle",
       "category": "classics",
       "vendor": "OpenAI",
       "model": "GPT-OSS 20B",
@@ -1553,7 +1560,7 @@
     },
     {
       "id": "pelican-hype-laguna",
-      "topic": "pelican-line",
+      "topic": "pelican-bicycle",
       "category": "classics",
       "vendor": "Poolside",
       "model": "Laguna XS 2.1",
@@ -7290,6 +7297,166 @@
       "variant": "q",
       "entry": "works/weather-q-qwen3-8-max-preview/index.html",
       "cover": "works/weather-q-qwen3-8-max-preview/cover.jpg",
+      "addedAt": "2026-12-12"
+    },
+    {
+      "id": "lab-exploding-modular-cube",
+      "topic": "lab-exploding-modular-cube",
+      "category": "3d",
+      "vendor": "Cognition",
+      "model": "SWE-2 Max",
+      "title": {
+        "zh": "爆炸分解魔方",
+        "en": "Exploded cube"
+      },
+      "author": "LLM Test Bench",
+      "authorUrl": "https://github.com/Techdread/llm-test-bench/blob/5546dc4a44ac254382cc926828866ef456c20db0/_showcase/exploding-modular-cube.json",
+      "harness": "Devin CLI / swe-2-max",
+      "entry": "works/lab-exploding-modular-cube/index.html",
+      "cover": "works/lab-exploding-modular-cube/cover.jpg",
+      "addedAt": "2026-12-12"
+    },
+    {
+      "id": "lab-fractal-tunnel",
+      "topic": "lab-fractal-tunnel",
+      "category": "wildcards",
+      "vendor": "OpenAI",
+      "model": "GPT-5.6 Luna",
+      "title": {
+        "zh": "分形隧道穿梭",
+        "en": "Fractal tunnel"
+      },
+      "author": "LLM Test Bench",
+      "authorUrl": "https://github.com/Techdread/llm-test-bench/blob/5546dc4a44ac254382cc926828866ef456c20db0/_showcase/fractal-tunnel.json",
+      "harness": "OpenRouter / OpenAI: GPT-5.6 Luna",
+      "entry": "works/lab-fractal-tunnel/index.html",
+      "cover": "works/lab-fractal-tunnel/cover.jpg",
+      "addedAt": "2026-12-12"
+    },
+    {
+      "id": "lab-lava-planet",
+      "topic": "lab-lava-planet",
+      "category": "3d",
+      "vendor": "Zhipu",
+      "model": "GLM-5.2",
+      "title": {
+        "zh": "熔岩星球",
+        "en": "Lava planet"
+      },
+      "author": "LLM Test Bench",
+      "authorUrl": "https://github.com/Techdread/llm-test-bench/blob/5546dc4a44ac254382cc926828866ef456c20db0/_showcase/lava-planet.json",
+      "harness": "OpenRouter / Z.ai: GLM 5.2",
+      "entry": "works/lab-lava-planet/index.html",
+      "cover": "works/lab-lava-planet/cover.jpg",
+      "addedAt": "2026-12-12"
+    },
+    {
+      "id": "lab-mini-planet",
+      "topic": "lab-mini-planet",
+      "category": "3d",
+      "vendor": "Google",
+      "model": "Gemini 3.7 Flash",
+      "title": {
+        "zh": "微缩星球",
+        "en": "Miniature planet"
+      },
+      "author": "LLM Test Bench",
+      "authorUrl": "https://github.com/Techdread/llm-test-bench/blob/5546dc4a44ac254382cc926828866ef456c20db0/_showcase/mini-planet.json",
+      "harness": "Antigravity CLI / Gemini 3.7 Flash (High)",
+      "entry": "works/lab-mini-planet/index.html",
+      "cover": "works/lab-mini-planet/cover.jpg",
+      "addedAt": "2026-12-12"
+    },
+    {
+      "id": "lab-planet-simulator",
+      "topic": "lab-planet-simulator",
+      "category": "3d",
+      "vendor": "MiniMax",
+      "model": "MiniMax M2.7",
+      "title": {
+        "zh": "行星模拟器",
+        "en": "Planet simulator"
+      },
+      "author": "LLM Test Bench",
+      "authorUrl": "https://github.com/Techdread/llm-test-bench/blob/5546dc4a44ac254382cc926828866ef456c20db0/_showcase/planet-simulator.json",
+      "harness": "OpenRouter / MiniMax: MiniMax M2.7",
+      "entry": "works/lab-planet-simulator/index.html",
+      "cover": "works/lab-planet-simulator/cover.jpg",
+      "addedAt": "2026-12-12"
+    },
+    {
+      "id": "lab-terrain-painter",
+      "topic": "lab-terrain-painter",
+      "category": "ui",
+      "vendor": "Cognition",
+      "model": "SWE-2 Max",
+      "title": {
+        "zh": "3D 地形画板",
+        "en": "Terrain painter"
+      },
+      "author": "LLM Test Bench",
+      "authorUrl": "https://github.com/Techdread/llm-test-bench/blob/5546dc4a44ac254382cc926828866ef456c20db0/_showcase/terrain-painter.json",
+      "harness": "Devin CLI / swe-2-max",
+      "entry": "works/lab-terrain-painter/index.html",
+      "cover": "works/lab-terrain-painter/cover.jpg",
+      "addedAt": "2026-12-12"
+    },
+    {
+      "id": "lab-pelican-bike",
+      "topic": "pelican-bicycle",
+      "category": "classics",
+      "title": {
+        "zh": "鹈鹕骑车 · 动画",
+        "en": "Cycling pelican · Animated"
+      },
+      "author": "LLM Test Bench",
+      "authorUrl": "https://github.com/Techdread/llm-test-bench/blob/5546dc4a44ac254382cc926828866ef456c20db0/_showcase/pelican-bike.json",
+      "harness": "Claude Code CLI",
+      "variant": "animated",
+      "entry": "works/lab-pelican-bike/index.html",
+      "cover": "works/lab-pelican-bike/cover.jpg",
+      "addedAt": "2026-12-12"
+    },
+    {
+      "id": "hypercube-bounce",
+      "topic": "hypercube-bounce",
+      "category": "physics",
+      "vendor": "OpenAI",
+      "model": "Codex",
+      "title": {
+        "zh": "四维超立方体弹球",
+        "en": "Ball in a rotating tesseract"
+      },
+      "entry": "works/hypercube-bounce/index.html",
+      "cover": "works/hypercube-bounce/cover.jpg",
+      "addedAt": "2026-12-12"
+    },
+    {
+      "id": "mars-transfer",
+      "topic": "mars-transfer",
+      "category": "3d",
+      "vendor": "OpenAI",
+      "model": "Codex",
+      "title": {
+        "zh": "地球火星往返",
+        "en": "Earth to Mars and back"
+      },
+      "entry": "works/mars-transfer/index.html",
+      "cover": "works/mars-transfer/cover.jpg",
+      "addedAt": "2026-12-12"
+    },
+    {
+      "id": "voxel-pagoda",
+      "topic": "voxel-pagoda",
+      "category": "3d",
+      "vendor": "OpenAI",
+      "model": "Codex",
+      "title": {
+        "zh": "体素樱花塔",
+        "en": "Voxel pagoda garden"
+      },
+      "entry": "works/voxel-pagoda/index.html",
+      "cover": "works/voxel-pagoda/cover.jpg",
       "addedAt": "2026-12-12"
     }
   ]

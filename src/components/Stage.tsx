@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { Locale, WorkItem } from '../types';
+import { ShareButton } from './ShareButton';
 import { resolveAssetUrl } from '../utils';
 import { labelFor, topicName, trackName } from '../topics';
 
@@ -19,12 +20,14 @@ interface StageProps {
   prevWorkId: string | null;
   nextWorkId: string | null;
   onBack: () => void;
-  onSwitchWork: (workId: string) => void;
+  secondId?: string;
+  onSwitchWork: (workId: string, second?: string) => void;
 }
 
 export function Stage({
   work,
   sameTopicWorks,
+  secondId,
   prevWorkId,
   nextWorkId,
   onBack,
@@ -39,7 +42,7 @@ export function Stage({
   const [reloadKey, setReloadKey] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [secondId, setSecondId] = useState('');
+  const partner = sameTopicWorks.find((w) => w.id === secondId && w.id !== work?.id)?.id;
   const [fsNotice, setFsNotice] = useState(false);
 
   const canFullscreen = typeof document !== 'undefined' && Boolean(document.fullscreenEnabled);
@@ -81,17 +84,15 @@ export function Stage({
         }
       } else if (e.key === 'ArrowLeft' && prevWorkId) {
         e.preventDefault();
-        if (prevWorkId === secondId) setSecondId(work?.id || '');
-        onSwitchWork(prevWorkId);
+        onSwitchWork(prevWorkId, prevWorkId === partner ? work?.id : partner);
       } else if (e.key === 'ArrowRight' && nextWorkId) {
         e.preventDefault();
-        if (nextWorkId === secondId) setSecondId(work?.id || '');
-        onSwitchWork(nextWorkId);
+        onSwitchWork(nextWorkId, nextWorkId === partner ? work?.id : partner);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onBack, onSwitchWork, prevWorkId, nextWorkId, secondId, work?.id]);
+  }, [onBack, onSwitchWork, prevWorkId, nextWorkId, partner, work?.id]);
 
   useEffect(() => {
     const onFsChange = () => {
@@ -146,6 +147,7 @@ export function Stage({
           className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)] px-4 py-2 text-xs font-medium text-[var(--bg)] cursor-pointer"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
+          <img className="pb-brand-mini hidden sm:inline" src={resolveAssetUrl('favicon.svg')} alt="" />
           {t('stage.back')}
         </button>
       </main>
@@ -160,13 +162,12 @@ export function Stage({
   const second = match?.id === work.id ? undefined : match;
   const switchMain = (id: string) => {
     if (id === work.id) return;
-    if (id === second?.id) setSecondId(work.id);
-    onSwitchWork(id);
+    onSwitchWork(id, id === second?.id ? work.id : second?.id);
   };
   const togglePair = () => {
     const alternate =
       batch.find((w) => w.id !== work.id) || sameTopicWorks.find((w) => w.id !== work.id);
-    setSecondId(second ? '' : alternate?.id || '');
+    onSwitchWork(work.id, second ? undefined : alternate?.id);
     if (!second) {
       setIsLoading(true);
       setReloadKey((v) => v + 1);
@@ -178,7 +179,7 @@ export function Stage({
       <select
         aria-label={isSecond ? (zh ? '右侧模型' : 'Right model') : zh ? '当前模型' : 'Current model'}
         value={current.id}
-        onChange={(e) => (isSecond ? setSecondId(e.target.value) : switchMain(e.target.value))}
+        onChange={(e) => (isSecond ? onSwitchWork(work.id, e.target.value) : switchMain(e.target.value))}
       >
         {editions.map((edition) => {
           const options = sameTopicWorks.filter((w) => (w.variant || 'standard') === edition);
@@ -219,7 +220,6 @@ export function Stage({
       ref={stageRef}
       className="flex h-[100dvh] w-full flex-col overflow-hidden overscroll-none bg-[var(--bg)]"
     >
-      {/* Minimalist stage top control bar */}
       <header className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface)] px-3 sm:h-13 sm:px-5">
         <div className="flex min-w-0 items-center gap-2.5">
           <button
@@ -269,6 +269,7 @@ export function Stage({
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
+          <ShareButton id={work.id} second={second?.id} label={title} />
           {showTopicSwitcher && (
             <button className="pb-dual" aria-pressed={!!second} onClick={togglePair}>
               {second ? <PanelTop size={15} /> : <Columns2 size={15} />}
@@ -311,13 +312,13 @@ export function Stage({
       </header>
 
       {showTopicSwitcher && (
-        <div className="pb-models">
+        <div className="pb-models" data-topic={work.topic}>
           {selector(work)}
           {second ? (
             selector(second, true)
           ) : (
             <>
-              <div className="pb-tracks no-scrollbar">
+              <div className="pb-tracks no-scrollbar" aria-label={zh ? '题面版本' : 'Prompt versions'}>
                 {editions.length > 1 &&
                   editions.map((edition) => {
                     const tracks = sameTopicWorks.filter((w) => (w.variant || 'standard') === edition);
@@ -325,6 +326,10 @@ export function Stage({
                       <button
                         key={edition}
                         aria-pressed={edition === track}
+                        ref={(el) => {
+                          if (el && edition === track)
+                            el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                        }}
                         onClick={() =>
                           switchMain((tracks.find((w) => w.model === work.model) || tracks[0]).id)
                         }
@@ -334,7 +339,13 @@ export function Stage({
                     );
                   })}
               </div>
-              <div className="pb-rail no-scrollbar">
+              <div
+                className="pb-rail no-scrollbar"
+                onWheel={(e) => {
+                  const node = e.currentTarget;
+                  if (!e.deltaX && node.scrollWidth > node.clientWidth) node.scrollLeft += e.deltaY;
+                }}
+              >
                 {batch.map((item) => (
                   <button
                     key={item.id}

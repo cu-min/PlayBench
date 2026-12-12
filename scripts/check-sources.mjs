@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const pins = JSON.parse(readFileSync(new URL('../docs/bench-revisions.json', import.meta.url)));
 const include = {
+  'Techdread/llm-test-bench': /^_showcase\/[^/]+\.json$/,
   'nagi-studio/nagi-bench':
     /^(cases\.json|models\/[^/]+\.json|outputs\/.*\/(?:[^/]+\.svg|[^/]+\.html|dist\/index\.html))$/,
   'neurostack-lab/llm-hype-tests':

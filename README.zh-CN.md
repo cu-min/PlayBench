@@ -25,8 +25,8 @@
 ## 核心特点
 
 - **点开即玩** — 无账号注册、无硬核提示词堆砌、无广告；首页只加载压缩 16:9 封面，进入详情才挂载实时画布，丝滑流畅。
-- **6 大分类 · 435 件可玩展品** — 涵盖经典基准题、3D 场景与交互、物理与动效实验、单页小游戏、创意 UI、自由脑洞。
-- [支持双屏对比。查看题目分组、来源署名与更新办法](./docs/benchmarks.md) · [NAGI BENCH](https://bench.nagi.fun/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) · [Rollercoaster Bench](https://github.com/gvastethecreator/rollercoaster-bench) · [NeuroStack](https://github.com/neurostack-lab/llm-hype-tests) · [Weather Card Benchmark](https://github.com/2nd1st/weather-card-benchmark) · [Open-Meteo](https://open-meteo.com/)
+- **6 大分类 · 445 件可玩展品** — 涵盖经典基准题、3D 场景与交互、物理与动效实验、单页小游戏、创意 UI、自由脑洞。
+- [支持双屏对比。查看题目分组、来源署名与更新办法](./docs/benchmarks.md) · [LLM Test Bench](https://github.com/Techdread/llm-test-bench) · [NAGI BENCH](https://bench.nagi.fun/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) · [Rollercoaster Bench](https://github.com/gvastethecreator/rollercoaster-bench) · [NeuroStack](https://github.com/neurostack-lab/llm-hype-tests) · [Weather Card Benchmark](https://github.com/2nd1st/weather-card-benchmark) · [Open-Meteo](https://open-meteo.com/)
 - **多模型筛选与同题横评** — 按模型快速筛选（未标注模型的开源作品自动隐藏徽章），同考题（`topic`）详情页支持一键切换不同 AI 交卷。
 - **严格沙盒与纯静态零运维** — 展品统一隔离运行于 `sandbox="allow-scripts allow-pointer-lock"`；纯静态产物（`base: './'` + Hash 路由），一套 `dist/` 直接兼容 GitHub Pages、Cloudflare Pages、Vercel 或任意 Nginx 目录。
 - **双语与三态主题** — 内置 `i18next` 中/英切换，支持亮色 / 暗色 / 跟随系统无闪烁切换。

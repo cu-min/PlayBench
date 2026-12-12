@@ -17,7 +17,8 @@ export function checkEntry(w, receipt, assets, shared) {
   assert.match(w.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
   assert.match(w.topic, /^[a-z0-9-]+$/);
   assert.ok(['classics', '3d', 'physics', 'games', 'ui', 'wildcards'].includes(w.category), w.id);
-  for (const s of [w.model, w.vendor, w.title.zh, w.title.en])
+  if (receipt.modelUnspecified) assert.ok(!w.model && !w.vendor && w.harness && w.authorUrl, w.id);
+  for (const s of [w.title.zh, w.title.en, ...(receipt.modelUnspecified ? [] : [w.model, w.vendor])])
     assert.ok(typeof s === 'string' && s.trim(), w.id);
   assert.match(w.addedAt, /^\d{4}-\d{2}-\d{2}$/);
   const dir = path.join(assets, 'works', w.id);
@@ -25,7 +26,7 @@ export function checkEntry(w, receipt, assets, shared) {
   assert.equal(w.entry, `works/${w.id}/index.html`);
   assert.equal(w.cover, `works/${w.id}/cover.jpg`);
   assert.ok(fs.statSync(file('cover.jpg')).size > 100, w.id);
-  if (w.id !== 'heptagon-codex') {
+  if (!['heptagon-codex', 'mars-transfer', 'voxel-pagoda', 'hypercube-bounce'].includes(w.id)) {
     const match = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/blob\/[0-9a-f]{40}\/.+$/.exec(
       w.authorUrl
     );
@@ -76,7 +77,7 @@ export function checkGroups(works, receipts, models) {
     const w = index.get(id);
     assert.ok(w, `Missing work ${id}`);
     assert.ok(
-      models.some((v) => v.vendor === w.vendor && v.models.includes(w.model)),
+      r.modelUnspecified || models.some((v) => v.vendor === w.vendor && v.models.includes(w.model)),
       id
     );
     assert.ok(!seen.has(identity(w)), `Duplicate model in ${edition(w)}`);

@@ -5,43 +5,46 @@ export const LANG_STORAGE_KEY = 'playbench.lang';
 
 export type AppRoute =
   | { kind: 'home' }
-  | { kind: 'work'; id: string }
+  | { kind: 'work'; id: string; second?: string }
   | { kind: 'not-found' };
 
-/**
- * Strictly parse hash routes:
- * - "", "#", "#/" -> home
- * - "#/work/<single-segment>" -> work
- * - everything else (empty id, extra segments, malformed percent-encoding) -> not-found
- */
+/** A share link preserves the entry and optionally the comparison partner. */
 export function parseRouteFromHash(hash: string): AppRoute {
-  if (!hash || hash === '#' || hash === '#/') {
-    return { kind: 'home' };
-  }
-  const match = hash.match(/^#\/work\/([^/?#]+)\/?$/);
-  if (!match) {
-    return { kind: 'not-found' };
-  }
+  if (!hash || hash === '#' || hash === '#/') return { kind: 'home' };
+  const match = hash.match(/^#\/work\/([^/?#]+)\/?(?:\?vs=([^/?#&]+))?$/);
+  if (!match) return { kind: 'not-found' };
   try {
-    const id = decodeURIComponent(match[1]).trim();
-    return id ? { kind: 'work', id } : { kind: 'not-found' };
+    const ids = match
+      .slice(1)
+      .filter(Boolean)
+      .map((x) => decodeURIComponent(x).trim());
+    if (ids.some((x) => !x || /[\\/?#\x00-\x1f]/.test(x))) return { kind: 'not-found' };
+    const [id, second] = ids;
+    return second && second !== id ? { kind: 'work', id, second } : { kind: 'work', id };
   } catch {
     return { kind: 'not-found' };
   }
 }
 
-export function buildWorkHash(workId: string): string {
-  return `#/work/${encodeURIComponent(workId)}`;
+export function buildWorkHash(id: string, second?: string): string {
+  return (
+    '#/work/' +
+    encodeURIComponent(id) +
+    (second && id !== second ? '?vs=' + encodeURIComponent(second) : '')
+  );
+}
+
+export function shareUrl(current: string, id: string, second?: string): string {
+  const url = new URL('./', current);
+  url.hash = buildWorkHash(id, second);
+  return url.href;
 }
 
 /**
  * Resolve a manifest-relative asset path (e.g. `works/pelican-bicycle/index.html`)
  * safely across root domains, GitHub Pages subpaths, and Nginx folders.
  */
-export function resolveAssetUrl(
-  relativePath: string,
-  baseOverride?: string
-): string {
+export function resolveAssetUrl(relativePath: string, baseOverride?: string): string {
   if (/^https?:\/\//i.test(relativePath)) return relativePath;
   const clean = relativePath.replace(/^\/+/, '');
   const base = baseOverride ?? import.meta.env?.BASE_URL ?? './';
@@ -60,8 +63,7 @@ export function readStoredTheme(): ThemeMode {
 
 export function resolveEffectiveTheme(mode: ThemeMode): 'light' | 'dark' {
   const prefersDark =
-    typeof window !== 'undefined' &&
-    window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+    typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches;
   return mode === 'dark' || (mode === 'system' && prefersDark) ? 'dark' : 'light';
 }
 

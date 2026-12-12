@@ -11,31 +11,37 @@ interface HeaderProps {
   onOpenSubmit: () => void;
 }
 
-/** Geometric P-Prism brand mark (Icon 3), auto-adapting to Light & Dark surfaces */
 function BrandMark() {
   return (
-    <span
-      aria-hidden="true"
-      className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-[var(--ink)] text-[var(--bg)] shadow-xs transition-transform duration-200 group-hover:scale-105"
-    >
-      <svg width="18" height="18" viewBox="0 0 32 32" fill="none">
-        <rect x="6.5" y="5" width="5" height="22" rx="2.5" fill="currentColor" />
-        <path
-          d="M14.2 6.4L25.8 13.1C26.9 13.7 26.9 15.3 25.8 15.9L14.2 22.6V6.4Z"
-          fill="currentColor"
-        />
-        <circle cx="17.2" cy="14.5" r="2.3" fill="var(--accent)" />
+    <span className="pb-brand" title="小奔驰 · PlayBench" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+        <rect width="100" height="100" rx="24" fill="#ff6026" />
+        <g fill="#100f12">
+          <circle id="bubble" cx="63" cy="12.4" r="7" />
+          <g id="flask">
+            <path d="M34 23H66C74 23 74 34 66 34H64V39Q64 42 67 47L86 76Q95 93 75 93H25Q5 93 14 76L33 47Q36 42 36 39V34H34C26 34 26 23 34 23Z" />
+            <g id="eyes">
+              <g fill="#fff3d8">
+                <ellipse cx="39" cy="63.5" rx="12" ry="14" transform="rotate(19 39 63.5)" />
+                <ellipse cx="62" cy="64" rx="10" ry="12.5" transform="rotate(19 62 64)" />
+              </g>
+              <g id="pupils">
+                <ellipse cx="46.3" cy="62" rx="5.9" ry="7" transform="rotate(18 46.3 62)" />
+                <ellipse cx="68" cy="62.5" rx="5.3" ry="6.3" transform="rotate(18 68 62.5)" />
+              </g>
+            </g>
+            <path
+              d="M45 80Q49 82 54 78Q58 76 56 81C53.5 87 45 86 43.5 82Q42.5 79 45 80Z"
+              fill="#fff3d8"
+            />
+          </g>
+        </g>
       </svg>
     </span>
   );
 }
 
-export function Header({
-  theme,
-  onThemeChange,
-  onLogoClick,
-  onOpenSubmit,
-}: HeaderProps) {
+export function Header({ theme, onThemeChange, onLogoClick, onOpenSubmit }: HeaderProps) {
   const { t, i18n } = useTranslation();
   const locale: Locale = i18n.language.startsWith('zh') ? 'zh' : 'en';
   const nextLocale: Locale = locale === 'zh' ? 'en' : 'zh';
@@ -54,7 +60,7 @@ export function Header({
           className="group flex items-center gap-2.5 rounded-lg text-[var(--ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
           <BrandMark />
-          <span className="text-[15px] font-semibold tracking-[-0.02em]">PlayBench</span>
+          <span className="text-[17px] font-bold tracking-[-0.02em]">PlayBench</span>
         </a>
 
         <div className="flex shrink-0 items-center gap-2">

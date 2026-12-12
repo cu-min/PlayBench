@@ -2781,5 +2781,68 @@
     "sourceHash": "d3db23a909fe2d00e0b534ef323217fa10bf08b05bc5a4106e2859f643f4efa5",
     "license": "LICENSE",
     "entrySha256": "75f9f57ed4a80d7b8f1f05e832950796af5377e17de8b2ca1fb8ec2a2013cfa4"
+  },
+  "lab-exploding-modular-cube": {
+    "sourceHash": "68db55f7da5c7dc22e32c5bb7a574f15db8457bd59cd78a8002f77c592703705",
+    "questionHash": "a1ee6c8f5f7afb9cb3335946304cce31f7db6ab623ad9beb3cfa89fffd70ffee",
+    "license": "LICENSE",
+    "harness": "Devin CLI / swe-2-max",
+    "entrySha256": "1e993f95782c8764e5fe6f84382dfcdcffef41a36f1136aedfc2905cfd927b25"
+  },
+  "lab-fractal-tunnel": {
+    "sourceHash": "354cd04f09bd4d120b9957f5b7e4634a4d216f6f2d1791afe503bfd62fd9bda1",
+    "questionHash": "2790bf8eb89512e392e74112c79d8f307c79f33d99f805b2184f320e26c4d731",
+    "license": "LICENSE",
+    "harness": "OpenRouter / OpenAI: GPT-5.6 Luna",
+    "entrySha256": "fe2b8ca174a7b7d27ab207812557df5d1f40b369f67b2cb07e08cc1d7f37f26c"
+  },
+  "lab-lava-planet": {
+    "sourceHash": "a8e6e154843ff2a1b76eedeb161b09b77bcf55a4aa068616bf5f575c57339dfa",
+    "questionHash": "1b8d91c6194f438dec9f0648e4c11c70383be5a6bb5149b6254f6daa57667b34",
+    "license": "LICENSE",
+    "harness": "OpenRouter / Z.ai: GLM 5.2",
+    "entrySha256": "98fcf9689432d4ad3d15506537ebbf4feeefee624e6c9ce215e4cf7880fc3765"
+  },
+  "lab-mini-planet": {
+    "sourceHash": "9cf907bec06382086c3a5456885fb28813ab71fca3f61f9084d60e376bedaf95",
+    "questionHash": "5836f22d8163ff93209b4cf8da0ce189f961cd21e5ccb4f5fbd1d01dfb324c6d",
+    "license": "LICENSE",
+    "harness": "Antigravity CLI / Gemini 3.7 Flash (High)",
+    "entrySha256": "f6f5373d095d30ad5d6ff19f370272cb88369d68643358262c3fab3524d41c55"
+  },
+  "lab-planet-simulator": {
+    "sourceHash": "d066edd1cd895685b0a6d75c97c9183fa84fc687254475b7a58ae349a91762ac",
+    "questionHash": "b79fdf5c12981c5db10e7d26257dcfcc09c792b4f6e44b467b75c4214c8a9201",
+    "license": "LICENSE",
+    "harness": "OpenRouter / MiniMax: MiniMax M2.7",
+    "entrySha256": "f8bbc6f111ec12d359be94cf3a6c32106a564941f14e642dec0068ca6ad948e0"
+  },
+  "lab-terrain-painter": {
+    "sourceHash": "bd8084f069af88dcb56c0ec5df76d7a8fa9310416f200276f2c4a7de7b5f96a3",
+    "questionHash": "23b31c8dd52ca86fc7940ef51afd90b9ea3a13673465df9dd0d6dc6ce1484b67",
+    "license": "LICENSE",
+    "harness": "Devin CLI / swe-2-max",
+    "entrySha256": "856747454f8e15fe306faadb972b3e94f59d876323d12471c3c559c53a9a006b"
+  },
+  "lab-pelican-bike": {
+    "sourceHash": "f33f405b722ad9fee908a703ec7f91ba7e27403107ecc176a444003987edd25e",
+    "questionHash": "d5d5bcf8b11b9cdb14a9a1bea3048657001b65e1f475cb07732f02fbd5c09f3b",
+    "license": "LICENSE",
+    "harness": "Claude Code CLI",
+    "svgSha256": "248c4b765e4099a63b5cf49528ef6bf00c8412f617ed2dabf0ab44a571fa0f2e",
+    "entrySha256": "df24a0efe1576e3a09dcb25aa325f82522552b8ef2fa026bfcd01340e1956cd8",
+    "modelUnspecified": true
+  },
+  "hypercube-bounce": {
+    "origin": "PlayBench",
+    "entrySha256": "584c2ac4aa21198f4357f857298b533d4ebaccc025f708be2b4a0bebd74375d0"
+  },
+  "mars-transfer": {
+    "origin": "PlayBench",
+    "entrySha256": "f24295fd5fd54ce22de3c272dc7206e95a06fffa094c52892385726d2a396ec7"
+  },
+  "voxel-pagoda": {
+    "origin": "PlayBench",
+    "entrySha256": "371549c6cca85f66e94b50de62f082c2e3069beddbf1de6b9c9fe4482df5b650"
   }
 }

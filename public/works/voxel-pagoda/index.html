@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src data:; worker-src blob:; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0;overflow:hidden;background:#efc0b5;color:#332141;font:14px system-ui}canvas{display:block;touch-action:none;cursor:grab}main{position:fixed;top:5%;left:5%;pointer-events:none}small{letter-spacing:3px;font:12px monospace}h1{font-weight:750;margin:2px 0;font-size:clamp(19px,3vw,32px)}footer{position:absolute;bottom:5%;right:5%}button{color:#fff;background:#302240df;cursor:pointer;border:none;border-radius:18px;padding:9px 15px}</style>
+<script src="../../vendor/three/0.128.0/0.128.0.js"></script></head><body><main><small>花見 · VOXELS</small><h1>樱花塔</h1>拖动旋转视角</main>
+<footer><button id="spin">停止旋转</button> <button id="time">看夜景</button></footer>
+<script>
+const T=THREE,scene=new T.Scene(),cam=new T.OrthographicCamera(-20,20,20,-20,.1,240);
+const gpu=new T.WebGLRenderer({antialias:true});document.body.append(gpu.domElement);
+const cube=new T.BoxGeometry(),mat=new T.MeshStandardMaterial({roughness:.84}),blocks=new T.InstancedMesh(cube,mat,12000),matrix=new T.Matrix4();
+let seed=425,random=()=>((seed=seed*16807%2147483647)/2147483647),n=0;
+function box(x,y,z,s,h,d,col){matrix.makeScale(s,h,d);matrix.setPosition(x,y,z);blocks.setMatrixAt(n,matrix);blocks.setColorAt(n++,new T.Color(col))}
+const pick=arr=>arr[Math.floor(random()*arr.length)];
+for(let i=0;i<5;i++)box(0,-1-i*1.3,0,33-i*3,1.4,33-i*3,['#3c929c','#367184','#344561','#41354d','#574457'][i]);
+for(let x=-15;x<=15;x++)for(let z=-15;z<=15;z++){
+ if(x*x+z*z<200+random()*27&&(Math.abs(z)<7||x<6)){
+ box(x,.01,z,1,.95,1,pick(['#89a857','#7eab60','#759d5e','#749961']));
+ if(Math.abs(x)<2&&z>4)box(x,.53,z,.95,.17,.93,pick(['#e8bb95','#ebcfae']));
+ }else if(random()<.28)box(x,-.28,z,.86,.09,.48,'#83d5cd')
+}
+const wood='#982e30',gold='#f2ae42',ink='#2e304f';
+box(0,.96,0,13,1.1,12,'#574459');box(0,1.57,0,12,.3,11,'#ecc590');
+for(let k=0;k<4;k++){
+ const s=10-k*1.5,y=1.7+k*5.25;
+ box(0,y+1.67,0,s,3.5,s,'#c73a2d');
+ for(let side of [-1,1]){
+ for(let j=-2;j<=2;j++){
+ const u=j*s/5;box(u,y+1.8,side*s*.5,s*.13,1.7,.3,'#ffbe5a');box(side*s*.5,y+1.8,u,.3,1.7,s*.13,'#ffbe5a');
+ }
+ for(let i of [-1,1])box(s*.5*i,y+1.75,side*s/2,.5,3.6,.5,wood);
+ }
+ box(0,y+.07,0,s+1.8,.37,s+1.8,wood);box(0,y+3.27,0,s+3,.35,s+3,gold);
+ for(let i=0;i<5;i++)box(0,y+3.65+i*.37,0,s+4-i*1.75,.48,s+4-i*1.75,i%2?ink:'#383e64');
+ for(let i of [-1,1])for(let j of [-1,1]){
+ box(i*(s/2+1.8),y+4.06,j*(s/2+1.8),1.1,.7,1.1,ink);box(i*(s/2+1.9),y+4.6,j*(s/2+1.9),.5,.6,.5,gold)}
+}
+box(0,24,0,.46,5,.46,gold);for(let i=0;i<5;i++)box(0,22.8+i*.68,0,2-i*.3,.36,2-i*.3,gold);
+for(const [x,z] of [[-10,-6],[-11,1],[-9,8],[9,-6],[11,3],[6,11],[-5,-11]]){
+ const h=4+random()*3;box(x,h*.5,z,.95,h,.9,'#593142');
+ for(let i=0;i<88;i++){let a=random()*6.283,r=Math.sqrt(random())*3.6;
+ box(x+Math.round(Math.cos(a)*r),h+Math.floor(random()*2.8-r*.58),z+Math.round(Math.sin(a)*r),1.6,1.45,1.6,pick(['#fc8eb6','#fb659a','#ffd6d8','#ffafca']))}
+}
+for(let j=0;j<5;j++)box(0,.4+j*.19,9-j*.7,4,.5,1,'#c88b76');
+for(let z of [8,12,16])for(let x of [-2.4,2.4]){box(x,1.2,z,.32,2.4,.32,wood);box(x,2.52,z,.87,.84,.87,'#ffd55d');box(x,3,z,1.2,.3,1.2,ink)}
+blocks.count=n;scene.add(blocks);const amb=new T.HemisphereLight(0xfffafa,0xc994b2,1.08),sun=new T.DirectionalLight(0xffefd0,1.16);sun.position.set(-20,42,18);scene.add(amb,sun);
+let angle=.58,pitch=.38,spin=true,dark=false;
+function fit(){let aspect=innerWidth/innerHeight,scale=Math.max(21.5,25/aspect);cam.left=-scale*aspect;cam.right=scale*aspect;cam.top=scale;cam.bottom=-scale;cam.updateProjectionMatrix();gpu.setPixelRatio(Math.min(2,devicePixelRatio));gpu.setSize(innerWidth,innerHeight)}
+const canvas=gpu.domElement;canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId);canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){angle-=e.movementX*.012;pitch=Math.min(1.24,Math.max(.06,pitch+e.movementY*.008))}};
+document.querySelector('#spin').onclick=e=>{spin=!spin;e.target.textContent=spin?'停止旋转':'自动旋转'};
+function mode(){gpu.setClearColor(dark?0x201d41:0xffd8ca);amb.intensity=dark?.5:1.08;sun.intensity=dark?.52:1.16;sun.color.setHex(dark?0x9eaaff:0xffefd0);document.body.style.color=dark?'#fce1c5':'#332141'}
+document.querySelector('#time').onclick=e=>{dark=!dark;e.target.textContent=dark?'看白天':'看夜景';mode()};
+let last=0;function draw(t){if(spin)angle+=Math.min(t-last,55)*.000115;last=t;cam.position.set(Math.sin(angle)*70,9+70*Math.tan(pitch),Math.cos(angle)*70);cam.lookAt(0,9,0);gpu.render(scene,cam);requestAnimationFrame(draw)}
+addEventListener('resize',fit);fit();mode();requestAnimationFrame(draw);
+</script></body></html>

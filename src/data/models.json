@@ -235,5 +235,11 @@
     "models": [
       "Composer 2.5"
     ]
+  },
+  {
+    "vendor": "Cognition",
+    "models": [
+      "SWE-2 Max"
+    ]
   }
 ]
