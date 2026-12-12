@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "check": "tsc --noEmit && node --test scripts/self-check.mjs"
+    "check": "tsc --noEmit && node --test scripts/self-check.mjs",
+    "sources:check": "node scripts/check-sources.mjs",
+    "sources:import": "node scripts/import-batch.mjs",
+    "popularity": "node scripts/popularity.mjs"
   },
   "dependencies": {
     "i18next": "^25.3.0",

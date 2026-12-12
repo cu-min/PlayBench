@@ -64,14 +64,14 @@ convolver = new tuna.Convolver
 	dryLevel: 1                             # 0 to 1+
 	wetLevel: 1                             # 0 to 1+
 	level: 1                                # 0 to 1+, adjusts total output of both wet and dry
-	impulse: "impulses/impulse_guitar.wav"     # the path to your impulse response
+	impulse: window.playBenchImpulse ? "impulses/impulse_guitar.wav"     # the path to your impulse response
 	bypass: 0
 
 ###
 
 cabinet = new tuna.Cabinet
 	makeupGain: 1                                 # 0 to 20
-	impulsePath: "impulses/impulse_guitar.wav"    # path to your speaker impulse
+	impulsePath: window.playBenchImpulse ? "impulses/impulse_guitar.wav"    # path to your speaker impulse
 	bypass: 0
 
 

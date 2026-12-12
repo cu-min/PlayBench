@@ -1,0 +1,1 @@
+Source: Open-Meteo, Berlin, UTC, 2026-07-19. https://open-meteo.com/ (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/ — Recorded weather supplied locally to both benchmark prompts.

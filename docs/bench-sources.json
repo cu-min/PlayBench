@@ -1,0 +1,2785 @@
+{
+  "heptagon-codex": {
+    "entrySha256": "cd8ccac05eee3968710a0e73d48d023380375229fac1a870c57f0447790a24fe"
+  },
+  "heptagon-hype-minimax": {
+    "sourceHash": "d690b73016fc0e3203e429c7c0d6386351f87a2f29dbcd40eb38e001fce0cd11",
+    "license": "LICENSE",
+    "entrySha256": "dac93d8faeb389681183f76ff0fcc148ad918fbedba57de3793e5aa39b05a28f",
+    "questionHash": "068e677860d022b332f7288cb757921c39d3ef1aed487d744645929c7d6a8d64"
+  },
+  "pelican-hype-minimax": {
+    "sourceHash": "250e66d5460d7e492ecb2c37d971873af7559b1f02e55ac19df84b865e31c908",
+    "license": "LICENSE",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "questionHash": "73a283cdb58dbd42cd4acf56adcaad9e1562173b19f07222c7b4bd668650238a",
+    "svgSha256": "250e66d5460d7e492ecb2c37d971873af7559b1f02e55ac19df84b865e31c908"
+  },
+  "heptagon-hype-opus": {
+    "sourceHash": "58494e2aacf36a77456fcd9ef7ed88a2bbcb34e49da724951048198704fad32a",
+    "license": "LICENSE",
+    "entrySha256": "91241fdf78de27c1e6686c537dba43107be70df23a8600124a81c65b8248ac63",
+    "questionHash": "068e677860d022b332f7288cb757921c39d3ef1aed487d744645929c7d6a8d64"
+  },
+  "pelican-hype-opus": {
+    "sourceHash": "007442bb80fb9556d3ab75e1c14563ecc526d024a4817f17341575b381c3f5e6",
+    "license": "LICENSE",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "questionHash": "73a283cdb58dbd42cd4acf56adcaad9e1562173b19f07222c7b4bd668650238a",
+    "svgSha256": "007442bb80fb9556d3ab75e1c14563ecc526d024a4817f17341575b381c3f5e6"
+  },
+  "heptagon-hype-deepseek": {
+    "sourceHash": "10d91e1cbab6c9bcb3403d920fe79b6f882117c9b12a5801d166dfc2073368a2",
+    "license": "LICENSE",
+    "entrySha256": "35a9944ddd33b3412e4286016b7ab5164f4e1b2c8bb5b72d0553b1f5bf75db4d",
+    "questionHash": "068e677860d022b332f7288cb757921c39d3ef1aed487d744645929c7d6a8d64"
+  },
+  "pelican-hype-deepseek": {
+    "sourceHash": "ff389e87f171afd67ec10dcf311888b5675fa2cba0fc90a4ec318e9348483f94",
+    "license": "LICENSE",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "questionHash": "73a283cdb58dbd42cd4acf56adcaad9e1562173b19f07222c7b4bd668650238a",
+    "svgSha256": "ff389e87f171afd67ec10dcf311888b5675fa2cba0fc90a4ec318e9348483f94"
+  },
+  "pelican-hype-flint": {
+    "sourceHash": "55e844430ada55622f7ab62e6c1981096491f3d62b1e2249f743084224c65cb6",
+    "license": "LICENSE",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "svgSha256": "55e844430ada55622f7ab62e6c1981096491f3d62b1e2249f743084224c65cb6"
+  },
+  "pelican-hype-gptoss": {
+    "sourceHash": "49fe900bc165a1f5f92b7a332458c6524e3155ea9a239a43ac9bae0f189ee737",
+    "license": "LICENSE",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "svgSha256": "49fe900bc165a1f5f92b7a332458c6524e3155ea9a239a43ac9bae0f189ee737"
+  },
+  "pelican-hype-laguna": {
+    "sourceHash": "2fdc456a4fd1e54deac58db191292a8be9530e009d5e27486979eb711a380219",
+    "license": "LICENSE",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "svgSha256": "2fdc456a4fd1e54deac58db191292a8be9530e009d5e27486979eb711a380219"
+  },
+  "pelican-bicycle-nagi-claude-fable-5-1": {
+    "sourceHash": "34b0dd819fa8f9be21aa5380b440ec3af2e004b2204001a6e6412331398edc2e",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "34b0dd819fa8f9be21aa5380b440ec3af2e004b2204001a6e6412331398edc2e"
+  },
+  "pelican-bicycle-nagi-claude-fable-5-2": {
+    "sourceHash": "69d3dec37bb1c0df43ddb7e483e1e1ebfdc6a85c4228931ddc42c2f7692901dd",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "69d3dec37bb1c0df43ddb7e483e1e1ebfdc6a85c4228931ddc42c2f7692901dd"
+  },
+  "pelican-bicycle-nagi-claude-fable-5": {
+    "sourceHash": "dbb9db61cde41e2625b1383b5260c96797496817ef7b4f813a1307074008a6a9",
+    "license": "LICENSE-DATA",
+    "harness": "Cursor · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "dbb9db61cde41e2625b1383b5260c96797496817ef7b4f813a1307074008a6a9"
+  },
+  "pelican-bicycle-nagi-claude-haiku-5-5": {
+    "sourceHash": "dbfe9bc4d31985cd1731da83b49e8f9d4c60adc458d088cf84e95969f114985d",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "dbfe9bc4d31985cd1731da83b49e8f9d4c60adc458d088cf84e95969f114985d"
+  },
+  "pelican-bicycle-nagi-claude-opus-5": {
+    "sourceHash": "91306963e0d4c5ecaf09695995737e76fe7ce1b7f078b32f464f30326ecfa92b",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "91306963e0d4c5ecaf09695995737e76fe7ce1b7f078b32f464f30326ecfa92b"
+  },
+  "pelican-bicycle-nagi-claude-sonnet-4-6": {
+    "sourceHash": "9f23b1f404a8f808f6ca3777077988e50c1b87a4f573a7df361d2c77b1c6405e",
+    "license": "LICENSE-DATA",
+    "harness": "Cursor · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "9f23b1f404a8f808f6ca3777077988e50c1b87a4f573a7df361d2c77b1c6405e"
+  },
+  "pelican-bicycle-nagi-claude-sonnet-5-5": {
+    "sourceHash": "420fec10bcaf3f40c23cfe143293f9860abc4fb4ec05a4c64611dcaebe38531a",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "420fec10bcaf3f40c23cfe143293f9860abc4fb4ec05a4c64611dcaebe38531a"
+  },
+  "pelican-bicycle-nagi-deepseek-v4-1-flash-1017": {
+    "sourceHash": "0e54d2ea1158ab8598798e6abde197d0f3022b6d72d749e2110320f7114412b7",
+    "license": "LICENSE-DATA",
+    "harness": "DeepSeek Harness · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "0e54d2ea1158ab8598798e6abde197d0f3022b6d72d749e2110320f7114412b7"
+  },
+  "pelican-bicycle-nagi-deepseek-v4-1-flash": {
+    "sourceHash": "7b45a6d2d3252c7712052d0199a457972ee609c96421b9c45761166b8eb6d3e0",
+    "license": "LICENSE-DATA",
+    "harness": "DeepSeek Harness · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "7b45a6d2d3252c7712052d0199a457972ee609c96421b9c45761166b8eb6d3e0"
+  },
+  "pelican-bicycle-nagi-deepseek-v4-pro-0813": {
+    "sourceHash": "ab110845584a77d912a777b6f4072311fcdf82529abde081208a97ff39a065fd",
+    "license": "LICENSE-DATA",
+    "harness": "DeepSeek Harness · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "ab110845584a77d912a777b6f4072311fcdf82529abde081208a97ff39a065fd"
+  },
+  "pelican-bicycle-nagi-doubao-2-1-pro": {
+    "sourceHash": "121f22c60c092b4ac10cff1519dc55410a85fa11a443369b3bde58d385781c4b",
+    "license": "LICENSE-DATA",
+    "harness": "Doubao Work · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "121f22c60c092b4ac10cff1519dc55410a85fa11a443369b3bde58d385781c4b"
+  },
+  "pelican-bicycle-nagi-gemini-3-1-pro": {
+    "sourceHash": "7baf183644bf2edb35d47d6e18abe1b3fd9f90dd94dd3f0f1d4e1ec6484cb966",
+    "license": "LICENSE-DATA",
+    "harness": "Google AI Studio · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "7baf183644bf2edb35d47d6e18abe1b3fd9f90dd94dd3f0f1d4e1ec6484cb966"
+  },
+  "pelican-bicycle-nagi-gemini-3-5-flash": {
+    "sourceHash": "1676cb486a971bc6fc74beff14457b64a978096d3b40c4702397b0628460c1a6",
+    "license": "LICENSE-DATA",
+    "harness": "Google AI Studio · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "1676cb486a971bc6fc74beff14457b64a978096d3b40c4702397b0628460c1a6"
+  },
+  "pelican-bicycle-nagi-gemini-3-6-flash": {
+    "sourceHash": "1b32cc47931955385732c63d3468d30b85330fff18f9068f65e292adfdd20454",
+    "license": "LICENSE-DATA",
+    "harness": "AntiGravity · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "1b32cc47931955385732c63d3468d30b85330fff18f9068f65e292adfdd20454"
+  },
+  "pelican-bicycle-nagi-gemini-3-7-flash": {
+    "sourceHash": "f4dd0713738e186e517b1ab0b98708b5041d15b18f6cc48ce167361b7f7778a0",
+    "license": "LICENSE-DATA",
+    "harness": "AntiGravity · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "f4dd0713738e186e517b1ab0b98708b5041d15b18f6cc48ce167361b7f7778a0"
+  },
+  "pelican-bicycle-nagi-gemini-3-8-flash": {
+    "sourceHash": "682bc4e2e1ae54d8d57b649a55ec72b314132dcc792b766720782a4f8625fff2",
+    "license": "LICENSE-DATA",
+    "harness": "AntiGravity · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "682bc4e2e1ae54d8d57b649a55ec72b314132dcc792b766720782a4f8625fff2"
+  },
+  "pelican-bicycle-nagi-gemini-4-argon": {
+    "sourceHash": "e689d49144ceb2689509ad47657858defd884d48492a8df50f4fa95870cccfb3",
+    "license": "LICENSE-DATA",
+    "harness": "Gemini Web · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "e689d49144ceb2689509ad47657858defd884d48492a8df50f4fa95870cccfb3"
+  },
+  "pelican-bicycle-nagi-glm-5-3-flash": {
+    "sourceHash": "86bb5643e47aaff69456f2b26fbff0f6b8587faf7c5fb51bdf5e1c133e280ed4",
+    "license": "LICENSE-DATA",
+    "harness": "WorkBuddy · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "86bb5643e47aaff69456f2b26fbff0f6b8587faf7c5fb51bdf5e1c133e280ed4"
+  },
+  "pelican-bicycle-nagi-gpt-6-1-sol": {
+    "sourceHash": "0c81d332dd3a9b3fa2aaa363492a2abb705d9be1a0f0410f3cb289bcd3be3596",
+    "license": "LICENSE-DATA",
+    "harness": "Codex CLI · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "0c81d332dd3a9b3fa2aaa363492a2abb705d9be1a0f0410f3cb289bcd3be3596"
+  },
+  "pelican-bicycle-nagi-gpt-6-3-astra": {
+    "sourceHash": "d32f18b7caf363fcf433f366521a210d0056ec1f0d7c1fb52d8b1144f27d9a2b",
+    "license": "LICENSE-DATA",
+    "harness": "Codex CLI · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "d32f18b7caf363fcf433f366521a210d0056ec1f0d7c1fb52d8b1144f27d9a2b"
+  },
+  "pelican-bicycle-nagi-grok-4-5": {
+    "sourceHash": "5e0f502388b24104e3c4048cf481588f6293bf179c9a4a107f0fe07fab678ef1",
+    "license": "LICENSE-DATA",
+    "harness": "Grok Build TUI · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "5e0f502388b24104e3c4048cf481588f6293bf179c9a4a107f0fe07fab678ef1"
+  },
+  "pelican-bicycle-nagi-grok-4-6": {
+    "sourceHash": "7fac720b189dd73f3c345dbd74a7a723a3cbd26f442eee821ffd332a7545c1db",
+    "license": "LICENSE-DATA",
+    "harness": "Grok Build TUI · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "7fac720b189dd73f3c345dbd74a7a723a3cbd26f442eee821ffd332a7545c1db"
+  },
+  "pelican-bicycle-nagi-hy4-preview": {
+    "sourceHash": "667d2fecb74ae01722f10c051bc55f728c17a2cbfae93942d55d46f95578d662",
+    "license": "LICENSE-DATA",
+    "harness": "WorkBuddy · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "667d2fecb74ae01722f10c051bc55f728c17a2cbfae93942d55d46f95578d662"
+  },
+  "pelican-bicycle-nagi-hy4": {
+    "sourceHash": "c48754680de3ff62d6672e03d0e16794028ef3b3d984b667f5a4bbae713a5b62",
+    "license": "LICENSE-DATA",
+    "harness": "WorkBuddy · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "c48754680de3ff62d6672e03d0e16794028ef3b3d984b667f5a4bbae713a5b62"
+  },
+  "pelican-bicycle-nagi-kimi-k3-1-pro": {
+    "sourceHash": "49e074438ed3c6c9d0d23af9f4ef1d6439bee3ec4e22c45875a3330dba0bd555",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "49e074438ed3c6c9d0d23af9f4ef1d6439bee3ec4e22c45875a3330dba0bd555"
+  },
+  "pelican-bicycle-nagi-mimo-v2-5": {
+    "sourceHash": "074d79ea5c3692f476b7f70bb6fda70f79d7fd0316a26e4ffa59970047eb9f9c",
+    "license": "LICENSE-DATA",
+    "harness": "MiMo Code · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "074d79ea5c3692f476b7f70bb6fda70f79d7fd0316a26e4ffa59970047eb9f9c"
+  },
+  "pelican-bicycle-nagi-step-3-7-flash": {
+    "sourceHash": "d4dcea5282c3802d496811ea4389d04f5c86eb01e3b683483f5f01c131b3d91b",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · High",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "d4dcea5282c3802d496811ea4389d04f5c86eb01e3b683483f5f01c131b3d91b"
+  },
+  "pelican-bicycle-nagi-gpt-5-2": {
+    "sourceHash": "f69ebd142505834cffafcb10e46a595196b87d8e063aa096bee6aeccf599dfec",
+    "license": "LICENSE-DATA",
+    "harness": "Cursor · xhigh",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "f69ebd142505834cffafcb10e46a595196b87d8e063aa096bee6aeccf599dfec"
+  },
+  "pelican-bicycle-nagi-gpt-5-3-codex": {
+    "sourceHash": "4ec00f4644d933ee0cfc6ba1350c9310daf8ed866fb1fc0a8dd4706b4ce2d556",
+    "license": "LICENSE-DATA",
+    "harness": "Cursor · xhigh",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "4ec00f4644d933ee0cfc6ba1350c9310daf8ed866fb1fc0a8dd4706b4ce2d556"
+  },
+  "pelican-bicycle-nagi-gpt-5-4": {
+    "sourceHash": "ceae4a53c965ba2053789e6ea68f3b55ac44eac48684ff3ac05238c8c041050c",
+    "license": "LICENSE-DATA",
+    "harness": "Cursor · xhigh",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "ceae4a53c965ba2053789e6ea68f3b55ac44eac48684ff3ac05238c8c041050c"
+  },
+  "pelican-bicycle-nagi-gpt-5-5": {
+    "sourceHash": "42d9e52783ac77fc7fe81fd4c748863b284c7cbc83657fce1fcd5235207c5de5",
+    "license": "LICENSE-DATA",
+    "harness": "Codex CLI · xhigh",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "42d9e52783ac77fc7fe81fd4c748863b284c7cbc83657fce1fcd5235207c5de5"
+  },
+  "pelican-bicycle-nagi-gpt-5-6-terra": {
+    "sourceHash": "a361c828a242ec9cc70201e3db1e57dfb49fa9ec8389d867bd7e7fda0f516278",
+    "license": "LICENSE-DATA",
+    "harness": "Codex CLI · xhigh",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "a361c828a242ec9cc70201e3db1e57dfb49fa9ec8389d867bd7e7fda0f516278"
+  },
+  "pelican-bicycle-nagi-gpt-6-sol": {
+    "sourceHash": "e55373c90546d95feaaba2d181748cc928ac81d5fa65c1cff358b26ff324f434",
+    "license": "LICENSE-DATA",
+    "harness": "Codex CLI · xhigh",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "e55373c90546d95feaaba2d181748cc928ac81d5fa65c1cff358b26ff324f434"
+  },
+  "pelican-bicycle-nagi-inkling-small": {
+    "sourceHash": "d4f0918bc499076f4910662cf9edbf3fe5fea61a4e8c536f941b0e3a9e7f8a43",
+    "license": "LICENSE-DATA",
+    "harness": "Tinker Web · xHigh",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "d4f0918bc499076f4910662cf9edbf3fe5fea61a4e8c536f941b0e3a9e7f8a43"
+  },
+  "pelican-bicycle-nagi-inkling": {
+    "sourceHash": "525b720f3429c701ab9e474859bf6ba30b42c03d95e2c8e02ba4aefac6b180f5",
+    "license": "LICENSE-DATA",
+    "harness": "Tinker Web · xHigh",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "525b720f3429c701ab9e474859bf6ba30b42c03d95e2c8e02ba4aefac6b180f5"
+  },
+  "pelican-bicycle-nagi-claude-opus-4-6": {
+    "sourceHash": "039d7fb2ec63fa7405c4f53cd9c05409f787b8ec11d1eb776b7c7925ead9a3c6",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · Max",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "039d7fb2ec63fa7405c4f53cd9c05409f787b8ec11d1eb776b7c7925ead9a3c6"
+  },
+  "pelican-bicycle-nagi-claude-opus-4-7": {
+    "sourceHash": "5f762010269ff2f1e8339aebe2908b716eb158cc2011d7b30ff7bad1288b517e",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · Max",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "5f762010269ff2f1e8339aebe2908b716eb158cc2011d7b30ff7bad1288b517e"
+  },
+  "pelican-bicycle-nagi-claude-opus-4-8": {
+    "sourceHash": "55ef96ebb01ff7a343d746da06c75328e94c5b4da334c2a417d61d802cd8f173",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · Max",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "55ef96ebb01ff7a343d746da06c75328e94c5b4da334c2a417d61d802cd8f173"
+  },
+  "pelican-bicycle-nagi-deepseek-v4-flash-0731": {
+    "sourceHash": "42088da1b0ae697259b12e82362fcafbe9769f3a0e14bdadac40ed83708ff126",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · Max",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "42088da1b0ae697259b12e82362fcafbe9769f3a0e14bdadac40ed83708ff126"
+  },
+  "pelican-bicycle-nagi-glm-5-1": {
+    "sourceHash": "aec9e002edf5c3de9da4ea1be0be792114202e59a82a7078f7003a0b2eb57e65",
+    "license": "LICENSE-DATA",
+    "harness": "ZCode · Max",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "aec9e002edf5c3de9da4ea1be0be792114202e59a82a7078f7003a0b2eb57e65"
+  },
+  "pelican-bicycle-nagi-grok-build": {
+    "sourceHash": "57952e21d146527f2adbfa426b9cc9bfb21c64534b27f1fd49c5e161bc5c842d",
+    "license": "LICENSE-DATA",
+    "harness": "Grok Build TUI · Max",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "57952e21d146527f2adbfa426b9cc9bfb21c64534b27f1fd49c5e161bc5c842d"
+  },
+  "pelican-bicycle-nagi-kimi-k2-8-preview": {
+    "sourceHash": "fdd39949d311c2950166ab3aa1a0994bbe108e1e07d4de5b14d6dafcf5e4de63",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · Max",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "fdd39949d311c2950166ab3aa1a0994bbe108e1e07d4de5b14d6dafcf5e4de63"
+  },
+  "pelican-bicycle-nagi-minimax-m4": {
+    "sourceHash": "6ca40eb5059b87544d11c09a91abdea8f92a95685ef2ef5a648ec9e1cd481b44",
+    "license": "LICENSE-DATA",
+    "harness": "MiniMax Code · Max",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "6ca40eb5059b87544d11c09a91abdea8f92a95685ef2ef5a648ec9e1cd481b44"
+  },
+  "pelican-bicycle-nagi-nex-n2-pro": {
+    "sourceHash": "107eaea8021b85a95001fe6986dde1a30f625a93b0618785378dd5dae16bc206",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · Max",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "107eaea8021b85a95001fe6986dde1a30f625a93b0618785378dd5dae16bc206"
+  },
+  "pelican-bicycle-nagi-mimo-v2-5-pro": {
+    "sourceHash": "4ef8e2aaba411965b2fd14ca59188e549027c7659159bd97cce352ecce87ca0a",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · Max",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "4ef8e2aaba411965b2fd14ca59188e549027c7659159bd97cce352ecce87ca0a"
+  },
+  "pelican-bicycle-nagi-claude-haiku-4-5": {
+    "sourceHash": "c6fbff47b4e2995d96ce9e7c0a585d1490189b007c1956b2302867c9640acde4",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · Default",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "c6fbff47b4e2995d96ce9e7c0a585d1490189b007c1956b2302867c9640acde4"
+  },
+  "pelican-bicycle-nagi-claude-opus-4-5": {
+    "sourceHash": "5ed657cebdbb7badc3ce84fc5c4b322a7b6deb8a43fdb2a49bc2c24d772a0fa9",
+    "license": "LICENSE-DATA",
+    "harness": "Cursor · Thinking",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "5ed657cebdbb7badc3ce84fc5c4b322a7b6deb8a43fdb2a49bc2c24d772a0fa9"
+  },
+  "pelican-bicycle-nagi-composer-2-5": {
+    "sourceHash": "3ce0cea3847f372d931275230e8bc076b9387cd684a2397e86e92b50a4156230",
+    "license": "LICENSE-DATA",
+    "harness": "Cursor · Default",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "3ce0cea3847f372d931275230e8bc076b9387cd684a2397e86e92b50a4156230"
+  },
+  "pelican-bicycle-nagi-doubao-seed-2-0-mini": {
+    "sourceHash": "d15ec262cda7ed818ebf41ec9b234eea1fe5fef8da666b2043704369870b8465",
+    "license": "LICENSE-DATA",
+    "harness": "Doubao Web · Fast Mode",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "d15ec262cda7ed818ebf41ec9b234eea1fe5fef8da666b2043704369870b8465"
+  },
+  "pelican-bicycle-nagi-doubao-seed-2-0-pro": {
+    "sourceHash": "2f76baed1a6a27ea18ef30ce4aac66dd30f905d7f372b7372f37ea13457c0f0d",
+    "license": "LICENSE-DATA",
+    "harness": "Doubao Web · Pro Mode",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "2f76baed1a6a27ea18ef30ce4aac66dd30f905d7f372b7372f37ea13457c0f0d"
+  },
+  "pelican-bicycle-nagi-ernie-4-5": {
+    "sourceHash": "05f2e2d3e64daa68d855a41b09f7ef4414e86b1a9d1b9c2433d4e20d436eccf2",
+    "license": "LICENSE-DATA",
+    "harness": "Wenxin Work Task Mode · Professional Skill",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "05f2e2d3e64daa68d855a41b09f7ef4414e86b1a9d1b9c2433d4e20d436eccf2"
+  },
+  "pelican-bicycle-nagi-glm-5-turbo": {
+    "sourceHash": "ce31b754bc97d48f6674510a3633324d398079bc3f7143ac4a9a6d6ceb009569",
+    "license": "LICENSE-DATA",
+    "harness": "ZCode · Thinking",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "ce31b754bc97d48f6674510a3633324d398079bc3f7143ac4a9a6d6ceb009569"
+  },
+  "pelican-bicycle-nagi-gpt-5-5-pro": {
+    "sourceHash": "a0df860619e7fd58d0a269c4f687c69d16a87b51d6b3693f8f5e3ff65c6d8fc6",
+    "license": "LICENSE-DATA",
+    "harness": "ChatGPT Web · Extended Pro",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "a0df860619e7fd58d0a269c4f687c69d16a87b51d6b3693f8f5e3ff65c6d8fc6"
+  },
+  "pelican-bicycle-nagi-gpt-5-6-sol": {
+    "sourceHash": "1507b20e4438daaae46a1c2a75256ce4305ce8b219e70bee5457f53ccf1cba1f",
+    "license": "LICENSE-DATA",
+    "harness": "Codex CLI · ultra",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "1507b20e4438daaae46a1c2a75256ce4305ce8b219e70bee5457f53ccf1cba1f"
+  },
+  "pelican-bicycle-nagi-grok-4-3": {
+    "sourceHash": "2eb223cbaa40cdede26e46ce2a3b3e8d2c072053daab41e425f08be9b8c965d2",
+    "license": "LICENSE-DATA",
+    "harness": "Cursor · Default",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "2eb223cbaa40cdede26e46ce2a3b3e8d2c072053daab41e425f08be9b8c965d2"
+  },
+  "pelican-bicycle-nagi-kimi-k2-6": {
+    "sourceHash": "118d7d8f08ff478adeec4d3cb0edd9b23acde30a68853bc5189705f2e616fca9",
+    "license": "LICENSE-DATA",
+    "harness": "Kimi Code · Thinking",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "118d7d8f08ff478adeec4d3cb0edd9b23acde30a68853bc5189705f2e616fca9"
+  },
+  "pelican-bicycle-nagi-kimi-k2-7-code": {
+    "sourceHash": "270359c181eac9856b0e7a3e6442ebccdeffa592e71d80195080281c92dde6eb",
+    "license": "LICENSE-DATA",
+    "harness": "Kimi Code · Thinking",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "270359c181eac9856b0e7a3e6442ebccdeffa592e71d80195080281c92dde6eb"
+  },
+  "pelican-bicycle-nagi-mimo-v2-6-pro": {
+    "sourceHash": "95e7b14fe3f0a0d0623dcab46b2c6ea1c76fce8f6f04c51c0842158cb591b424",
+    "license": "LICENSE-DATA",
+    "harness": "WorkBuddy · Deep Think",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "95e7b14fe3f0a0d0623dcab46b2c6ea1c76fce8f6f04c51c0842158cb591b424"
+  },
+  "pelican-bicycle-nagi-minimax-m2-7": {
+    "sourceHash": "4da54253a3088157317699b884ad28239d9eef4dd0d87058e03492102c4cf7eb",
+    "license": "LICENSE-DATA",
+    "harness": "MiniMax Code Web · Thinking",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "4da54253a3088157317699b884ad28239d9eef4dd0d87058e03492102c4cf7eb"
+  },
+  "pelican-bicycle-nagi-minimax-m3-1-flash": {
+    "sourceHash": "64558dbd6e6cb071f81dca4be4ebcf7d90f4af90c4924644ca33a93cf0ba3963",
+    "license": "LICENSE-DATA",
+    "harness": "WorkBuddy · Ultra",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "64558dbd6e6cb071f81dca4be4ebcf7d90f4af90c4924644ca33a93cf0ba3963"
+  },
+  "pelican-bicycle-nagi-mistral-medium-3-5": {
+    "sourceHash": "6e7a1f1cf3088b3dec0c1abc11ddfcf02a4377899e803bc0e1ecdff80c7de8f4",
+    "license": "LICENSE-DATA",
+    "harness": "Vibe · Thinking",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "6e7a1f1cf3088b3dec0c1abc11ddfcf02a4377899e803bc0e1ecdff80c7de8f4"
+  },
+  "pelican-bicycle-nagi-qoder-ultimate": {
+    "sourceHash": "174cf6a28c19dcd7d20790f9a9e775f4eff933aa5baadf4481ac1a60d5ddb61e",
+    "license": "LICENSE-DATA",
+    "harness": "Qoder · Default",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "174cf6a28c19dcd7d20790f9a9e775f4eff933aa5baadf4481ac1a60d5ddb61e"
+  },
+  "pelican-bicycle-nagi-qwen3-8-max-preview": {
+    "sourceHash": "be11b8ee9760beccbbad8b51731667df4f9e8b8a0c33635352a1cf45465f35fb",
+    "license": "LICENSE-DATA",
+    "harness": "Qoder · Default",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "be11b8ee9760beccbbad8b51731667df4f9e8b8a0c33635352a1cf45465f35fb"
+  },
+  "pelican-bicycle-nagi-qwen3-7-max": {
+    "sourceHash": "e77572474279126c71cdabc6296cc85f130cdb03e90b4bdceeb7ea8bf99f2bfc",
+    "license": "LICENSE-DATA",
+    "harness": "Qoder · Default",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "e77572474279126c71cdabc6296cc85f130cdb03e90b4bdceeb7ea8bf99f2bfc"
+  },
+  "pelican-bicycle-nagi-qwen3-8-max": {
+    "sourceHash": "8677c3f9d4464b4f4ee30d930046b87d9ab842ad7f6b826ba6a3502dfb230c1b",
+    "license": "LICENSE-DATA",
+    "harness": "Qwen Work Assistant · Auto",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "8677c3f9d4464b4f4ee30d930046b87d9ab842ad7f6b826ba6a3502dfb230c1b"
+  },
+  "pelican-bicycle-nagi-space-bunny": {
+    "sourceHash": "65d4928912ca27efdae3053b3cd13810945c6e5a65dd83c390bda405bb5551a9",
+    "license": "LICENSE-DATA",
+    "harness": "WorkBuddy · 极数",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "65d4928912ca27efdae3053b3cd13810945c6e5a65dd83c390bda405bb5551a9"
+  },
+  "pelican-bicycle-nagi-spark-x2-5": {
+    "sourceHash": "0d1c9b45b1f03b4a6673302b7b9cfa830c1ff9d89f7caa3738fd790f190d7a37",
+    "license": "LICENSE-DATA",
+    "harness": "Spark Web Harness · Reasoning",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "0d1c9b45b1f03b4a6673302b7b9cfa830c1ff9d89f7caa3738fd790f190d7a37"
+  },
+  "pelican-bicycle-nagi-spark-x2-6": {
+    "sourceHash": "a94f118608b8fb768914045425e048162b47651b4f757ddf8b84e3846c33dec6",
+    "license": "LICENSE-DATA",
+    "harness": "Spark Web Agent · Reasoning",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "a94f118608b8fb768914045425e048162b47651b4f757ddf8b84e3846c33dec6"
+  },
+  "pelican-bicycle-nagi-spark-x2": {
+    "sourceHash": "d04dd8e4ba337667903735f869a3eeebcb127a36cf601916fc4bdaa53b9b8e56",
+    "license": "LICENSE-DATA",
+    "harness": "Web · Reasoning",
+    "entrySha256": "a2c7ffac40e93bb241b935009891dd2aa983bc73f84ac4506d57462940da4b4b",
+    "caseHash": "a04d60d18eb5b754ee855d76e48cdcce91de4f827dc7119e4c9f560106439acf",
+    "svgSha256": "d04dd8e4ba337667903735f869a3eeebcb127a36cf601916fc4bdaa53b9b8e56"
+  },
+  "skeleton-watch-nagi-claude-fable-5-1": {
+    "sourceHash": "8e28c3e1f99701cbc6c0974d20f9126e501601100d812ecc9582154378e14f82",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · High",
+    "entrySha256": "de7612597c38d45233f4d1f417a05e9322c07a1dba6d6ac1e43e1f1d9e40d71a",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-claude-fable-5-2": {
+    "sourceHash": "2716db0931b3e2a9f5d73f042cdba6986938ffc5b5c88a5b8acee5c32c99d037",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · High",
+    "entrySha256": "2195cbaeb1d691664e981381f95b8807cf0f86e81cb5fcc8d6d27c998426e000",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-claude-opus-5-5": {
+    "sourceHash": "63f465bd52f16b5bffd1a5780098fdb0fd6dc40d7ed588e89593dc66a753e08b",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · High",
+    "entrySha256": "30830d5b61d7c4f68232fc41d4e7de4e2bb39fa5af443a7a1451e2c2009a9d05",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-claude-opus-5": {
+    "sourceHash": "ba35615abd2baaddef6a8e83fc986d6c4f52210c82e14347b33e3f6d8c395216",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · High",
+    "entrySha256": "4abda3de3798d000e3bd69cdc456a1d1180f69d20b0b0c6d250409ecc8efea24",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-claude-sonnet-5-5": {
+    "sourceHash": "6f24a090d2bdaf10033b3175481c96f1465708fe371c9374cbfb0a7f89ba4a73",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · High",
+    "entrySha256": "ff1bb7929a0903d672801822441d1555a6344fcaf76d8e24d2a551e7778592cc",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-deepseek-v4-1-flash-1017": {
+    "sourceHash": "1d0b975acf9e3e8aeeaaab64d4a363ba8dabe6ef40a7abf329f05203aadd6927",
+    "license": "LICENSE-DATA",
+    "harness": "WorkBuddy · High",
+    "entrySha256": "b4f6d129f605f6bb38ac36e33f9acaaca73656f8309fd39d37a269d6301b42bf",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-deepseek-v4-1-flash": {
+    "sourceHash": "543dfe498a8f388b5f3282b168f70d63342007afa97fcfb6155d387354a0a883",
+    "license": "LICENSE-DATA",
+    "harness": "DeepSeek Harness · High",
+    "entrySha256": "88e44547e2ba5b2728c986beeee8e79f5fd11464bbb9b748d846a9e57c859cb4",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-doubao-2-1-pro": {
+    "sourceHash": "5bf236695771bcc0906b99e3aea773e248c4e5460d18cb310def4de992c87cfd",
+    "license": "LICENSE-DATA",
+    "harness": "Doubao Work · High",
+    "entrySha256": "7110a4c80de42e791a1952aea4d442f0a107cec6f7992336d4a701de63980f54",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-gemini-4-neon": {
+    "sourceHash": "8ad5c363f8b30d9f46045bc91b32eb45b0d03d895251d7736ae3a96c4f7f610f",
+    "license": "LICENSE-DATA",
+    "harness": "AntiGravity · High",
+    "entrySha256": "9d096dd56865d46b905d371ddbaad47bf0c296f512dbb7e74ace207b3dc5a741",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-glm-5-2": {
+    "sourceHash": "800604daeced755817eea5ed5d9e99bf930807e854386b7dd418cf0a5586b03c",
+    "license": "LICENSE-DATA",
+    "harness": "Cursor · High",
+    "entrySha256": "f550b7b130bd087718a40831af862a80bd79f154302047d754b94f5068afe636",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-gpt-6-3-astra": {
+    "sourceHash": "a41fc10b8f3366811991194528668c41208bb8e01957fe8a6058660fa5d23380",
+    "license": "LICENSE-DATA",
+    "harness": "Codex CLI · High",
+    "entrySha256": "25513d6e414774ea19bc8cc662127ee07230c7a60f53037367e5fb2881a3a292",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-grok-4-5": {
+    "sourceHash": "74287c2c39941a1b04d5dc835fe58b47e4bfdbed7dd3bc0d3ac30c7ddac02bc7",
+    "license": "LICENSE-DATA",
+    "harness": "Grok Build TUI · High",
+    "entrySha256": "787dce8f8c638c8fee40b716f5526db1983d9fd08adf90a6f5ca0eff558d2967",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-hy4-preview": {
+    "sourceHash": "9bc736daaec01da0a5c7e9b442cdd34f8c993aac3e44848ae9c3da94b85aaf41",
+    "license": "LICENSE-DATA",
+    "harness": "WorkBuddy · High",
+    "entrySha256": "c05349775132eab2105e5716af21230d5c88560f54442b145500c0293b37769b",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-hy4": {
+    "sourceHash": "4b5abb15c56dc3440dbf5cf616395700482cb1890571eaf9cd326f2a9526449d",
+    "license": "LICENSE-DATA",
+    "harness": "WorkBuddy · High",
+    "entrySha256": "896ee608a332f56638149e15118a651005c11cc6d21e8dbb0105764941ba31cf",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-qwen4-max": {
+    "sourceHash": "e68f13356e476acd4261ed1019663918e054a751b35ef1a4c2ce00403db174af",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · High",
+    "entrySha256": "8ac11014e53bb6e0e6008037fdb71546a8abce15da8bd51b0569a4c95e670746",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-claude-fable-5": {
+    "sourceHash": "ff591784b854a9f80b0c37b6cb86df344ed255c84e89870488bc2fd4a362c6bd",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · xhigh",
+    "entrySha256": "9a5386dfb0974643bcae0dee23a546a0d8123b90dc926d80c6abb298d7d9aeb0",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-gpt-5-4": {
+    "sourceHash": "3bc5148baadae9166c39e10a26f44c04fa9633916372216f9e16f4d570adf734",
+    "license": "LICENSE-DATA",
+    "harness": "Codex CLI · xhigh",
+    "entrySha256": "a2852d302f19224e5d864c05992b5449b67aaa87ebfd1550843339d670827e97",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-gpt-5-5": {
+    "sourceHash": "850230fae640327f1caddffd967209d7dbd8e87e699225219a35b6051007e09a",
+    "license": "LICENSE-DATA",
+    "harness": "Codex CLI · xhigh",
+    "entrySha256": "aab192d5dac66e7fcdabe4b9655d5a3216478cc266c4a007b092eac1140cc957",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-claude-opus-4-6": {
+    "sourceHash": "bd64f0ee2b11bc1ce21235f79809a41f4a1ab9c63be74f0052d84c3c913643d7",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · Max",
+    "entrySha256": "4d127101879409462fa7f8cfa4126a55c92730aeb5944832837e23842d3b7f65",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-claude-opus-4-7": {
+    "sourceHash": "774e0bf1d8d0b63818243a50f6b881f55d2755852b4fb8d10245062228d09523",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · Max",
+    "entrySha256": "cf9ac383e087ff8f92e9b7bb4947f8116ca1e9748566f978154704b003c465b8",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-deepseek-v4-flash": {
+    "sourceHash": "4e324c19fc07f34f2467390ea3c20d72df6066d6e2f4bd38786d20e834ed246f",
+    "license": "LICENSE-DATA",
+    "harness": "Reasonix · Max",
+    "entrySha256": "832e05ded1a750e29495cd0e1d0ebd72bf039f6c13b8d31058cb2b9ca3a7d3aa",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-qoder-ultimate": {
+    "sourceHash": "81e33f620dc267106e69c0e71bb39c13e656520d8d19de91565c64f5d851e708",
+    "license": "LICENSE-DATA",
+    "harness": "Qoder · Max",
+    "entrySha256": "c4828911791fcfc1a1ced275ccc13dc371dc209b10a790fe931bff00c91f49da",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-gemini-3-8-flash": {
+    "sourceHash": "7f025838ba344c53e0f8198e09a3c540a19fdbec2bcd423951d692c6fc1d8e6b",
+    "license": "LICENSE-DATA",
+    "harness": "Gemini Web · Thinking",
+    "entrySha256": "d0742b1e13b86db33882f42752cce3cb455d9cf19d43664afd898929c61bf8e5",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-gpt-5-5-pro": {
+    "sourceHash": "eef5bf445fc08291691f576381a5aea08515d83951354c41e673b518b23b24f3",
+    "license": "LICENSE-DATA",
+    "harness": "ChatGPT Web · Extended Pro",
+    "entrySha256": "856e680ab99b9024c2f4b7b14c1677eb192ec562b569bebb8e4b72eaa61e540d",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-gpt-5-6-terra": {
+    "sourceHash": "1c199c5a21b68b163d539ebab8bed2e1bcdcd792aa6a5746437c3b9c08198f22",
+    "license": "LICENSE-DATA",
+    "harness": "Codex CLI · ultra",
+    "entrySha256": "f10a25f42d0543f425c08ac2e98d4c5ba2d50193df7ac1774314a8138358fc0d",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-kimi-k2-7-code": {
+    "sourceHash": "dd1b148ec9d2c884997470210632ec7ffacb898a5095ce8493d91c4e0e62e77f",
+    "license": "LICENSE-DATA",
+    "harness": "Kimi Code · Thinking",
+    "entrySha256": "ff9e0a634fb4bfeeca21e12ce2b22fb7be7b3244525e1b0ac2c8c4469c23ce58",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-mimo-v2-6-pro": {
+    "sourceHash": "43be80fad481cd1adb558fe1204604516439661dfc0e421b281db6794f03df5c",
+    "license": "LICENSE-DATA",
+    "harness": "WorkBuddy · Deep Think",
+    "entrySha256": "c618bb71fec1508eb02172e593e2fe1a6899f2d5e3c0a4dd5f5e227488159505",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "skeleton-watch-nagi-qwen3-8-max-preview": {
+    "sourceHash": "cadd19d8c6b924f319d252d72720f25caaf59966f100f90a935df81c7cadbd59",
+    "license": "LICENSE-DATA",
+    "harness": "Qoder · Default",
+    "entrySha256": "9542af768f724c53881db519ce749b3a9f9c91f62678c76caf41cd7db8501202",
+    "caseHash": "d823bf8dfa40060aef920082f42b89fde7f84b7cb93730a2b8e594d869471827"
+  },
+  "water-clock-tower-nagi-claude-fable-5-2": {
+    "sourceHash": "f9c6b4f6508b4f5992c28ef3b193cc6d0f1973dbb77fe7e6642545edfa1d7f3c",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · High",
+    "entrySha256": "5393358e8d8c67d80c515cbdd54b91bff40603e412d6c3959c73db42d13ed6dd",
+    "caseHash": "0539fb4d1cfcae92d85b22b272609cda74ae035cba9a05bcd7f23121918f8daf"
+  },
+  "water-clock-tower-nagi-deepseek-v4-1-flash-1017": {
+    "sourceHash": "c624187d4923c7a25b2267c07869bd8b6979289af5e03fc82c5907e90e7abf7d",
+    "license": "LICENSE-DATA",
+    "harness": "WorkBuddy · High",
+    "entrySha256": "3679d93fc68bdafd97bf1987ca408227c68e5dd92f8e624b0325c069ebd8e98c",
+    "caseHash": "0539fb4d1cfcae92d85b22b272609cda74ae035cba9a05bcd7f23121918f8daf"
+  },
+  "water-clock-tower-nagi-gemini-4-neon": {
+    "sourceHash": "f3c732f3cb0a2fb9f26fc915558bce43aa464e09161d58a3b9e549d2659b7a37",
+    "license": "LICENSE-DATA",
+    "harness": "AntiGravity · High",
+    "entrySha256": "2eca382b3200a14e86f114b969dc668fe91796a1d5cc7fe8a536d49a6c92cbd7",
+    "caseHash": "0539fb4d1cfcae92d85b22b272609cda74ae035cba9a05bcd7f23121918f8daf"
+  },
+  "water-clock-tower-nagi-gpt-6-1-sol": {
+    "sourceHash": "36a7c343085c3bfd6605e07828c690e8b79a0a3db32d1004ea6f117afc83e8ab",
+    "license": "LICENSE-DATA",
+    "harness": "Codex CLI · High",
+    "entrySha256": "04475c86fc7ed3e5f5e4ae99a6af4c8dac5f774d34eeaaf779f5e621da253485",
+    "caseHash": "0539fb4d1cfcae92d85b22b272609cda74ae035cba9a05bcd7f23121918f8daf"
+  },
+  "water-clock-tower-nagi-kimi-k3-1-pro": {
+    "sourceHash": "a865bf7ddf993b949f8e5af6a744c3fff9f8f8ddd970d2e98e62606a39b58508",
+    "license": "LICENSE-DATA",
+    "harness": "Claude Code · High",
+    "entrySha256": "8d5fd57dab5cf908095752c83cfd818a16ca61fcb3ec51c842429fb741839f67",
+    "caseHash": "0539fb4d1cfcae92d85b22b272609cda74ae035cba9a05bcd7f23121918f8daf"
+  },
+  "water-clock-tower-nagi-gpt-6-sol": {
+    "sourceHash": "1e69d05f196c4aa0de73ee7bf72f78ada2a1543ef81b95b096190b84166ab818",
+    "license": "LICENSE-DATA",
+    "harness": "Codex CLI · xhigh",
+    "entrySha256": "545038f03a01c035458bf633b36b170a5a950936207b206609f3b747d53f9ed1",
+    "caseHash": "0539fb4d1cfcae92d85b22b272609cda74ae035cba9a05bcd7f23121918f8daf"
+  },
+  "water-clock-tower-nagi-glm-5-3-flash": {
+    "sourceHash": "aa8ac31adf6a91fcc1b60186d035a9798635e0b1616c59f4610822aa98e37bfa",
+    "license": "LICENSE-DATA",
+    "harness": "DeepSeek Harness · Max",
+    "entrySha256": "60abd8e2a505db7c47173bca28eb0efa6b27130d7fdbbbf1a27a311e78a63a33",
+    "caseHash": "0539fb4d1cfcae92d85b22b272609cda74ae035cba9a05bcd7f23121918f8daf"
+  },
+  "rollercoaster-c-claude-sonnet-4-6": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "d7fee1aa8b29ce6437b5463681deacd4e781aa5f9fa1178ede652f3f0f9d6aff",
+    "license": "LICENSE",
+    "entrySha256": "79a35a83154d52f4971cc40b036c9d833bda59d28537dff1cb94fb53e0a6e03e",
+    "requested": "sonnet-4.6",
+    "effective": "sonnet-4.6",
+    "harness": "antigravity · high"
+  },
+  "rollercoaster-b-claude-sonnet-4-6": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "480a91dfb4c22d3640a5c2939233defe2d17ca12720b09830dda9d27d7f30254",
+    "license": "LICENSE",
+    "entrySha256": "d064a2a040ef5e41a3a74665f1615be1d5ef3e33355eff058bde567df28be248",
+    "requested": "sonnet-4.6",
+    "effective": "sonnet-4.6",
+    "harness": "antigravity · high"
+  },
+  "rollercoaster-a-claude-sonnet-4-6": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "12b3a3a9dd5f33d8c47d0d614c349fdbe776dfcec643338a20baa8f4b64c33d9",
+    "license": "LICENSE",
+    "entrySha256": "99a8fafd674b1c29059a6744674a9eac79f8413efa044b79a9052fc08ad185d2",
+    "requested": "sonnet-4.6",
+    "effective": "sonnet-4.6",
+    "harness": "antigravity · high"
+  },
+  "rollercoaster-a-qwen-3-8-27b": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "943577b30b3c6e1127304949576795ab8815cc185a0e8e426a4023f25aa0b9da",
+    "license": "LICENSE",
+    "entrySha256": "bf8519eb274f46df6338274a1536adaa0aba33e13807aeaf64c3f61b50b254eb",
+    "requested": "qwen-3.8-27b",
+    "effective": "not captured",
+    "harness": ""
+  },
+  "rollercoaster-c-claude-opus-4-6": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "abccbb1065c3597f3dfecdba64b8ea34e52b8daa5249ee140d49d4ec312fc3c7",
+    "license": "LICENSE",
+    "entrySha256": "a8aab5338db636031e67ed6c3ca2561e151ca29eb2ec57aab98db2559e1a05dc",
+    "requested": "opus-4.6",
+    "effective": "opus-4.6",
+    "harness": "antigravity · high"
+  },
+  "rollercoaster-b-claude-opus-4-6": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "ed32c8cf650807fea209c11e26f541de0a809d0bace47c0cd54bdd567ea74edb",
+    "license": "LICENSE",
+    "entrySha256": "51948032bfc32aafac5bb5fe2613b735dec945285396c0e3e1b04fe381d93966",
+    "requested": "opus-4.6",
+    "effective": "opus-4.6",
+    "harness": "antigravity · high"
+  },
+  "rollercoaster-a-claude-opus-4-6": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "83c246dd3c51843200395392c3d28257adb1c8aeab7f97446c1472b8b513ad19",
+    "license": "LICENSE",
+    "entrySha256": "9cd4bf211bf3dad92391b8088d12317f065597cd3416aefb0c34e19677ea89be",
+    "requested": "opus-4.6",
+    "effective": "opus-4.6",
+    "harness": "antigravity · high"
+  },
+  "rollercoaster-c-muse-spark-1-3": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "60d1f288500f4989777dff8f5489adea63e84744a6d05a57c883663ff1693391",
+    "license": "LICENSE",
+    "entrySha256": "b4053d1273bc4d7da415a97572393e918193e08e188381a29127ca0952c1e27d",
+    "requested": "muse-spark-1.3",
+    "effective": "muse-spark-1.3",
+    "harness": "opencode"
+  },
+  "rollercoaster-b-muse-spark-1-3": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "501df78db32a36252e090d373337ea6f184166566a291907cb8045d1e838bdeb",
+    "license": "LICENSE",
+    "entrySha256": "9e9ab1941a88e9671cc50c87517e615b007dffdf64ef4d6a700264ffc69acceb",
+    "requested": "muse-spark-1.3",
+    "effective": "muse-spark-1.3",
+    "harness": "opencode"
+  },
+  "rollercoaster-a-muse-spark-1-3": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "e0defe3bf89e4b37335540fdf28c94c4a7e5808bcca66bdeeabc6e6d87dce762",
+    "license": "LICENSE",
+    "entrySha256": "51bfc437c6df2409d6ed0b61d8bb4caae53e36b00cfdc44b5c3e6c5321694bd8",
+    "requested": "muse-spark-1.3",
+    "effective": "muse-spark-1.3",
+    "harness": "opencode"
+  },
+  "rollercoaster-c-kimi-k3": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "2e647b6bc31a3c1a28db08ed17df841b5951cca222930617ff71e01730d496af",
+    "license": "LICENSE",
+    "entrySha256": "74045f7d925f59cf62ab3966a7fb45da2a3879486cd1b0661bb700ac128a3f26",
+    "requested": "kimi-k3-max",
+    "effective": "kimi-k3-max",
+    "harness": "cursor"
+  },
+  "rollercoaster-b-kimi-k3": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "509050b41862d4d4bdce83ad319ae192985cb8e7176d1258690188cc96270dcf",
+    "license": "LICENSE",
+    "entrySha256": "180f795d19e48aa384014e0d14172e6f8a8c7d74502fe481146b24f9a9e91656",
+    "requested": "kimi-k3-max",
+    "effective": "kimi-k3-max",
+    "harness": "cursor"
+  },
+  "rollercoaster-a-kimi-k3": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "8751c221586e3eb09b4448cce489735c8a498a03cad19845c8278ae561287949",
+    "license": "LICENSE",
+    "entrySha256": "b5bc9e50858cc57cd5eb5e7984c565f7e88b75352ae6ba3c51ac30d7a196295d",
+    "requested": "kimi-k3-max",
+    "effective": "kimi-k3-max",
+    "harness": "cursor"
+  },
+  "rollercoaster-c-hy3": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "7ba22757a1f68bbc2530d8cc921247472fe304c8fe3220e955bcde44657b77e6",
+    "license": "LICENSE",
+    "entrySha256": "b99696c299f92cbe02ab017f8c7ee6eff7151c5e71e6f791bdc5064bce86de5d",
+    "requested": "hy3",
+    "effective": "hy3",
+    "harness": "opencode"
+  },
+  "rollercoaster-a-hy3": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "59a5b586639b7b95179f64c255d2e54c5b50d84596c6917b297877c9fd931302",
+    "license": "LICENSE",
+    "entrySha256": "e97d8fa93bdf9e2af59c3a555db99103f51063c3cfc9b5fec2e0302bac0a0f48",
+    "requested": "hy3",
+    "effective": "hy3",
+    "harness": "opencode"
+  },
+  "rollercoaster-c-grok-4-7": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "2eda0d361453f5da088f1c7f2f247b8e6d8dfdfccc6a6e44c709d985c590c379",
+    "license": "LICENSE",
+    "entrySha256": "880534d452abfeefeff579ed7db6ad7829b41170c0ad98efcc88a7962c265d97",
+    "requested": "grok-4.7-xhigh",
+    "effective": "grok-4.7-build",
+    "harness": "grok · xhigh"
+  },
+  "rollercoaster-b-grok-4-7": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "3cc671a19db8866be9228eab7dca6122e1d16dd24a0ba83fffe463684bfef046",
+    "license": "LICENSE",
+    "entrySha256": "35ffdff2a1e0443690d9628c74e46e6088646fc885b8fc6cf4c491e8ebe9e9f0",
+    "requested": "grok-4.7-xhigh",
+    "effective": "grok-4.7-build",
+    "harness": "grok · xhigh"
+  },
+  "rollercoaster-a-grok-4-7": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "1debaaec2eaa360e22d7cac118588b8f2641fa660f6372b4d913b84d527835b1",
+    "license": "LICENSE",
+    "entrySha256": "706f619d36f0a61c0e396091a19a3757a485842623249ea8e8a4cd232f735b9a",
+    "requested": "grok-4.7-xhigh",
+    "effective": "grok-4.7-build",
+    "harness": "grok · xhigh"
+  },
+  "rollercoaster-a-grok-4-6": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "8578891257f2aa8fcacdfcbc39f989142d4b5de67d705e7035af10b5d0f765eb",
+    "license": "LICENSE",
+    "entrySha256": "7be0043ff626c16fc68e05a5a9b1f1fb36294ffe7937156705c38b3a7e4ce258",
+    "requested": "grok-4.6",
+    "effective": "not captured",
+    "harness": "cursor"
+  },
+  "rollercoaster-c-grok-4-6": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "a01e03ed68aad43aa54fa9a0a59566579c994e58159a13f375f86a703247ba23",
+    "license": "LICENSE",
+    "entrySha256": "4bce4e528acd97a30df99fcb3195e472b569a71b939e198d6fa1a63161634a15",
+    "requested": "grok-4.6-xhigh",
+    "effective": "grok-4.6",
+    "harness": "grok · xhigh"
+  },
+  "rollercoaster-b-grok-4-6": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "240479f214dac06f8a0cbbd126135fc8a012a85d403db751b7716daefd0cbe1d",
+    "license": "LICENSE",
+    "entrySha256": "39b85cf8a427b1a07e900972b3c382655ce9c75fa34d16989f70780d1e462592",
+    "requested": "grok-4.6-xhigh",
+    "effective": "grok-4.6",
+    "harness": "grok · xhigh"
+  },
+  "rollercoaster-a-grok-4-5": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "4b7ce0ba2e9f056033e58193fdd462809784d6337683a584ded79a6d81b88b5f",
+    "license": "LICENSE",
+    "entrySha256": "ce5f64c2eb8be0669432cef2fd8bee7ec8a69d7f5c9337ce82b0ab308eb4dece",
+    "requested": "grok-4.5",
+    "effective": "cursor-grok-4.5-high-fast",
+    "harness": "cursor"
+  },
+  "rollercoaster-c-grok-4-5": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "6a8ddd887b4d4dd8d7caf15fe32741982ce8f4aecfcc9ea559320a9516fa029f",
+    "license": "LICENSE",
+    "entrySha256": "53077720b42d075affb2fea802fcf98c052b15d5d4e821575d78152868e66b12",
+    "requested": "grok-4.5-high",
+    "effective": "grok-4.5",
+    "harness": "grok · high"
+  },
+  "rollercoaster-b-grok-4-5": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "1f09ebd2d60724ed239b610fce0615e141806ff9cff972671df0900c4e477772",
+    "license": "LICENSE",
+    "entrySha256": "7ae339f315d1c2257bf2a7b131946161fa8cd00ca0a108cc58f9fc533b4fd772",
+    "requested": "grok-4.5-high",
+    "effective": "grok-4.5",
+    "harness": "grok · high"
+  },
+  "rollercoaster-c-gpt-6-3-astra": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "0e1557280d7ce8c9251f4ed0a28db97d3aea7d94eddaa3addc5df15e3b209e25",
+    "license": "LICENSE",
+    "entrySha256": "683a3994f938ebf182233f2384d0971c3d631c3528cf07734c26853e2f42a18f",
+    "requested": "gpt-6.3-astra",
+    "effective": "gpt-6.3-astra",
+    "harness": "codex · medium"
+  },
+  "rollercoaster-b-gpt-6-3-astra": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "2f654258383f6df0c9f15ff4bf263a624edac360051e0537b6e3c01e85a95b73",
+    "license": "LICENSE",
+    "entrySha256": "da0608421037fb22d7910a2a3a55ad2c88e6df524f892a0f50af9c316f3e1f8a",
+    "requested": "gpt-6.3-astra",
+    "effective": "gpt-6.3-astra",
+    "harness": "codex · medium"
+  },
+  "rollercoaster-a-gpt-6-3-astra": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "6291b01100833b10c4c8cb2eb8f53b4787c3f2fd32108416ba32d4e1f249e6e3",
+    "license": "LICENSE",
+    "entrySha256": "1b9808b256fd3095108bd0e0b21d37ee776e08bd1b3bb13026768035511a1593",
+    "requested": "gpt-6.3-astra",
+    "effective": "gpt-6.3-astra",
+    "harness": "codex · medium"
+  },
+  "rollercoaster-c-gpt-6-2-sol": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "4c000117a39ccee206f8aa51829e9281757a46d5e4fe9888dad379a73130e2e7",
+    "license": "LICENSE",
+    "entrySha256": "edc92324898210aba07d05a503102bc7879279e01613c912edb99eb789344da3",
+    "requested": "gpt-6.2-sol-max",
+    "effective": "gpt-6.2-sol",
+    "harness": "codex · max"
+  },
+  "rollercoaster-b-gpt-6-2-sol": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "a7fcb3e88cd1bb06b342d9b66ebcde0892cfc6a492b68c6fcdd39a0ffd8616b5",
+    "license": "LICENSE",
+    "entrySha256": "2a594167cab29efc193a11ac5867384f547fb43e6f456ed2b1849f99c61f4ebd",
+    "requested": "gpt-6.2-sol-max",
+    "effective": "gpt-6.2-sol",
+    "harness": "codex · max"
+  },
+  "rollercoaster-a-gpt-6-2-sol": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "822415c5ffcdda36172e0f8697f86fbac4cce40dce14fb4284e621032ad46831",
+    "license": "LICENSE",
+    "entrySha256": "c10b69b6dc23ad9195845150c788be504ea74a475a12d489895978f9be7528a9",
+    "requested": "gpt-6.2-sol-max",
+    "effective": "gpt-6.2-sol",
+    "harness": "codex · max"
+  },
+  "rollercoaster-c-gpt-6-2-astra": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "e8f3e53807aac201ae078ae6402a5e8ebee9d66c187125d041b398df5e0d187a",
+    "license": "LICENSE",
+    "entrySha256": "c68c4678c7a632d25e480b2e09fac6cd3ae1db04288fcfcedd879ab9544f5ead",
+    "requested": "gpt-6.2-astra-max",
+    "effective": "gpt-6.2-astra",
+    "harness": "codex · max"
+  },
+  "rollercoaster-b-gpt-6-2-astra": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "ddd7eea3db1d15d042adb14ec2587c18ee3c96d9aeef010e6cf478a0c39f0cf0",
+    "license": "LICENSE",
+    "entrySha256": "6c875c731d45065dcbaa9602c63034791551f1c7c8262224c77166c307526c4c",
+    "requested": "gpt-6.2-astra-max",
+    "effective": "gpt-6.2-astra",
+    "harness": "codex · max"
+  },
+  "rollercoaster-a-gpt-6-2-astra": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "52ce66385ef7f422d128accbed3e6fbaa5282e822cec881ca2c475bb6adb1ca2",
+    "license": "LICENSE",
+    "entrySha256": "5f3bb98f68f9fa5286d219af7265a4ce9ca948c507ac3d9140bec1041bca6244",
+    "requested": "gpt-6.2-astra-max",
+    "effective": "gpt-6.2-astra",
+    "harness": "codex · max"
+  },
+  "rollercoaster-c-gpt-6-1-terra": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "e75922fd64ff36e17512c1e4fd2074d095d0f816d819e347d63d34767cfda031",
+    "license": "LICENSE",
+    "entrySha256": "2f89a796f5c6d4809b3c5359d6b7f8516b6d2b2595e8c20718f19352c5d2979d",
+    "requested": "gpt-6.1-terra-max",
+    "effective": "gpt-6.1-terra",
+    "harness": "Codex · max"
+  },
+  "rollercoaster-b-gpt-6-1-terra": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "6dc82e9ed3ba1330547df30b552924dd451d374cf9651fa88a5a6d55b7aaf727",
+    "license": "LICENSE",
+    "entrySha256": "2349e3b39cb2b035d2ec2b4f18ea869759029222ebe12e8a812f2e580e1c0555",
+    "requested": "gpt-6.1-terra-max",
+    "effective": "gpt-6.1-terra",
+    "harness": "Codex · max"
+  },
+  "rollercoaster-a-gpt-6-1-terra": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "d74f8d83aff6c8ac86581ba02c5b57f7853e2a658cac1d98a8fd1bd7f957876b",
+    "license": "LICENSE",
+    "entrySha256": "cbfc6f0b6c2bc077ec4b709db29b060c0e09b647fcbd3201cf11dbe6009352d8",
+    "requested": "gpt-6.1-terra-max",
+    "effective": "gpt-6.1-terra",
+    "harness": "Codex · max"
+  },
+  "rollercoaster-c-gpt-6-1-sol": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "13a8df1c727f4b4288f5c11854ec387fb757cd6c7066e8f71faf4d60e0c7492b",
+    "license": "LICENSE",
+    "entrySha256": "a03753d76c921487c2b0378bdc16ff3760ae95f0a640c897703b5517f3651759",
+    "requested": "gpt-6.1-sol-max",
+    "effective": "gpt-6.1-sol",
+    "harness": "codex-app · max"
+  },
+  "rollercoaster-b-gpt-6-1-sol": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "46272650b050b4b4632efd2907c6ddc44906b355191060e55362c0ed6660d093",
+    "license": "LICENSE",
+    "entrySha256": "81ad4b06076cdd8f22ab33d2533a758f9bd7f72a4efadc7eeed4a8175e1017eb",
+    "requested": "gpt-6.1-sol-max",
+    "effective": "gpt-6.1-sol",
+    "harness": "codex-app · max"
+  },
+  "rollercoaster-a-gpt-6-1-sol": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "ee0a066110742ed350170022326ac40d9425b67e3aa489fe39918367231d4071",
+    "license": "LICENSE",
+    "entrySha256": "309f8fef9e4d3062865bce969dc02a37b60ce4c6da88e36ab3657178dd9fcd26",
+    "requested": "gpt-6.1-sol-max",
+    "effective": "gpt-6.1-sol",
+    "harness": "codex-app · max"
+  },
+  "rollercoaster-c-gpt-6-sol": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "4bb8eaf18d9f1ba45f6f52e47e450305f316853b26e4b5a060a643c7ad68a9bd",
+    "license": "LICENSE",
+    "entrySha256": "aa985c79972f65fbe536b3b9d8f7e24356cf76ad8a42c6fe35f808604827a17f",
+    "requested": "gpt-6-sol-max",
+    "effective": "gpt-6-sol",
+    "harness": "codex-app · max"
+  },
+  "rollercoaster-b-gpt-6-sol": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "6ec470e9eaa340739e00f0f3cdbc5bf7413b3b07283770046245a4846a31ab2f",
+    "license": "LICENSE",
+    "entrySha256": "d93c5bc7cdadf7923f248b99a3ea62769b5c7258ec00b08e1d7e56a625ba1f49",
+    "requested": "gpt-6-sol-max",
+    "effective": "gpt-6-sol",
+    "harness": "codex-app · max"
+  },
+  "rollercoaster-a-gpt-6-sol": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "9671ec0207d1dfa8019544ef15830e21a802734af9de162dbba22acdbfb106e9",
+    "license": "LICENSE",
+    "entrySha256": "1ca5220992f55073398a042ec1766685ee07569a9a0340f15c1bd4948e321360",
+    "requested": "gpt-6-sol-max",
+    "effective": "gpt-6-sol",
+    "harness": "codex-app · max"
+  },
+  "rollercoaster-c-gpt-6-luna": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "b25f7c4300696da909acc9c12ebe2eb60ae88646f4709501c14789e67938ca77",
+    "license": "LICENSE",
+    "entrySha256": "f83bf41d56ff4613793fe84fd83d72794e43fcbe610a3aa936226bb48f3c8c22",
+    "requested": "gpt-6-luna-max",
+    "effective": "gpt-6-luna",
+    "harness": "codex-app · max"
+  },
+  "rollercoaster-b-gpt-6-luna": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "8cc10db4a1a82be66ba0b8330566d00bb873c43e7c7d0e09e59d2cb6abc4ee2d",
+    "license": "LICENSE",
+    "entrySha256": "5413533956e2894065c72644429b89f2a26ae08bcd770d9a090c6e70213bc62c",
+    "requested": "gpt-6-luna-max",
+    "effective": "gpt-6-luna",
+    "harness": "codex-app · max"
+  },
+  "rollercoaster-a-gpt-6-luna": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "ed325c9e3ed526c92dd8c958f16863f53243651171eb23836b44ce022ffcd2d7",
+    "license": "LICENSE",
+    "entrySha256": "c34cb22c13fa54b4eba6d369ed7917f9bc7953d111604a12f727f4876717e959",
+    "requested": "gpt-6-luna-max",
+    "effective": "gpt-6-luna",
+    "harness": "codex-app · max"
+  },
+  "rollercoaster-c-gpt-6-astra": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "51a846f4c801187438a31b83ed6290f106f2489e103d5031e7c2ef55c23f0b68",
+    "license": "LICENSE",
+    "entrySha256": "9b8edbb0ebb21d345ce61e88d96a3b28bca32af214cbd9b717545229b9d7e98a",
+    "requested": "gpt-6-astra",
+    "effective": "vega-alpha",
+    "harness": "codex-subagent · high"
+  },
+  "rollercoaster-b-gpt-6-astra": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "05351f6c481e19981fcd2ec45cd265475b0098e97fb7e0a8d1fc1be6c2c2d7d0",
+    "license": "LICENSE",
+    "entrySha256": "1179993897cf6b1570eda5e90678529f6318f9b55c7bd28ccbae1af5e1eed3ef",
+    "requested": "gpt-6-astra",
+    "effective": "vega-alpha",
+    "harness": "codex-subagent · high"
+  },
+  "rollercoaster-a-gpt-6-astra": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "e2e346b2e942c338366cefd4432c93b57abac9586233a6fb1a911b22adc702c7",
+    "license": "LICENSE",
+    "entrySha256": "0a3a6f090bf8d40d03e58668d4988473331699a9ebee454089316d8af3612c3f",
+    "requested": "gpt-6-astra",
+    "effective": "vega-alpha",
+    "harness": "codex-subagent · high"
+  },
+  "rollercoaster-a-gpt-5-6-terra": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "4b71b93e8aa0bcbf74bd317c6edc8355afff3472fe0a13abac9c402612475e5c",
+    "license": "LICENSE",
+    "entrySha256": "fe8af6583d02542659bbf7a916ed31a134c06e2e3c86b260db2c163700c46a9f",
+    "requested": "gpt-5.6-terra-xhigh",
+    "effective": "gpt-5.6-terra",
+    "harness": "codex-app · xhigh"
+  },
+  "rollercoaster-c-gpt-5-6-terra": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "da34c93d51fe9c97fe46a6f0bbd802071f4b8d8a0abb4bdffa0ccc3d7723e435",
+    "license": "LICENSE",
+    "entrySha256": "a166a9bdc9beb45fdeb155dd85d3e3b10fb591b960c0c1e3b664162a1f477c60",
+    "requested": "gpt-5.6-terra-max",
+    "effective": "gpt-5.6-terra",
+    "harness": "codex-app · max"
+  },
+  "rollercoaster-b-gpt-5-6-terra": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "c8f0970dc5caecdd02e698a02ea85625c222ee0cf25250b1eddcf94f1dcb2888",
+    "license": "LICENSE",
+    "entrySha256": "4a769be0fe103cacea705322fe59275216c6872e41e2b8e04dc4af93edbc7526",
+    "requested": "gpt-5.6-terra-max",
+    "effective": "gpt-5.6-terra",
+    "harness": "codex-app · max"
+  },
+  "rollercoaster-c-gpt-5-6-sol": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "94ffad3c886e6960e01b9bc6ded17732f17d674e7099e600b786439039505a3b",
+    "license": "LICENSE",
+    "entrySha256": "c971aa99410cedaa5cc1399da1650abb7f288e8b5d7f32959e8f1e0181274dc6",
+    "requested": "gpt-5.6-sol-max",
+    "effective": "gpt-5.6-sol",
+    "harness": "codex-app · max"
+  },
+  "rollercoaster-b-gpt-5-6-sol": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "25b5fdc9d8c591ae309731c88f1cb899305f2e0b837938bc73f8fd33589865aa",
+    "license": "LICENSE",
+    "entrySha256": "0e442211aa11d082c8a58f609e79b384fcefb18114ed3263f8badd64ef1bc736",
+    "requested": "gpt-5.6-sol-max",
+    "effective": "gpt-5.6-sol",
+    "harness": "codex-app · max"
+  },
+  "rollercoaster-a-gpt-5-6-sol": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "02df54b4d74c74ffbb738267fe553e5cb83ee696a9a1ec9326b6927639c68528",
+    "license": "LICENSE",
+    "entrySha256": "a54468592b920eb8263e9bea7d8a8b609db2c318d33d4b0803b2b8954f47972e",
+    "requested": "gpt-5.6-sol-max",
+    "effective": "gpt-5.6-sol",
+    "harness": "codex-app · max"
+  },
+  "rollercoaster-c-gpt-5-6-luna": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "e20dd3e7b61045990b431dc8adfbc703ff47e29e0b992f5ff89c5e3fc43b8dcf",
+    "license": "LICENSE",
+    "entrySha256": "5645a2735f05be6398a271dd5dc9f077573a5934286ccfe8ed83f343a4a23b34",
+    "requested": "gpt-5.6-luna-max",
+    "effective": "gpt-5.6-luna",
+    "harness": "codex-app · max"
+  },
+  "rollercoaster-b-gpt-5-6-luna": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "1610d44dc5fd13c01d88b6a5ff29a9182b5ad6718fccc3f4d939834df6e367c9",
+    "license": "LICENSE",
+    "entrySha256": "d22689bd29e39c02aa61a09bc8e2ea4f110b013d32e14db8685470e94ce83e47",
+    "requested": "gpt-5.6-luna-max",
+    "effective": "gpt-5.6-luna",
+    "harness": "codex-app · max"
+  },
+  "rollercoaster-a-gpt-5-6-luna": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "d79c8dd4b083eba93c845ce1aa32808555ca0eef5e466369a43588ba3d4a5295",
+    "license": "LICENSE",
+    "entrySha256": "0fac3751331d2ae48421d3d31b22d2553ec5ea8e98ae114535434efcf614752c",
+    "requested": "gpt-5.6-luna-max",
+    "effective": "gpt-5.6-luna",
+    "harness": "codex-app · max"
+  },
+  "rollercoaster-b-gpt-5-3-codex-spark": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "0ac0d7d316dac0a44748f4bdf0a3ee6918fc18235bc34308820a2c23fd4c88c0",
+    "license": "LICENSE",
+    "entrySha256": "2cff2e36448289774a470891183e18d50bf2ac324c71b3784f715c99353992bc",
+    "requested": "gpt-5.3-codex-spark",
+    "effective": "gpt-5.3-codex-spark",
+    "harness": "codex-app"
+  },
+  "rollercoaster-a-gpt-5-3-codex-spark": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "ee7ffe3fbe4ea8ad98419c6a0a19de8e77741ab083168353481ef3b92e84ba08",
+    "license": "LICENSE",
+    "entrySha256": "48cffabe5e3b46b5f1a13f39e0521340afd6450618d1dfaa66d399cf0d6da8d6",
+    "requested": "gpt-5.3-codex-spark",
+    "effective": "gpt-5.3-codex-spark",
+    "harness": "codex-app"
+  },
+  "rollercoaster-c-glm-5-4": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "09228793fbadba3aa0906a4cfbd45d373fc8073558f5264badb1428aa695b714",
+    "license": "LICENSE",
+    "entrySha256": "84bfe0cc50cdd081f31f34100cd09d69a19bb155fd07f3ad9215626e55f10191",
+    "requested": "glm-5.4-max",
+    "effective": "account:zai-individual-coding-plan/GLM-5.4",
+    "harness": "zcode · max"
+  },
+  "rollercoaster-b-glm-5-4": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "6b47ce5e700a86a47dd83abf054a211bebc120b3ae0a6f3c3b61de0755870a4a",
+    "license": "LICENSE",
+    "entrySha256": "7a4eda454e8be0ea15bc184594f7ad5689f08d1efb5d557cf0ebcabc58639c55",
+    "requested": "glm-5.4-max",
+    "effective": "account:zai-individual-coding-plan/GLM-5.4",
+    "harness": "zcode · max"
+  },
+  "rollercoaster-b-glm-5-3": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "79ec98e3de0e5d883a71824a4b3b08d1a0b77723860869839005bdd1c4f1b0fe",
+    "license": "LICENSE",
+    "entrySha256": "d788f9e5eeea8190aea11a3b4e5477f842019487e5f37783f3c52098fb41bb04",
+    "requested": "glm-5.3-max",
+    "effective": "builtin:zai-coding-plan/GLM-5.3",
+    "harness": "zcode"
+  },
+  "rollercoaster-a-glm-5-3": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "82eeb04fb2be9edbbc96539f7b7ff8554e111df0726b4369e71464f2f57c62fe",
+    "license": "LICENSE",
+    "entrySha256": "4b3b38f8d0bc60d528497eb0303ec994cba504e0ef1fe3d159ae35804b6091a1",
+    "requested": "glm-5.3-max",
+    "effective": "builtin:zai-coding-plan/GLM-5.3",
+    "harness": "zcode"
+  },
+  "rollercoaster-c-gemini-4-neon": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "5dc3ba1bffad7a2dcf33a26fdc81fab9034d468ae77a611347ebae046dbd648e",
+    "license": "LICENSE",
+    "entrySha256": "a76d264f7cb9457de3f6fa4241027594d7c6a1aef4ab15f5a42595e5fd709d15",
+    "requested": "gemini-4-neon-xhigh",
+    "effective": "gemini-4-neon",
+    "harness": "antigravity-cli · xhigh"
+  },
+  "rollercoaster-b-gemini-4-neon": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "d193de5abcd60eb318cfe4914aefbe3942319beca1b9b421d13121f414506e18",
+    "license": "LICENSE",
+    "entrySha256": "8672248392f47856c48481175224971cae799a5381c7d0f89fc0b670daea93d1",
+    "requested": "gemini-4-neon-xhigh",
+    "effective": "gemini-4-neon",
+    "harness": "antigravity-cli · xhigh"
+  },
+  "rollercoaster-c-gemini-3-8-flash": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "ae9137454fd03b93785dd276af4b181ea95291a1e7a7fa0ed16ff984e82bd796",
+    "license": "LICENSE",
+    "entrySha256": "9598fc1a56fddd4842f5a7cd5da66e1bfeaeeaaa30bd88f4b6f899274e7d1d19",
+    "requested": "gemini-3.8-flash-high",
+    "effective": "gemini-3.8-flash",
+    "harness": "antigravity · high"
+  },
+  "rollercoaster-a-gemini-3-8-flash": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "90fceeaa77fcf4235d6859969b1258aafc648d3fd3a6e7b92361908549e8da6c",
+    "license": "LICENSE",
+    "entrySha256": "15bb1be8948a84415629d1a3a5acf989b045cf6582476bc825a6e2a0982af8a0",
+    "requested": "gemini-3.8-flash-high",
+    "effective": "gemini-3.8-flash",
+    "harness": "antigravity · high"
+  },
+  "rollercoaster-c-gemini-3-7-flash": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "989dd462bc11c697f09abc8ebaeb517d74be3ca081e1a3b9c61514680c29079d",
+    "license": "LICENSE",
+    "entrySha256": "56076b9497b604c60cb6cf586892d1047e3de7df57d123bc352a21bf2ce79a04",
+    "requested": "gemini-3.7-flash",
+    "effective": "gemini-3.7-flash",
+    "harness": "antigravity-cli · high"
+  },
+  "rollercoaster-b-gemini-3-7-flash": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "b8676cb8fa90a655321907931aa07a69da6b8fcfe517627d67089a083a146393",
+    "license": "LICENSE",
+    "entrySha256": "e9a8c7a9c50d3ea55037d7bd62ffbad00f63d0452949eceec36c329c7223a3ca",
+    "requested": "gemini-3.7-flash",
+    "effective": "gemini-3.7-flash",
+    "harness": "antigravity-cli · high"
+  },
+  "rollercoaster-a-gemini-3-7-flash": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "6ec992f883f8c2f0500f32299131a5cf455bc6908a249a20f0e6ee9d0770d092",
+    "license": "LICENSE",
+    "entrySha256": "9ea742edb20395e9b0a3c229c8546a2bbdbd46d839c035e8bd78c28724eb24aa",
+    "requested": "gemini-3.7-flash",
+    "effective": "gemini-3.7-flash",
+    "harness": "antigravity-cli · high"
+  },
+  "rollercoaster-c-gemini-3-1-pro": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "7ee29f092c547dd9f2473e443e5224b8f62a2ea1876e73ace42c043c337fe49c",
+    "license": "LICENSE",
+    "entrySha256": "88b369599733756ede2ff2f1950afea414a2259bd6bb1d4ba6487f5368d9554c",
+    "requested": "gemini-3.1-pro",
+    "effective": "gemini-3.1-pro",
+    "harness": "antigravity-cli · high"
+  },
+  "rollercoaster-b-gemini-3-1-pro": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "21094d45ac3ab8c371a446845ccc96df68077a9accc3ad9bd48cd15f1d42343d",
+    "license": "LICENSE",
+    "entrySha256": "5f316c594a6c0c0f8509e0d8025b5c266cbafc0ee21c30cd24639fbaed7c9c6c",
+    "requested": "gemini-3.1-pro",
+    "effective": "gemini-3.1-pro",
+    "harness": "antigravity-cli · high"
+  },
+  "rollercoaster-a-gemini-3-1-pro": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "80cca194446c4badf3c42e1e438bb980d714ec6235a292b180f998d7f1c88e25",
+    "license": "LICENSE",
+    "entrySha256": "2e67f43335157854f6defebc4decff403e87609baabb461d27d6acf166c5e6de",
+    "requested": "gemini-3.1-pro",
+    "effective": "gemini-3.1-pro",
+    "harness": "antigravity-cli · high"
+  },
+  "rollercoaster-c-deepseek-v4-flash": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "c3d62b44327e4cd2c9951b889a21154a7c5498819e6bcffeaa4e3f2cd76c4863",
+    "license": "LICENSE",
+    "entrySha256": "2b7695106cb62dc6ec5431f2c2882eccc60ad59dd3bc59fc7efee9f35280cd1c",
+    "requested": "deepseek-v4-flash-high",
+    "effective": "not captured",
+    "harness": "opencode"
+  },
+  "rollercoaster-b-deepseek-v4-flash": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "ebd0f7abb8cb02cb7bccd730212fe8396276a8aeea74d89649d636d31596c304",
+    "license": "LICENSE",
+    "entrySha256": "c2207c6aa016c3214231a3f7692e89769f002265844d3e7829b348ab91d7e847",
+    "requested": "deepseek-v4-flash-high",
+    "effective": "not captured",
+    "harness": "opencode"
+  },
+  "rollercoaster-c-composer-2-5": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "5334ce8305a7959e97b05631ba7ce2af9b84932a5eb512c4a317252d382f12ed",
+    "license": "LICENSE",
+    "entrySha256": "7768a551e848c1a6d0cdf8fd14c1206d52cacb38fbfebe292cff151bc2d9ce86",
+    "requested": "composer-2.5",
+    "effective": "composer-2.5-fast",
+    "harness": "cursor"
+  },
+  "rollercoaster-b-composer-2-5": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "094d8784215e80197c2e6889dcc87087923ae6434799e40a082e7124a537a8b6",
+    "license": "LICENSE",
+    "entrySha256": "ed12d574683205d81558f1d5aab06130e6dc482ef4ba6bae8787f2ac66cafecd",
+    "requested": "composer-2.5",
+    "effective": "composer-2.5-fast",
+    "harness": "cursor"
+  },
+  "rollercoaster-a-composer-2-5": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "c92fc2349e7d94e5e1046e9549e330eb467dc29600df8c8c209188c8e4db1cfe",
+    "license": "LICENSE",
+    "entrySha256": "d43935911a468094d7ec4c11df2cad57d5df38cf9ca4f0bfff92b43f5e804a8e",
+    "requested": "composer-2.5",
+    "effective": "composer-2.5-fast",
+    "harness": "cursor"
+  },
+  "rollercoaster-c-claude-sonnet-5-5": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "fa634f5f4dfa533214d3844d1bdc76655ae798d01ccd7d3662644f2e1beec396",
+    "license": "LICENSE",
+    "entrySha256": "490dd23b9097cd151aa44bc4ee71ab35231aab273105c6ac5bc8fff61517e330",
+    "requested": "claude-sonnet-5-5",
+    "effective": "claude-sonnet-5-5",
+    "harness": "claude-code"
+  },
+  "rollercoaster-b-claude-sonnet-5-5": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "f7f1763ea7c39a9c92fbcd4996ac4983bf3a42bff74629a6f2c87dca471cc412",
+    "license": "LICENSE",
+    "entrySha256": "89c23c2284ff9a609f89aef86f35981709844bd632b7342464a7c57c8f0d5c24",
+    "requested": "claude-sonnet-5-5",
+    "effective": "claude-sonnet-5-5",
+    "harness": "claude-code"
+  },
+  "rollercoaster-a-claude-sonnet-5-5": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "407f964b2fb5f50f45ffe38c434d49f02a4d97ce4a4e6d31023a79ac1e065400",
+    "license": "LICENSE",
+    "entrySha256": "97e6759f4dce2b2d0f74adc45c3cd975dc76626330e6f5fcd4cf4144e2b6c93b",
+    "requested": "claude-sonnet-5-5",
+    "effective": "claude-sonnet-5-5",
+    "harness": "claude-code"
+  },
+  "rollercoaster-c-claude-opus-5": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "87aaebe7f76eb2c6da0084d68a7078ce38a68c7fc254897187aa739c48e0dcc7",
+    "license": "LICENSE",
+    "entrySha256": "bfddb655c2367029f9dc463963f38cd08e164cf434254bfac5b2b182173f08df",
+    "requested": "claude-opus-5-high",
+    "effective": "claude-opus-5-high",
+    "harness": "claude-code · high"
+  },
+  "rollercoaster-b-claude-opus-5": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "46590c654e6985d4ba60b289d23f9963ed333278b59c09fee9d14d99a9709024",
+    "license": "LICENSE",
+    "entrySha256": "f58aa9936a22694c11b384d6272fd34dc494d36ffd50cdb17a472a4788f78edc",
+    "requested": "claude-opus-5-high",
+    "effective": "claude-opus-5-high",
+    "harness": "claude-code · high"
+  },
+  "rollercoaster-a-claude-opus-5": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "c6f8acde85215ad07bf8fa61a19e13f17100688be78b86901476aca848f10eae",
+    "license": "LICENSE",
+    "entrySha256": "c6f9df90be8d879b6977b79bd8042152bdd530971db3d9f586774945899275e1",
+    "requested": "claude-opus-5-high",
+    "effective": "claude-opus-5-high",
+    "harness": "claude-code · high"
+  },
+  "rollercoaster-c-claude-opus-5-5": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "a2abde6f8874b1f1856132d1ee2866e822ed608b3ecd0189f02b55bdcb407032",
+    "license": "LICENSE",
+    "entrySha256": "609d606a9d3197ac516e9776f67a236a16591392eb0f8147fcfbd4abd9db2539",
+    "requested": "claude-opus-5-5-high",
+    "effective": "claude-opus-5-5",
+    "harness": "claude-code · high"
+  },
+  "rollercoaster-b-claude-opus-5-5": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "8daed9e7d8006a3fd420d29fb4361a297f8924e121f6e2b302410a7e77c4a6b8",
+    "license": "LICENSE",
+    "entrySha256": "339efb728b924070e3fe0d25b02e0ff96218c3e6025e73541e5428ff92aee125",
+    "requested": "claude-opus-5-5-high",
+    "effective": "claude-opus-5-5",
+    "harness": "claude-code · high"
+  },
+  "rollercoaster-a-claude-opus-5-5": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "029d834a436c742e26793a687388a625273d39ee30171ee6ac27d0e5012a79c3",
+    "license": "LICENSE",
+    "entrySha256": "62820b374e0e902f14a1da2c2971c24eb7448e3f0825be646d75a799a92a4391",
+    "requested": "claude-opus-5-5-high",
+    "effective": "claude-opus-5-5",
+    "harness": "claude-code · high"
+  },
+  "rollercoaster-c-claude-haiku-5-5": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "0ccfbbdbb672e384423985e2b0a78947f73c050a3b2303874bc4f66483d42eae",
+    "license": "LICENSE",
+    "entrySha256": "8d927deb93ce1cd49e7d22820b1be3c9eeee1e739021f5397f5b908cddf82acc",
+    "requested": "claude-haiku-5-5",
+    "effective": "claude-haiku-5-5",
+    "harness": "claude-code"
+  },
+  "rollercoaster-b-claude-haiku-5-5": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "f1ca694aaeba4241a455bf3a228fe01725c12532aace5aa1704a7f16765be82e",
+    "license": "LICENSE",
+    "entrySha256": "3d28079e4382d0f1b567a7b90722e63292552e531190bd80cb8ff7580e9c414c",
+    "requested": "claude-haiku-5-5",
+    "effective": "claude-haiku-5-5",
+    "harness": "claude-code"
+  },
+  "rollercoaster-a-claude-haiku-5-5": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "187780b22cdc2f1431dbae7affbcd18d1eaa26901e2d13890bcabc9b684b76be",
+    "license": "LICENSE",
+    "entrySha256": "3ba75d8a9478d235762d6b379ca7864ca9d03f9e5e3d47de2ad34049da423473",
+    "requested": "claude-haiku-5-5",
+    "effective": "claude-haiku-5-5",
+    "harness": "claude-code"
+  },
+  "rollercoaster-c-claude-fable-5": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "cafab21c4dc22d21e494b724f7b76dbfef6e51b30395f9584512a0681359e923",
+    "license": "LICENSE",
+    "entrySha256": "80e35c6d9f8bb1fc658ed09db0e3f6fbbd3dc8160cbdaa50a1805f09bec22cc3",
+    "requested": "claude-fable-5-high",
+    "effective": "claude-fable-5-high",
+    "harness": "claude-code · high"
+  },
+  "rollercoaster-b-claude-fable-5": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "5fcc41a4a7ac838051f6e9ba04505a124f4b7e361925533d7fe9686294cda861",
+    "license": "LICENSE",
+    "entrySha256": "a384c160c50b93cba2379144ef669c75c4aaeedcb626551bac1920fb4cd1d127",
+    "requested": "claude-fable-5-high",
+    "effective": "claude-fable-5-high",
+    "harness": "claude-code · high"
+  },
+  "rollercoaster-a-claude-fable-5": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "ef3f637bbddf0de6ccb9b8ae550f5de624eab149298c833040d4b685245226d2",
+    "license": "LICENSE",
+    "entrySha256": "0c6a4286e83a5c67957389d7d513e20a3ebe008691565e3a5349a7044b80c170",
+    "requested": "claude-fable-5-high",
+    "effective": "claude-fable-5-high",
+    "harness": "claude-code · high"
+  },
+  "rollercoaster-c-claude-fable-5-2": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "2d077d7f74513c56fcd5c6de00727f03be9726007d5d01d5fd7bdccea2aa2633",
+    "license": "LICENSE",
+    "entrySha256": "9bf7bfc6bf3a95a358460ef2fe227aa020c2e31f519f8b19375276046e11d493",
+    "requested": "claude-fable-5-2-high",
+    "effective": "claude-fable-5-2",
+    "harness": "claude-code · high (requested via --effort high; not reported in usage output)"
+  },
+  "rollercoaster-b-claude-fable-5-2": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "0ba706570cfc9783b0d0b7c2d8188174986bbaca755974626c11e4a4b0f1cae1",
+    "license": "LICENSE",
+    "entrySha256": "495b145755c1ad62a43601db88ecc0e760539d37e8fb44bf8d2289003f8c824c",
+    "requested": "claude-fable-5-2-high",
+    "effective": "claude-fable-5-2",
+    "harness": "claude-code · high (requested via --effort high; not reported in usage output)"
+  },
+  "rollercoaster-a-claude-fable-5-2": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "eb83f8f6f7ee1647c7f100f27c85749aa3e60357fbe15636827eafbdccfdb2b9",
+    "license": "LICENSE",
+    "entrySha256": "229ed1c278dc255e6f740da205ddfcd6efe95554f0987a312bbd17654d31831d",
+    "requested": "claude-fable-5-2-high",
+    "effective": "claude-fable-5-2",
+    "harness": "claude-code · high (requested via --effort high; not reported in usage output)"
+  },
+  "rollercoaster-c-claude-fable-5-1": {
+    "questionHash": "d67f3acf04e0e70c9d2f395531e198911a56f214d20da0e85d667adf6ac6abd9",
+    "sourceHash": "e8bb592923842e863083c480657464f4266ba9f96c4973465c9b8d5714bec971",
+    "license": "LICENSE",
+    "entrySha256": "5796f1bda7137128f8c805eab5626e41c1a773207d811bd23a8fefa68dfff6b9",
+    "requested": "claude-fable-5-1-xhigh",
+    "effective": "not captured",
+    "harness": "claude-code · xhigh"
+  },
+  "rollercoaster-b-claude-fable-5-1": {
+    "questionHash": "59364c38a5cb01fb0c58245df80cc5955882ebc674097249fb22cf4cd337e8bc",
+    "sourceHash": "235884c62965561bf05ddd22733dda7a8dc8480861eaef7012e1629c77d15ef4",
+    "license": "LICENSE",
+    "entrySha256": "499d1e0d5f4dccb38b97a864934e08aa88a3766e0ad43da48f358d244f84038b",
+    "requested": "claude-fable-5-1-xhigh",
+    "effective": "not captured",
+    "harness": "claude-code · xhigh"
+  },
+  "rollercoaster-a-claude-fable-5-1": {
+    "questionHash": "7d8f6a676d816b3820ebc647d690220420c7f1df10cfd724abb1cc4c9e9dcd31",
+    "sourceHash": "835dfb0b0784fa9a6a1682c3794ab77d5776ee8c46cf0f69b96429678917a636",
+    "license": "LICENSE",
+    "entrySha256": "dd6154e1de2125f7bd7e32d93ca6260a4e2c61cb389581475e557570b717b1c7",
+    "requested": "claude-fable-5-1-xhigh",
+    "effective": "not captured",
+    "harness": "claude-code · xhigh"
+  },
+  "fireworks-c-claude-sonnet-4-6": {
+    "questionHash": "013466579191349653497314b330486b3b1b0e199058d4b5ef216ff1f10aed2d",
+    "sourceHash": "9ecfa4168faffe29850fa0390a11fe01bbd86859fd4785237d4d04a7b9e685f8",
+    "license": "LICENSE",
+    "entrySha256": "3dd1cbc007b44c0d9a092fa98a2d556a26cae49d830ccb29d00997e1ba39effc",
+    "requested": "sonnet-4.6",
+    "effective": "sonnet-4.6",
+    "harness": "antigravity · high"
+  },
+  "fireworks-b-claude-sonnet-4-6": {
+    "questionHash": "b2f6070661363e2d67b9b39d2c7f8be03861b8ed49380d6e8cd4ed9302d7cde4",
+    "sourceHash": "3097da3086d0dc6b749b066b196f4b675fe7789b82e1769ac4e422b25dbfe91f",
+    "license": "LICENSE",
+    "entrySha256": "cd36f08ec4b141ad3ba5e119a8ddea1cce8361c662b6e97dea137ce30051144f",
+    "requested": "sonnet-4.6",
+    "effective": "sonnet-4.6",
+    "harness": "antigravity · high"
+  },
+  "fireworks-a-claude-sonnet-4-6": {
+    "questionHash": "560eafb9ce8162920878bfb22ba1c653c1e1f8808653c19f89f5e515904cc521",
+    "sourceHash": "c9f44d9aea4588b0921150e1074bf78d9080c5ea7f1ee0ce92147815f2925855",
+    "license": "LICENSE",
+    "entrySha256": "2d1a99c6a669d054d64ec71ecbd4f47d7ee455c6800269b5bdbdb2012b7e6294",
+    "requested": "sonnet-4.6",
+    "effective": "sonnet-4.6",
+    "harness": "antigravity · high"
+  },
+  "ant-colony-c-claude-sonnet-4-6": {
+    "questionHash": "db98245ccaadeb350b73aea6ae18a5b0c7c0a57e5b04ab4a73f4a5d1f29dc837",
+    "sourceHash": "b78448a9d1fab49097f2462c63de2696cdfb088a01725638a0445dde4d299f85",
+    "license": "LICENSE",
+    "entrySha256": "f7bb8e30c3fbbad092a6ccdee76d0271a9e59f4513482f3a201768fdf44450ce",
+    "requested": "sonnet-4.6",
+    "effective": "sonnet-4.6",
+    "harness": "antigravity · high"
+  },
+  "ant-colony-b-claude-sonnet-4-6": {
+    "questionHash": "a0cd536db2e422493ea77133956ae7fd5edcf3526e3095d5d596ed385a98daa8",
+    "sourceHash": "9ed82a2de0d6f684afbe4d5d0bbd7ac9f9a537e636e77319f4c82b16d275c1b4",
+    "license": "LICENSE",
+    "entrySha256": "03f45ec7a91b79e45f399b98ef71865512f47828d0f24572925c85e628c0d455",
+    "requested": "sonnet-4.6",
+    "effective": "sonnet-4.6",
+    "harness": "antigravity · high"
+  },
+  "ant-colony-a-claude-sonnet-4-6": {
+    "questionHash": "0684183a6945bfca761031cd5cf1eb4886554e94e77276edf263368de6e0bf72",
+    "sourceHash": "5df711616765bea0d4ac09aa9bed10b1f2214652a66363c3778759e2985f9cb8",
+    "license": "LICENSE",
+    "entrySha256": "6282891638a41c20cd036987bd20e18094d28681103934507215bfef0cbc043a",
+    "requested": "sonnet-4.6",
+    "effective": "sonnet-4.6",
+    "harness": "antigravity · high"
+  },
+  "fireworks-c-claude-opus-4-6": {
+    "questionHash": "013466579191349653497314b330486b3b1b0e199058d4b5ef216ff1f10aed2d",
+    "sourceHash": "fc06207ffe106b2501f363ece86fc2fee244ea40d0fddb06602dbf3bc3de4fb3",
+    "license": "LICENSE",
+    "entrySha256": "746c3636fd0f6ae4512bcce6dd4096f6d4c877167d5f396eae71404bf01664dc",
+    "requested": "opus-4.6",
+    "effective": "opus-4.6",
+    "harness": "antigravity · high"
+  },
+  "fireworks-b-claude-opus-4-6": {
+    "questionHash": "b2f6070661363e2d67b9b39d2c7f8be03861b8ed49380d6e8cd4ed9302d7cde4",
+    "sourceHash": "74e0642a1e72547847552a376d3e89f416a050bfe17f37697b77000a6bca327a",
+    "license": "LICENSE",
+    "entrySha256": "a34acd5d2580a06589ae4be2c7c6aa6c7ef4454762c98cb9f5f6e7b5f828a673",
+    "requested": "opus-4.6",
+    "effective": "opus-4.6",
+    "harness": "antigravity · high"
+  },
+  "fireworks-a-claude-opus-4-6": {
+    "questionHash": "560eafb9ce8162920878bfb22ba1c653c1e1f8808653c19f89f5e515904cc521",
+    "sourceHash": "850a1a0ee4b4f97b59b6588b454cc14f6144fea69afb7754fbdd4f82d35d8b42",
+    "license": "LICENSE",
+    "entrySha256": "9b961f2ef543474dcbc8c3ad38248a5317dcee0204541e7fdf9dc862e12cb928",
+    "requested": "opus-4.6",
+    "effective": "opus-4.6",
+    "harness": "antigravity · high"
+  },
+  "ant-colony-c-claude-opus-4-6": {
+    "questionHash": "db98245ccaadeb350b73aea6ae18a5b0c7c0a57e5b04ab4a73f4a5d1f29dc837",
+    "sourceHash": "b06dd323a089e467df63dd3a7919ee51836920ac30136fae7bdcdfed81dc8c46",
+    "license": "LICENSE",
+    "entrySha256": "a4923aaa2e16f4012b39985cecd4cedee2da54af0f906129b8a3b6c21148f479",
+    "requested": "opus-4.6",
+    "effective": "opus-4.6",
+    "harness": "antigravity · high"
+  },
+  "ant-colony-b-claude-opus-4-6": {
+    "questionHash": "a0cd536db2e422493ea77133956ae7fd5edcf3526e3095d5d596ed385a98daa8",
+    "sourceHash": "86c7afcbb0c5211eb3415ce39fcb67385e702935528c8a49d598f476c2d898e1",
+    "license": "LICENSE",
+    "entrySha256": "30098772cd57a67ebfd1833af64074103ff182ebd5a45aa6863b4ecacf7b739b",
+    "requested": "opus-4.6",
+    "effective": "opus-4.6",
+    "harness": "antigravity · high"
+  },
+  "ant-colony-a-claude-opus-4-6": {
+    "questionHash": "0684183a6945bfca761031cd5cf1eb4886554e94e77276edf263368de6e0bf72",
+    "sourceHash": "b45ba4102e46f5818cd3cd9fcb50e75bba94bde84ca1a183db14cbdc1e4e2466",
+    "license": "LICENSE",
+    "entrySha256": "482e6dd02b6d2b329320483330fee4c161bb323de0f56f119d7a9e421974969d",
+    "requested": "opus-4.6",
+    "effective": "opus-4.6",
+    "harness": "antigravity · high"
+  },
+  "fireworks-c-muse-spark-1-3": {
+    "questionHash": "013466579191349653497314b330486b3b1b0e199058d4b5ef216ff1f10aed2d",
+    "sourceHash": "8a094a8a14296b81d80bdab58cfea95243629ac008546b3652842421f2984e4b",
+    "license": "LICENSE",
+    "entrySha256": "6d022bffdb4762aa790428f31cb9c6d2283f86ac024cf9006a95dcd1e3fe883e",
+    "requested": "muse-spark-1.3",
+    "effective": "muse-spark-1.3",
+    "harness": "opencode"
+  },
+  "fireworks-b-muse-spark-1-3": {
+    "questionHash": "b2f6070661363e2d67b9b39d2c7f8be03861b8ed49380d6e8cd4ed9302d7cde4",
+    "sourceHash": "f0f778b1b44e1a2738e8b36c42d4240de6bb370692ac3c2d3890381f66c8b9f0",
+    "license": "LICENSE",
+    "entrySha256": "5b002b8e3f32ff62c493357e25797668679395228ee3f11b55e118c3e3564efd",
+    "requested": "muse-spark-1.3",
+    "effective": "muse-spark-1.3",
+    "harness": "opencode"
+  },
+  "fireworks-a-muse-spark-1-3": {
+    "questionHash": "560eafb9ce8162920878bfb22ba1c653c1e1f8808653c19f89f5e515904cc521",
+    "sourceHash": "1b4455e0737aefeb17e2998c01312864d355175a901248677514c71dd80d434d",
+    "license": "LICENSE",
+    "entrySha256": "0f3be9f74cb2606b09b3d34335f6d72ef1d9126ec7045ed386e27b1dbc8f5057",
+    "requested": "muse-spark-1.3",
+    "effective": "muse-spark-1.3",
+    "harness": "opencode"
+  },
+  "ant-colony-c-muse-spark-1-3": {
+    "questionHash": "db98245ccaadeb350b73aea6ae18a5b0c7c0a57e5b04ab4a73f4a5d1f29dc837",
+    "sourceHash": "f0d4d9eb8b3c46d99d141913911fc2d788cbd9a5fda2cc616dcb7aec27587425",
+    "license": "LICENSE",
+    "entrySha256": "26862743479fa999c351f662981218875313bac935689f5599c8b23d499c4b73",
+    "requested": "muse-spark-1.3",
+    "effective": "muse-spark-1.3",
+    "harness": "opencode"
+  },
+  "ant-colony-b-muse-spark-1-3": {
+    "questionHash": "a0cd536db2e422493ea77133956ae7fd5edcf3526e3095d5d596ed385a98daa8",
+    "sourceHash": "aedf5754d966f819d5aaf836ec02d7a18adaa8e7cae2019d2e02d2f9ac63577c",
+    "license": "LICENSE",
+    "entrySha256": "655610f42295757530707f5a84cd0b7a0dc9ce80e0d8b0f552702ec377bc60ce",
+    "requested": "muse-spark-1.3",
+    "effective": "muse-spark-1.3",
+    "harness": "opencode"
+  },
+  "ant-colony-a-muse-spark-1-3": {
+    "questionHash": "0684183a6945bfca761031cd5cf1eb4886554e94e77276edf263368de6e0bf72",
+    "sourceHash": "eaaeaba2ce88ebc809829d17515924d6f17fa112222ef0a0bae5597cbfe67381",
+    "license": "LICENSE",
+    "entrySha256": "30a998d98045d2ff4c625afc2fdab481acf01429d3fa75f284b682cf096a2147",
+    "requested": "muse-spark-1.3",
+    "effective": "muse-spark-1.3",
+    "harness": "opencode"
+  },
+  "fireworks-b-grok-4-7": {
+    "questionHash": "b2f6070661363e2d67b9b39d2c7f8be03861b8ed49380d6e8cd4ed9302d7cde4",
+    "sourceHash": "277c7b695db8f49ae7855e3c20b619e6522079c36a5d1b22feb1a03c0f1e1286",
+    "license": "LICENSE",
+    "entrySha256": "159afe7859003cfff2821254d9cbd14ef3e7f9da503b6657d2fad19f57e59b49",
+    "requested": "grok-4.7-xhigh",
+    "effective": "grok-4.7-build",
+    "harness": "grok · xhigh"
+  },
+  "fireworks-a-grok-4-7": {
+    "questionHash": "560eafb9ce8162920878bfb22ba1c653c1e1f8808653c19f89f5e515904cc521",
+    "sourceHash": "b706e0e09beeed382bcf855c8bdf6d685adced24727886afb398c9540a1d41b1",
+    "license": "LICENSE",
+    "entrySha256": "5234cd84630ee695aa4b723fe662aaae3aecfd26b0017a4e5d7c1d53b8ef2fda",
+    "requested": "grok-4.7-xhigh",
+    "effective": "grok-4.7-build",
+    "harness": "grok · xhigh"
+  },
+  "fireworks-c-grok-4-6": {
+    "questionHash": "013466579191349653497314b330486b3b1b0e199058d4b5ef216ff1f10aed2d",
+    "sourceHash": "2a436d7c54b4219f3e2fde47e86edcab50179cd6f665dad853dbc71ba835ae4e",
+    "license": "LICENSE",
+    "entrySha256": "f43b43d7f09bfafb3eb21d12528c4af973df55297f8dd2bebf7b2545205bbcf8",
+    "requested": "grok-4.6-high",
+    "effective": "grok-4.6",
+    "harness": "grok · high"
+  },
+  "fireworks-b-grok-4-6": {
+    "questionHash": "b2f6070661363e2d67b9b39d2c7f8be03861b8ed49380d6e8cd4ed9302d7cde4",
+    "sourceHash": "62734624f3e85054c490744d5d2f188e5bede1d3af7b6cbbf87971a7a6e46d4c",
+    "license": "LICENSE",
+    "entrySha256": "eb46f17d38061328cf92349cad789fcc1e1cf3ce5520775e56181f21dd9b032f",
+    "requested": "grok-4.6-high",
+    "effective": "grok-4.6",
+    "harness": "grok · high"
+  },
+  "fireworks-a-grok-4-6": {
+    "questionHash": "560eafb9ce8162920878bfb22ba1c653c1e1f8808653c19f89f5e515904cc521",
+    "sourceHash": "2a08d389c11eb0026aa7fcb732e3e066317326616e778c0139713a5cbb43a211",
+    "license": "LICENSE",
+    "entrySha256": "20158607abc44ea3cf8a8dbb451e683534b41a60c8f8ef582c1b9fabdef1b472",
+    "requested": "grok-4.6-high",
+    "effective": "grok-4.6",
+    "harness": "grok · high"
+  },
+  "ant-colony-c-grok-4-6": {
+    "questionHash": "db98245ccaadeb350b73aea6ae18a5b0c7c0a57e5b04ab4a73f4a5d1f29dc837",
+    "sourceHash": "af1921872599e413d7da4a20409559b2a257a90a08cb1f9875f2c702ab6f5e26",
+    "license": "LICENSE",
+    "entrySha256": "bea86b0a36504cef821483e5d6dfd3e00c48fbca5e270f341b20858a50072069",
+    "requested": "grok-4.6-high",
+    "effective": "grok-4.6",
+    "harness": "grok · high"
+  },
+  "ant-colony-b-grok-4-6": {
+    "questionHash": "a0cd536db2e422493ea77133956ae7fd5edcf3526e3095d5d596ed385a98daa8",
+    "sourceHash": "7d51a7c4ee06e47844ac54e638c431d946e8a5451fa86af5a727a4c99e192ce5",
+    "license": "LICENSE",
+    "entrySha256": "e35a13698e66454620705d697f302f28b3bbe9f277b7db94990beeedce0e9a0d",
+    "requested": "grok-4.6-high",
+    "effective": "grok-4.6",
+    "harness": "grok · high"
+  },
+  "ant-colony-a-grok-4-6": {
+    "questionHash": "0684183a6945bfca761031cd5cf1eb4886554e94e77276edf263368de6e0bf72",
+    "sourceHash": "fbfbe531accadba2952a43aa33818670f5984390cdb0508f9156d15f60465257",
+    "license": "LICENSE",
+    "entrySha256": "4cc2c47441b74d7f853eb456b61dff3bbdd7deb1639a6904a2fcfba9e463a542",
+    "requested": "grok-4.6-high",
+    "effective": "grok-4.6",
+    "harness": "grok · high"
+  },
+  "fireworks-c-grok-4-5": {
+    "questionHash": "013466579191349653497314b330486b3b1b0e199058d4b5ef216ff1f10aed2d",
+    "sourceHash": "9b270f1d26c4401cb0875a0a3732c7f7764238c362d7fd1c34729f42be862c62",
+    "license": "LICENSE",
+    "entrySha256": "135121427d43ed830660cb4ac73d53c3371f6c3693304add82bc9f107d6e0a1d",
+    "requested": "grok-4.5-high",
+    "effective": "grok-4.5",
+    "harness": "grok · high"
+  },
+  "fireworks-b-grok-4-5": {
+    "questionHash": "b2f6070661363e2d67b9b39d2c7f8be03861b8ed49380d6e8cd4ed9302d7cde4",
+    "sourceHash": "c1ea36a3b95e7b0fa0ad452de4cc4ca679f0aed8852f254cc97f8e58e4707fb6",
+    "license": "LICENSE",
+    "entrySha256": "7b8d66b0efa6da286c17b1dbf522565607278b80a6557a412a4d5f2998016b69",
+    "requested": "grok-4.5-high",
+    "effective": "grok-4.5",
+    "harness": "grok · high"
+  },
+  "fireworks-a-grok-4-5": {
+    "questionHash": "560eafb9ce8162920878bfb22ba1c653c1e1f8808653c19f89f5e515904cc521",
+    "sourceHash": "0375ef8742a8cd236d52da4e0f65ff3f9cd24aceebeadcfa08b6f231e7ee273e",
+    "license": "LICENSE",
+    "entrySha256": "82f818c03ef23bf68dc5772f8e1d17bf900eaf63abd6890868a06371df882fba",
+    "requested": "grok-4.5-high",
+    "effective": "grok-4.5",
+    "harness": "grok · high"
+  },
+  "ant-colony-c-grok-4-5": {
+    "questionHash": "db98245ccaadeb350b73aea6ae18a5b0c7c0a57e5b04ab4a73f4a5d1f29dc837",
+    "sourceHash": "6a858307196c4d492dd4c21bd973c7c0ffa1da29afe4d36111f0f30ef68b4da1",
+    "license": "LICENSE",
+    "entrySha256": "066981c696db7e4a82084d139dce05db5e210b0a59edb8d58294b838f7fb71e9",
+    "requested": "grok-4.5-high",
+    "effective": "grok-4.5",
+    "harness": "grok · high"
+  },
+  "ant-colony-b-grok-4-5": {
+    "questionHash": "a0cd536db2e422493ea77133956ae7fd5edcf3526e3095d5d596ed385a98daa8",
+    "sourceHash": "8e7311cac386a67be591f79a92ff07a248cf35ef43e4f46f473d26f6f8ee121c",
+    "license": "LICENSE",
+    "entrySha256": "00d53d4e57f1e73b57bf1e3fc78b061c10b2617d42456b3fab5dfa1fb785245a",
+    "requested": "grok-4.5-high",
+    "effective": "grok-4.5",
+    "harness": "grok · high"
+  },
+  "ant-colony-a-grok-4-5": {
+    "questionHash": "0684183a6945bfca761031cd5cf1eb4886554e94e77276edf263368de6e0bf72",
+    "sourceHash": "272d4943dde4070864d082e7b27fc99f1feb05c6c43213a1b6cfe068c07f316c",
+    "license": "LICENSE",
+    "entrySha256": "b1164072ade67dc0a81db46be1552f67fa2fbe2138e967dc1410cffc70521e29",
+    "requested": "grok-4.5-high",
+    "effective": "grok-4.5",
+    "harness": "grok · high"
+  },
+  "fireworks-c-gpt-6-astra": {
+    "questionHash": "013466579191349653497314b330486b3b1b0e199058d4b5ef216ff1f10aed2d",
+    "sourceHash": "041a948c340f00cf7869aa15b58aa68726e12dd5857cefd790692dae00c81b2e",
+    "license": "LICENSE",
+    "entrySha256": "46dfb77c545865ea5a86dc1d8786ed91f4f9a03bee328545b7a0cd1bb0ea125b",
+    "requested": "gpt-6-astra",
+    "effective": "vega-alpha",
+    "harness": "codex-subagent · high"
+  },
+  "fireworks-b-gpt-6-astra": {
+    "questionHash": "b2f6070661363e2d67b9b39d2c7f8be03861b8ed49380d6e8cd4ed9302d7cde4",
+    "sourceHash": "455bf115a729fddae97f1ce573234fb2e3c7fc121d8938aa4d63de919d52fe39",
+    "license": "LICENSE",
+    "entrySha256": "9e616011dd5e77b4844741e8084520d07e801aa3b7d8e7a1680b41e4b0c7469a",
+    "requested": "gpt-6-astra",
+    "effective": "vega-alpha",
+    "harness": "codex-subagent · high"
+  },
+  "fireworks-a-gpt-6-astra": {
+    "questionHash": "560eafb9ce8162920878bfb22ba1c653c1e1f8808653c19f89f5e515904cc521",
+    "sourceHash": "e0dc8be638ee4b45a72fefbc899d9bfb28e2f97e1228d29ca518d0258bab1c38",
+    "license": "LICENSE",
+    "entrySha256": "c80919793e7cffaf92d934355ffd2198c91e69b5b03f8a2bfd65e846cb6991e2",
+    "requested": "gpt-6-astra",
+    "effective": "vega-alpha",
+    "harness": "codex-subagent · high"
+  },
+  "ant-colony-c-gpt-6-astra": {
+    "questionHash": "db98245ccaadeb350b73aea6ae18a5b0c7c0a57e5b04ab4a73f4a5d1f29dc837",
+    "sourceHash": "6dcd0f0419762ba395f4599e33e54c748bb17fb1eb4bf3b9aa4bb87b80498eae",
+    "license": "LICENSE",
+    "entrySha256": "097337569e695ee910c8c437fe90a4b50b6cfb438755ea1741358b9bf335e655",
+    "requested": "gpt-6-astra",
+    "effective": "vega-alpha",
+    "harness": "codex-subagent · high"
+  },
+  "ant-colony-b-gpt-6-astra": {
+    "questionHash": "a0cd536db2e422493ea77133956ae7fd5edcf3526e3095d5d596ed385a98daa8",
+    "sourceHash": "09621eeb4641f79cfdc9a09d217b1614bb42a6f37952a3d57ea8d34b8e11c620",
+    "license": "LICENSE",
+    "entrySha256": "9717591102804301f746d0d4981b2e4e30ed3f1a88be5d9fcc4a38ba675fd325",
+    "requested": "gpt-6-astra",
+    "effective": "vega-alpha",
+    "harness": "codex-subagent · high"
+  },
+  "ant-colony-a-gpt-6-astra": {
+    "questionHash": "0684183a6945bfca761031cd5cf1eb4886554e94e77276edf263368de6e0bf72",
+    "sourceHash": "67cbb538762883b5551ac4a8eb68fbb4ce663f8741b3f08e2caab96687c2480b",
+    "license": "LICENSE",
+    "entrySha256": "451961383048d7b24e5c1d4424a171d3fceaa8f8f9f76148a432a3aa2cfcc476",
+    "requested": "gpt-6-astra",
+    "effective": "vega-alpha",
+    "harness": "codex-subagent · high"
+  },
+  "fireworks-c-gpt-5-6-terra": {
+    "questionHash": "013466579191349653497314b330486b3b1b0e199058d4b5ef216ff1f10aed2d",
+    "sourceHash": "4fdd767824a308d41569359b5cef62a5dd12e0e811ad8223474df7d529e4a498",
+    "license": "LICENSE",
+    "entrySha256": "519c10933c95961164d5a5c37239b9101ed2fc33f0eb52c3a1afff6904c3bf30",
+    "requested": "gpt-5.6-terra-max",
+    "effective": "gpt-5.6-terra",
+    "harness": "codex-app · max"
+  },
+  "fireworks-b-gpt-5-6-terra": {
+    "questionHash": "b2f6070661363e2d67b9b39d2c7f8be03861b8ed49380d6e8cd4ed9302d7cde4",
+    "sourceHash": "219177caaa56b7c49d54b7af818a5c0a7adf69b36515d3bf8ba8f607b4f424e2",
+    "license": "LICENSE",
+    "entrySha256": "e18e5c05ec43b0a9298d1fba0126ff89c000ede09f2fb69789b7d3ab7c520b99",
+    "requested": "gpt-5.6-terra-max",
+    "effective": "gpt-5.6-terra",
+    "harness": "codex-app · max"
+  },
+  "fireworks-a-gpt-5-6-terra": {
+    "questionHash": "560eafb9ce8162920878bfb22ba1c653c1e1f8808653c19f89f5e515904cc521",
+    "sourceHash": "d2ff857c9dba3e02129aecf1cb3cfef94a3fe6d34e9c8fd43bc116b6c15235c6",
+    "license": "LICENSE",
+    "entrySha256": "aad43f0b94438dcb22fed5bd41afa144d6221c155286557a5b0d397b54a50b5d",
+    "requested": "gpt-5.6-terra-max",
+    "effective": "gpt-5.6-terra",
+    "harness": "codex-app · max"
+  },
+  "ant-colony-c-gpt-5-6-terra": {
+    "questionHash": "db98245ccaadeb350b73aea6ae18a5b0c7c0a57e5b04ab4a73f4a5d1f29dc837",
+    "sourceHash": "f330042835bf6667130d582b423ebfe5757c5e41f4c88ea08f36bb9f90116288",
+    "license": "LICENSE",
+    "entrySha256": "a37c67a0dc10e4cac00e010540f46f6dcd656d8a635a4dc680e367ea6c7e1184",
+    "requested": "gpt-5.6-terra-max",
+    "effective": "gpt-5.6-terra",
+    "harness": "codex-app · max"
+  },
+  "ant-colony-b-gpt-5-6-terra": {
+    "questionHash": "a0cd536db2e422493ea77133956ae7fd5edcf3526e3095d5d596ed385a98daa8",
+    "sourceHash": "0e8ebcc0cba1bbcbe31792fccd6c0ce33d24170fa8faff8be28a02c5177238f1",
+    "license": "LICENSE",
+    "entrySha256": "8785c8b3f6c6b7f2c0a0b1ec698766608d2ad5fc0abb8c5e7443680533bee95b",
+    "requested": "gpt-5.6-terra-max",
+    "effective": "gpt-5.6-terra",
+    "harness": "codex-app · max"
+  },
+  "ant-colony-a-gpt-5-6-terra": {
+    "questionHash": "0684183a6945bfca761031cd5cf1eb4886554e94e77276edf263368de6e0bf72",
+    "sourceHash": "6da97e8357423473bf2f3b8130b171a1553b307735b0711c8e87d726c990396e",
+    "license": "LICENSE",
+    "entrySha256": "243c160c3f60282fbadec28798c9bc237e135e5d88fd9a97fb4055c063cf6322",
+    "requested": "gpt-5.6-terra-max",
+    "effective": "gpt-5.6-terra",
+    "harness": "codex-app · max"
+  },
+  "fireworks-c-gpt-5-6-sol": {
+    "questionHash": "013466579191349653497314b330486b3b1b0e199058d4b5ef216ff1f10aed2d",
+    "sourceHash": "3b27cdc345fd2b2a2179dc5389d9afd3b249109c79ee68f29763e360eecf9439",
+    "license": "LICENSE",
+    "entrySha256": "9454b2d6b6285a089c7e972d912204964ec805b4f9388f88eaea19f7c2be9edf",
+    "requested": "gpt-5.6-sol-max",
+    "effective": "gpt-5.6-sol",
+    "harness": "codex-app · max"
+  },
+  "fireworks-b-gpt-5-6-sol": {
+    "questionHash": "b2f6070661363e2d67b9b39d2c7f8be03861b8ed49380d6e8cd4ed9302d7cde4",
+    "sourceHash": "e967e6d7ccddc6a39ad3c2bc622083d55ab2caaaca4a7358b2cd6b97dda971bf",
+    "license": "LICENSE",
+    "entrySha256": "df69376eef94543eeb64fa0ee3a6a76846b449e316d827c8c28dc051e57eccf5",
+    "requested": "gpt-5.6-sol-max",
+    "effective": "gpt-5.6-sol",
+    "harness": "codex-app · max"
+  },
+  "fireworks-a-gpt-5-6-sol": {
+    "questionHash": "560eafb9ce8162920878bfb22ba1c653c1e1f8808653c19f89f5e515904cc521",
+    "sourceHash": "ac161a5ec193cfa2dd635451ccd15b3c58dcf73cdd3c741940635b8cc5d4c7e1",
+    "license": "LICENSE",
+    "entrySha256": "bdd0a7b9498cd20beeb3751cb8392c15e65c7d8aadb064e9d8cc0d117913a198",
+    "requested": "gpt-5.6-sol-max",
+    "effective": "gpt-5.6-sol",
+    "harness": "codex-app · max"
+  },
+  "ant-colony-c-gpt-5-6-sol": {
+    "questionHash": "db98245ccaadeb350b73aea6ae18a5b0c7c0a57e5b04ab4a73f4a5d1f29dc837",
+    "sourceHash": "99258c3c611519897e986c5850e601fa6aec3bf6593ba7ec2f7229aae968956c",
+    "license": "LICENSE",
+    "entrySha256": "d899c721f97cd553d11ad2b4ab0baf4aae2f53f0e94bd3dfef96600a78036294",
+    "requested": "gpt-5.6-sol-max",
+    "effective": "gpt-5.6-sol",
+    "harness": "codex-app · max"
+  },
+  "ant-colony-b-gpt-5-6-sol": {
+    "questionHash": "a0cd536db2e422493ea77133956ae7fd5edcf3526e3095d5d596ed385a98daa8",
+    "sourceHash": "590eec43bd4c91e7d2c8f74829c3dd8edfd69d73150d15e053efc07ceea37714",
+    "license": "LICENSE",
+    "entrySha256": "f5f13f09baadb97c41394a3b137e4563a987fec23cb97beab1e9f5c4f5b1e3f0",
+    "requested": "gpt-5.6-sol-max",
+    "effective": "gpt-5.6-sol",
+    "harness": "codex-app · max"
+  },
+  "ant-colony-a-gpt-5-6-sol": {
+    "questionHash": "0684183a6945bfca761031cd5cf1eb4886554e94e77276edf263368de6e0bf72",
+    "sourceHash": "a47950536970aec791b71e1d2986391a0aefbca54ad2ad96fb59482215790da8",
+    "license": "LICENSE",
+    "entrySha256": "e7c11e9f5576b6ae2d77e225cce7fb26da34d867eac10af4bc4d1d450d234fa1",
+    "requested": "gpt-5.6-sol-max",
+    "effective": "gpt-5.6-sol",
+    "harness": "codex-app · max"
+  },
+  "fireworks-c-gpt-5-6-luna": {
+    "questionHash": "013466579191349653497314b330486b3b1b0e199058d4b5ef216ff1f10aed2d",
+    "sourceHash": "5f064bca2bb34aad8e63e102aac0977f959b84a9d5703c65996e2f9f207003d2",
+    "license": "LICENSE",
+    "entrySha256": "caba55eb86ca09763556538462ec5d4fac2e7343de43ed17bf19df27d756a903",
+    "requested": "gpt-5.6-luna-max",
+    "effective": "gpt-5.6-luna",
+    "harness": "codex-app · max"
+  },
+  "fireworks-b-gpt-5-6-luna": {
+    "questionHash": "b2f6070661363e2d67b9b39d2c7f8be03861b8ed49380d6e8cd4ed9302d7cde4",
+    "sourceHash": "3aac196864cb3146f5b7a355d33a19ee5e52aa4171d15857f74c9c8519bef61a",
+    "license": "LICENSE",
+    "entrySha256": "81faa3e80d6db61353730fc5f1f44d5b59e6a15f4a1f03b1160183ec39cd3ba7",
+    "requested": "gpt-5.6-luna-max",
+    "effective": "gpt-5.6-luna",
+    "harness": "codex-app · max"
+  },
+  "fireworks-a-gpt-5-6-luna": {
+    "questionHash": "560eafb9ce8162920878bfb22ba1c653c1e1f8808653c19f89f5e515904cc521",
+    "sourceHash": "18d9aae54656fae4584aeecf6b4f2b61f92536a75a0a92c476da8200cccf37d1",
+    "license": "LICENSE",
+    "entrySha256": "0478fff0c79bb942859c805d09320935539851eb099e529610c04e82af939943",
+    "requested": "gpt-5.6-luna-max",
+    "effective": "gpt-5.6-luna",
+    "harness": "codex-app · max"
+  },
+  "ant-colony-c-gpt-5-6-luna": {
+    "questionHash": "db98245ccaadeb350b73aea6ae18a5b0c7c0a57e5b04ab4a73f4a5d1f29dc837",
+    "sourceHash": "64d6cb9368df554a22473ce1b9e7e9098b354e7ebc17c82662dbbc69824b2268",
+    "license": "LICENSE",
+    "entrySha256": "7046c74feffd6ea4582d34ea6fb7ca10da4fb309f3e20562dca96ea307bf0611",
+    "requested": "gpt-5.6-luna-max",
+    "effective": "gpt-5.6-luna",
+    "harness": "codex-app · max"
+  },
+  "ant-colony-b-gpt-5-6-luna": {
+    "questionHash": "a0cd536db2e422493ea77133956ae7fd5edcf3526e3095d5d596ed385a98daa8",
+    "sourceHash": "0af7c4161cafbf860539e843e6884ae8f76c15712fc9043474ed36bdbe187ee8",
+    "license": "LICENSE",
+    "entrySha256": "d48eb17bd7ea8cdb4c7497a2f181f6f215aebadbfa80373abe5c1b9b7836c0db",
+    "requested": "gpt-5.6-luna-max",
+    "effective": "gpt-5.6-luna",
+    "harness": "codex-app · max"
+  },
+  "ant-colony-a-gpt-5-6-luna": {
+    "questionHash": "0684183a6945bfca761031cd5cf1eb4886554e94e77276edf263368de6e0bf72",
+    "sourceHash": "bd48c0d65079e1d01fe1ac97936803f3167a157eb001e791b763b8e75c597460",
+    "license": "LICENSE",
+    "entrySha256": "6c5dfd32811e0bb7b1a60d24da756ce956e3ac77869f0fdaed2e5f150925c1b6",
+    "requested": "gpt-5.6-luna-max",
+    "effective": "gpt-5.6-luna",
+    "harness": "codex-app · max"
+  },
+  "fireworks-c-gpt-5-3-codex-spark": {
+    "questionHash": "013466579191349653497314b330486b3b1b0e199058d4b5ef216ff1f10aed2d",
+    "sourceHash": "d2d4b74a72b94142e7e3d2deaa52928e1dbf6abd77ad5f4df8b5baf639973f4c",
+    "license": "LICENSE",
+    "entrySha256": "6e007e0d2538b836dcb2ef0a054d87ebacd3d600fcc0fa7414f760daade0d836",
+    "requested": "gpt-5.3-codex-spark",
+    "effective": "gpt-5.3-codex-spark",
+    "harness": "codex-app"
+  },
+  "fireworks-b-gpt-5-3-codex-spark": {
+    "questionHash": "b2f6070661363e2d67b9b39d2c7f8be03861b8ed49380d6e8cd4ed9302d7cde4",
+    "sourceHash": "16c322209cdbeac42e39688ee8d9b9d9155defb8235ce26675d030dd7d42b400",
+    "license": "LICENSE",
+    "entrySha256": "5d8aa8dbf40f1b2e13adc5104bebaf70af827d071756abdb95b0882ba0fcffbf",
+    "requested": "gpt-5.3-codex-spark",
+    "effective": "gpt-5.3-codex-spark",
+    "harness": "codex-app"
+  },
+  "fireworks-a-gpt-5-3-codex-spark": {
+    "questionHash": "560eafb9ce8162920878bfb22ba1c653c1e1f8808653c19f89f5e515904cc521",
+    "sourceHash": "4de827f3d469664da58eabe203fac899e6dcbd136987c09bf7e1a16d9af09d80",
+    "license": "LICENSE",
+    "entrySha256": "b657e055c9c7411639f6ca37f2c67159b0305264e9b007f9ba049ce1a159f311",
+    "requested": "gpt-5.3-codex-spark",
+    "effective": "gpt-5.3-codex-spark",
+    "harness": "codex-app"
+  },
+  "ant-colony-c-gpt-5-3-codex-spark": {
+    "questionHash": "db98245ccaadeb350b73aea6ae18a5b0c7c0a57e5b04ab4a73f4a5d1f29dc837",
+    "sourceHash": "07d774e3dfec14b18a665f428550cea4f1c95d4fa338cfccf10fdf40f3b98b8e",
+    "license": "LICENSE",
+    "entrySha256": "df35650e768977b42c3ba7760ecf19c604a604b3a6f22250bad91b98637afaeb",
+    "requested": "gpt-5.3-codex-spark",
+    "effective": "gpt-5.3-codex-spark",
+    "harness": "codex-app"
+  },
+  "ant-colony-b-gpt-5-3-codex-spark": {
+    "questionHash": "a0cd536db2e422493ea77133956ae7fd5edcf3526e3095d5d596ed385a98daa8",
+    "sourceHash": "148a5fc1bec2a7316478a72dbc5d58a7c9f27ad5fd54392f69ea2ebbe10849cb",
+    "license": "LICENSE",
+    "entrySha256": "435e4d4ca431c77be53b9add77836364d4fd197b07cce878e4f19269d2163410",
+    "requested": "gpt-5.3-codex-spark",
+    "effective": "gpt-5.3-codex-spark",
+    "harness": "codex-app"
+  },
+  "ant-colony-a-gpt-5-3-codex-spark": {
+    "questionHash": "0684183a6945bfca761031cd5cf1eb4886554e94e77276edf263368de6e0bf72",
+    "sourceHash": "ebb24b55e2e1443bb4fd13f3cc7a12f4747bfed2e6342f54743d509bb5bcfff5",
+    "license": "LICENSE",
+    "entrySha256": "f1281bde01541f63fd9e584db4029c3cb6da70e24690c3c96b2f662331f9c613",
+    "requested": "gpt-5.3-codex-spark",
+    "effective": "gpt-5.3-codex-spark",
+    "harness": "codex-app"
+  },
+  "fireworks-c-glm-5-3": {
+    "questionHash": "013466579191349653497314b330486b3b1b0e199058d4b5ef216ff1f10aed2d",
+    "sourceHash": "0855b0dcdc5f8cefc94c62a165b1961f464f9850067cd59475bda1fa77c2fb50",
+    "license": "LICENSE",
+    "entrySha256": "22859742ea284913242cf282516c083d5be248cf1cd862848e16c7af3251c541",
+    "requested": "glm-5.3-max",
+    "effective": "builtin:zai-coding-plan/GLM-5.3",
+    "harness": "zcode"
+  },
+  "fireworks-b-glm-5-3": {
+    "questionHash": "b2f6070661363e2d67b9b39d2c7f8be03861b8ed49380d6e8cd4ed9302d7cde4",
+    "sourceHash": "d75677b0fb995635a6e13110e4f86aa4363d6766ebc11a3c6d45bdeddbf95ba3",
+    "license": "LICENSE",
+    "entrySha256": "569811fa9098170bf46b5d56b84a67e5a7ba6deeb3e6ac01907a8b76cbd344e2",
+    "requested": "glm-5.3-max",
+    "effective": "builtin:zai-coding-plan/GLM-5.3",
+    "harness": "zcode"
+  },
+  "fireworks-a-glm-5-3": {
+    "questionHash": "560eafb9ce8162920878bfb22ba1c653c1e1f8808653c19f89f5e515904cc521",
+    "sourceHash": "4b8ff5f40382b3446092827c55566a63b0d9d990bbf1f18ffa363cba868c8396",
+    "license": "LICENSE",
+    "entrySha256": "ab253c398d2993e361c9b583b0e16c309fb9e84cc4aae87ac47fc58d96ce1d9d",
+    "requested": "glm-5.3-max",
+    "effective": "builtin:zai-coding-plan/GLM-5.3",
+    "harness": "zcode"
+  },
+  "ant-colony-c-glm-5-3": {
+    "questionHash": "db98245ccaadeb350b73aea6ae18a5b0c7c0a57e5b04ab4a73f4a5d1f29dc837",
+    "sourceHash": "ecef47b876f25b9bcf92b0ff95d9a1f6f2f54ff398a6f68563d6976dd7e48df6",
+    "license": "LICENSE",
+    "entrySha256": "d6da178dbf88a794e20c8e8f295e18f572972f1c5fefd6d2a3abef17a09ca72c",
+    "requested": "glm-5.3-max",
+    "effective": "builtin:zai-coding-plan/GLM-5.3",
+    "harness": "zcode"
+  },
+  "ant-colony-b-glm-5-3": {
+    "questionHash": "a0cd536db2e422493ea77133956ae7fd5edcf3526e3095d5d596ed385a98daa8",
+    "sourceHash": "eb5557aa7abb77b60149599a5a02a0aa72a5c08b11c24d96d61e7c09b2df4030",
+    "license": "LICENSE",
+    "entrySha256": "c9881d4b74efc2360c1cf3eaf487419ab27903d3c44512fb33a288c18c4f9b22",
+    "requested": "glm-5.3-max",
+    "effective": "builtin:zai-coding-plan/GLM-5.3",
+    "harness": "zcode"
+  },
+  "ant-colony-a-glm-5-3": {
+    "questionHash": "0684183a6945bfca761031cd5cf1eb4886554e94e77276edf263368de6e0bf72",
+    "sourceHash": "8ec83b705edb216e166d40aa1a08d8fe81b72ad46027d4c85155aee66f712908",
+    "license": "LICENSE",
+    "entrySha256": "7c3e0b85e5678c5f1fc6afb0daabe0c5246ad590ce72f108643dd5d0a09ec8d9",
+    "requested": "glm-5.3-max",
+    "effective": "builtin:zai-coding-plan/GLM-5.3",
+    "harness": "zcode"
+  },
+  "fireworks-a-glm-5-3-flash": {
+    "questionHash": "560eafb9ce8162920878bfb22ba1c653c1e1f8808653c19f89f5e515904cc521",
+    "sourceHash": "ffc203c79a29deb488c162d9a86ef25ee6db75fd15ebaa0d01da2703a987aae3",
+    "license": "LICENSE",
+    "entrySha256": "5dbf402b986fe6957b396efe7f1bcbd12db0fb936f396bde34b90d74fce1879d",
+    "requested": "glm-5.3-flash-max",
+    "effective": "opencode-go/glm-5.3-flash (variant max)",
+    "harness": "opencode · max"
+  },
+  "ant-colony-b-glm-5-3-flash": {
+    "questionHash": "a0cd536db2e422493ea77133956ae7fd5edcf3526e3095d5d596ed385a98daa8",
+    "sourceHash": "c05729a2ad73e77a1eeff18bbe6264d6833a50a1fe47267bf2465c4c15d5288f",
+    "license": "LICENSE",
+    "entrySha256": "2cb1aac7e1adf76aad1522389a2be220c03393a365059f0cde7da6599c9c76f2",
+    "requested": "glm-5.3-flash-max",
+    "effective": "opencode-go/glm-5.3-flash (variant max)",
+    "harness": "opencode · max"
+  },
+  "ant-colony-a-glm-5-3-flash": {
+    "questionHash": "0684183a6945bfca761031cd5cf1eb4886554e94e77276edf263368de6e0bf72",
+    "sourceHash": "64e807e497a77daabd51f2a8a8c4c001880adfebcaa28a9e156c9820a4e84e8f",
+    "license": "LICENSE",
+    "entrySha256": "f64b2a33721346543949c6d41c5a28a2b5add15758734de75de1bf6aa4746102",
+    "requested": "glm-5.3-flash-max",
+    "effective": "opencode-go/glm-5.3-flash (variant max)",
+    "harness": "opencode · max"
+  },
+  "fireworks-c-gemini-3-8-flash": {
+    "questionHash": "013466579191349653497314b330486b3b1b0e199058d4b5ef216ff1f10aed2d",
+    "sourceHash": "486f2c48e30b0315699c6962e194b90526dbbfdc72dcf2e8ae8028be20fb2a0e",
+    "license": "LICENSE",
+    "entrySha256": "84c1871b712f1e65e2d8c014da2f92761c546c9e07fb94f875f27e48c44f776c",
+    "requested": "gemini-3.8-flash-high",
+    "effective": "gemini-3.8-flash",
+    "harness": "antigravity · high"
+  },
+  "fireworks-b-gemini-3-8-flash": {
+    "questionHash": "b2f6070661363e2d67b9b39d2c7f8be03861b8ed49380d6e8cd4ed9302d7cde4",
+    "sourceHash": "0c8a605f5753ac2293e25857547d056ddbc3d5416af6b74bb4b5cec782e0e353",
+    "license": "LICENSE",
+    "entrySha256": "8c59aa54568b9684ab26750482d67ef0d4421155871c3544c55696e495336a3c",
+    "requested": "gemini-3.8-flash-high",
+    "effective": "gemini-3.8-flash",
+    "harness": "antigravity · high"
+  },
+  "fireworks-a-gemini-3-8-flash": {
+    "questionHash": "560eafb9ce8162920878bfb22ba1c653c1e1f8808653c19f89f5e515904cc521",
+    "sourceHash": "b512e3f06b11ee558999fc14c0191e8d7b6dbd15e1f767875d465534de7592a2",
+    "license": "LICENSE",
+    "entrySha256": "90e7a44ac43161c410338826d8002dabfc8963032711bcb6bc3d5d60e6a76b0c",
+    "requested": "gemini-3.8-flash-high",
+    "effective": "gemini-3.8-flash",
+    "harness": "antigravity · high"
+  },
+  "ant-colony-c-gemini-3-8-flash": {
+    "questionHash": "db98245ccaadeb350b73aea6ae18a5b0c7c0a57e5b04ab4a73f4a5d1f29dc837",
+    "sourceHash": "217988cfc285e4153020b3349e5b26d9564176fabe743e0239f0337cefd2dbe0",
+    "license": "LICENSE",
+    "entrySha256": "1d6f1b60734b192f099e9358cf80bd278219f5e0e1d2f2807f5c5c1dd6f50686",
+    "requested": "gemini-3.8-flash-high",
+    "effective": "gemini-3.8-flash",
+    "harness": "antigravity · high"
+  },
+  "ant-colony-b-gemini-3-8-flash": {
+    "questionHash": "a0cd536db2e422493ea77133956ae7fd5edcf3526e3095d5d596ed385a98daa8",
+    "sourceHash": "01aa64bd983c3b1a996a1494a2f60261e5178620674b799ed45fbac6ee0a2568",
+    "license": "LICENSE",
+    "entrySha256": "1204414b39658c34f0bdb2c4b3849a35d7511f766e3dd2500aca638f25d9a537",
+    "requested": "gemini-3.8-flash-high",
+    "effective": "gemini-3.8-flash",
+    "harness": "antigravity · high"
+  },
+  "ant-colony-a-gemini-3-8-flash": {
+    "questionHash": "0684183a6945bfca761031cd5cf1eb4886554e94e77276edf263368de6e0bf72",
+    "sourceHash": "9cc1bbc6dbf831a24283e91afd854a702ed775770ce2569a1310f20e4a6d8944",
+    "license": "LICENSE",
+    "entrySha256": "31979962fd3327807e9ea2bfc679bc340f6599f32fc2380f1ab6df82fd2dd16d",
+    "requested": "gemini-3.8-flash-high",
+    "effective": "gemini-3.8-flash",
+    "harness": "antigravity · high"
+  },
+  "fireworks-c-gemini-3-7-flash": {
+    "questionHash": "013466579191349653497314b330486b3b1b0e199058d4b5ef216ff1f10aed2d",
+    "sourceHash": "9f9bd5b443d1fea8a1ffb4d04bd3d82d37b322f9b940de9f7bf3d4b754673d7d",
+    "license": "LICENSE",
+    "entrySha256": "495a18c23c7fdd22201b5a5f1ea2d2131e68f0538673f6f71cc4642dd418c6db",
+    "requested": "gemini-3.7-flash",
+    "effective": "gemini-3.7-flash",
+    "harness": "antigravity · high"
+  },
+  "fireworks-b-gemini-3-7-flash": {
+    "questionHash": "b2f6070661363e2d67b9b39d2c7f8be03861b8ed49380d6e8cd4ed9302d7cde4",
+    "sourceHash": "e5f2178df6b0a303af976afd12f73e0781261292d8835f615695ad07c0dbe7fb",
+    "license": "LICENSE",
+    "entrySha256": "b5f72287d1d69b99a426405945e3521909cf7a0e96a0dd3749b2ccf29347891b",
+    "requested": "gemini-3.7-flash",
+    "effective": "gemini-3.7-flash",
+    "harness": "antigravity · high"
+  },
+  "fireworks-a-gemini-3-7-flash": {
+    "questionHash": "560eafb9ce8162920878bfb22ba1c653c1e1f8808653c19f89f5e515904cc521",
+    "sourceHash": "fd8209dc6b53f458ce69163a216f17056975db4c727c0501b89359aa7dc28690",
+    "license": "LICENSE",
+    "entrySha256": "9d1f1291741823ada6d20567c79b075a764394fee2237fd7955ca7a0625537b9",
+    "requested": "gemini-3.7-flash",
+    "effective": "gemini-3.7-flash",
+    "harness": "antigravity · high"
+  },
+  "ant-colony-c-gemini-3-7-flash": {
+    "questionHash": "db98245ccaadeb350b73aea6ae18a5b0c7c0a57e5b04ab4a73f4a5d1f29dc837",
+    "sourceHash": "65ad91ed89def5145dcf08d4f1922685781cde5a2e045550cc5627dd22985c76",
+    "license": "LICENSE",
+    "entrySha256": "eb6861866704b7880ca216a30e618b07ec948a293c7c80017acecb9027c6313f",
+    "requested": "gemini-3.7-flash",
+    "effective": "gemini-3.7-flash",
+    "harness": "antigravity · high"
+  },
+  "ant-colony-b-gemini-3-7-flash": {
+    "questionHash": "a0cd536db2e422493ea77133956ae7fd5edcf3526e3095d5d596ed385a98daa8",
+    "sourceHash": "e52a58fe29de09b0cc7e3743df48f148f9238082330eccf9565eb5a1d947a3d8",
+    "license": "LICENSE",
+    "entrySha256": "62faf767a3ae74ea830b780dca4799e1c0ffbcb0d34053ee9d0f0f969b70c53e",
+    "requested": "gemini-3.7-flash",
+    "effective": "gemini-3.7-flash",
+    "harness": "antigravity · high"
+  },
+  "ant-colony-a-gemini-3-7-flash": {
+    "questionHash": "0684183a6945bfca761031cd5cf1eb4886554e94e77276edf263368de6e0bf72",
+    "sourceHash": "2c2f66969598f6fb3769441e3ed10dcdeed7a0e874251684e0d289ac62e4438b",
+    "license": "LICENSE",
+    "entrySha256": "80c21912c7b8c41c59c2ea344c5fe55ce790723d172783a4d3c26cbbdc591808",
+    "requested": "gemini-3.7-flash",
+    "effective": "gemini-3.7-flash",
+    "harness": "antigravity · high"
+  },
+  "fireworks-c-gemini-3-6-flash": {
+    "questionHash": "013466579191349653497314b330486b3b1b0e199058d4b5ef216ff1f10aed2d",
+    "sourceHash": "6debebf6e921d33297c3380b3e6557d7198fcdff6356255096cf5f3eae18fc5c",
+    "license": "LICENSE",
+    "entrySha256": "9335b4256e1bc0b278bbe96b003abca995f41a67cfc18f6d719094b2b32a6e3c",
+    "requested": "gemini-3.6-flash",
+    "effective": "gemini-3.6-flash",
+    "harness": "antigravity · high"
+  },
+  "fireworks-b-gemini-3-6-flash": {
+    "questionHash": "b2f6070661363e2d67b9b39d2c7f8be03861b8ed49380d6e8cd4ed9302d7cde4",
+    "sourceHash": "ee6acebbcc3a6e1c45c7028e71a64d046e336e8f99bdea784d97184b5de7712f",
+    "license": "LICENSE",
+    "entrySha256": "403d220b1022baf72279ff0a53c5c2bb2cf7a1199ddc2951897722ab5ee7e849",
+    "requested": "gemini-3.6-flash",
+    "effective": "gemini-3.6-flash",
+    "harness": "antigravity · high"
+  },
+  "fireworks-a-gemini-3-6-flash": {
+    "questionHash": "560eafb9ce8162920878bfb22ba1c653c1e1f8808653c19f89f5e515904cc521",
+    "sourceHash": "4fdbcf5a9449d094506f58ef6fc44b712e8355f631f8c3959183c30dfc6e5988",
+    "license": "LICENSE",
+    "entrySha256": "683b4baa4c45a17b8a0830898d7d88a231fcc02ee2eaea415805587afcc771e3",
+    "requested": "gemini-3.6-flash",
+    "effective": "gemini-3.6-flash",
+    "harness": "antigravity · high"
+  },
+  "ant-colony-c-gemini-3-6-flash": {
+    "questionHash": "db98245ccaadeb350b73aea6ae18a5b0c7c0a57e5b04ab4a73f4a5d1f29dc837",
+    "sourceHash": "3f38a3e7bc91ca732e01d627ebb5dffb064db919978432a4cfcdd2439dd44e63",
+    "license": "LICENSE",
+    "entrySha256": "f12486394731d4caab1f84439c9eba8931eef61b4dbdb03877ef5379ae192112",
+    "requested": "gemini-3.6-flash",
+    "effective": "gemini-3.6-flash",
+    "harness": "antigravity · high"
+  },
+  "ant-colony-b-gemini-3-6-flash": {
+    "questionHash": "a0cd536db2e422493ea77133956ae7fd5edcf3526e3095d5d596ed385a98daa8",
+    "sourceHash": "0d309bce705936c8046f21d7d62fb9b1bcd8b4c86e74fcad3862c4442604fbcc",
+    "license": "LICENSE",
+    "entrySha256": "e3769ab2d965cd974004b9a1284306391632192d523b1f1fe4c9b79dbe444de3",
+    "requested": "gemini-3.6-flash",
+    "effective": "gemini-3.6-flash",
+    "harness": "antigravity · high"
+  },
+  "ant-colony-a-gemini-3-6-flash": {
+    "questionHash": "0684183a6945bfca761031cd5cf1eb4886554e94e77276edf263368de6e0bf72",
+    "sourceHash": "8c0c895da0e480f6757a67ffa871d713e4416463667c380f1a2be9585d0331c4",
+    "license": "LICENSE",
+    "entrySha256": "de80d50e8870b5aa8c4fd25368c594ee8315cce5bfe015414858fa8c78fd63fc",
+    "requested": "gemini-3.6-flash",
+    "effective": "gemini-3.6-flash",
+    "harness": "antigravity · high"
+  },
+  "fireworks-c-gemini-3-1-pro": {
+    "questionHash": "013466579191349653497314b330486b3b1b0e199058d4b5ef216ff1f10aed2d",
+    "sourceHash": "4c64e44ce21973a578336706497ede422e3e4312872ed49d92843c72511a3d15",
+    "license": "LICENSE",
+    "entrySha256": "5c80862d42c768306367cb0e250c72e3be07ecd7d7f7ed58186c08d6155361be",
+    "requested": "gemini-3.1-pro",
+    "effective": "gemini-3.1-pro",
+    "harness": "antigravity · high"
+  },
+  "fireworks-b-gemini-3-1-pro": {
+    "questionHash": "b2f6070661363e2d67b9b39d2c7f8be03861b8ed49380d6e8cd4ed9302d7cde4",
+    "sourceHash": "2fb8cd2e500fd98e6818004117a4e65fda07a055c538ba5581068d03deea9076",
+    "license": "LICENSE",
+    "entrySha256": "a0d2126e6cc71e51c539d68338d0c778d2570edf87ad1eb2372dbaa7d3482348",
+    "requested": "gemini-3.1-pro",
+    "effective": "gemini-3.1-pro",
+    "harness": "antigravity · high"
+  },
+  "fireworks-a-gemini-3-1-pro": {
+    "questionHash": "560eafb9ce8162920878bfb22ba1c653c1e1f8808653c19f89f5e515904cc521",
+    "sourceHash": "fb1d164e8154bfcaa27fd16521cfe2a7d320f83326458dbded12cda574fe578f",
+    "license": "LICENSE",
+    "entrySha256": "debf0e957561c2ba4c54a21e7fdd7cc08a29e4957577171a65e1562a261da4df",
+    "requested": "gemini-3.1-pro",
+    "effective": "gemini-3.1-pro",
+    "harness": "antigravity · high"
+  },
+  "ant-colony-c-gemini-3-1-pro": {
+    "questionHash": "db98245ccaadeb350b73aea6ae18a5b0c7c0a57e5b04ab4a73f4a5d1f29dc837",
+    "sourceHash": "6f4cee263a7c31f97d4391a6f9fbfefab8cae2fdea40b3e04c2f21d38677d7d2",
+    "license": "LICENSE",
+    "entrySha256": "26e95327d55a6417a9b0f8b16aa32719cb672e660109a738ff7eb6e5570b79ef",
+    "requested": "gemini-3.1-pro",
+    "effective": "gemini-3.1-pro",
+    "harness": "antigravity · high"
+  },
+  "ant-colony-b-gemini-3-1-pro": {
+    "questionHash": "a0cd536db2e422493ea77133956ae7fd5edcf3526e3095d5d596ed385a98daa8",
+    "sourceHash": "f048bfc0e41202c94816d8e60dc8ef1cdfd756528118883b95470327bb60419b",
+    "license": "LICENSE",
+    "entrySha256": "90b38c4c853c3ded7af921c93959829f5824e917b9275fdc278b0c134c482711",
+    "requested": "gemini-3.1-pro",
+    "effective": "gemini-3.1-pro",
+    "harness": "antigravity · high"
+  },
+  "ant-colony-a-gemini-3-1-pro": {
+    "questionHash": "0684183a6945bfca761031cd5cf1eb4886554e94e77276edf263368de6e0bf72",
+    "sourceHash": "767649465f955d35ef00b046bf6b56b074f8f22f18f5c12ae07c97290ce3aba7",
+    "license": "LICENSE",
+    "entrySha256": "a387b379fb43cbc8e9533491bcfcdf3e6c791986fd22bb9ab8631e3656c5fa0f",
+    "requested": "gemini-3.1-pro",
+    "effective": "gemini-3.1-pro",
+    "harness": "antigravity · high"
+  },
+  "fireworks-c-claude-fable-5-1": {
+    "questionHash": "013466579191349653497314b330486b3b1b0e199058d4b5ef216ff1f10aed2d",
+    "sourceHash": "11e65dacd10624a8c1e9781c2fe1b7722358069330aed0d87a212b9644649486",
+    "license": "LICENSE",
+    "entrySha256": "10abb8fd5551a5a5291ef20275238bcfbe81f1602e6c4deabd26cc616fc90c27",
+    "requested": "claude-fable-5-1-xhigh",
+    "effective": "not captured",
+    "harness": "claude-code · xhigh"
+  },
+  "fireworks-b-claude-fable-5-1": {
+    "questionHash": "b2f6070661363e2d67b9b39d2c7f8be03861b8ed49380d6e8cd4ed9302d7cde4",
+    "sourceHash": "3e62bf2a151587ef6f2e57c00b2b80df61ac24bf2b5366a341fbb6d13ad4fe5d",
+    "license": "LICENSE",
+    "entrySha256": "6cc792b98751e98968db4cea135c536c2e50c54440d22f72fef12edd170cd78d",
+    "requested": "claude-fable-5-1-xhigh",
+    "effective": "not captured",
+    "harness": "claude-code · xhigh"
+  },
+  "fireworks-a-claude-fable-5-1": {
+    "questionHash": "560eafb9ce8162920878bfb22ba1c653c1e1f8808653c19f89f5e515904cc521",
+    "sourceHash": "0d06999a7a1788b33fc5ea01c0e499bc171cc67fbd7c9e56058e2988f5e78fef",
+    "license": "LICENSE",
+    "entrySha256": "d816ded3b8ddc36295a3793023143c39c1f18f1d862badb18445a1d6ffff1e04",
+    "requested": "claude-fable-5-1-xhigh",
+    "effective": "not captured",
+    "harness": "claude-code · xhigh"
+  },
+  "ant-colony-c-claude-fable-5-1": {
+    "questionHash": "db98245ccaadeb350b73aea6ae18a5b0c7c0a57e5b04ab4a73f4a5d1f29dc837",
+    "sourceHash": "d65f13df35a89762d017637795dc8a3b5ee0491b4a8042259923314ac75a10f0",
+    "license": "LICENSE",
+    "entrySha256": "fe988e1abdf40ef488cffd20748b108d9fa9b76e8efd9721e7044cb3a1e128e0",
+    "requested": "claude-fable-5-1-xhigh",
+    "effective": "not captured",
+    "harness": "claude-code · xhigh"
+  },
+  "ant-colony-b-claude-fable-5-1": {
+    "questionHash": "a0cd536db2e422493ea77133956ae7fd5edcf3526e3095d5d596ed385a98daa8",
+    "sourceHash": "ef7f086c20316404f9dd3e9290b515ef017f168ef31b3f4793ef78f499ddd51e",
+    "license": "LICENSE",
+    "entrySha256": "2a6f834f7450d3f52696b5233cff3bdd6b8fcd43a087ae1248732eb67e0d3d3c",
+    "requested": "claude-fable-5-1-xhigh",
+    "effective": "not captured",
+    "harness": "claude-code · xhigh"
+  },
+  "ant-colony-a-claude-fable-5-1": {
+    "questionHash": "0684183a6945bfca761031cd5cf1eb4886554e94e77276edf263368de6e0bf72",
+    "sourceHash": "d0c7e53c4f0725da6f75a0d3fd6aa435710f7b86de17517f9855a7976a45ee4e",
+    "license": "LICENSE",
+    "entrySha256": "52dac76b838a8b39775b89e31e47add8a78e2e0f6603c3f06884c9c7adff7fbe",
+    "requested": "claude-fable-5-1-xhigh",
+    "effective": "not captured",
+    "harness": "claude-code · xhigh"
+  },
+  "weather-min-claude-opus-4-8": {
+    "questionHash": "6901ad22fb318de2145a493e7717c377b9bacb856d8fa4ccc94e43485bbf76e8",
+    "sourceHash": "761b5b6360c0a54389dcb82ec3b32d467c7936e16bec2186039bff007b543f42",
+    "license": "LICENSE",
+    "entrySha256": "19b55786e6a857cd04de8f3c1566ef9101c32a215d0bbd39f8313df948ba868f"
+  },
+  "weather-min-deepseek-v4-pro": {
+    "questionHash": "6901ad22fb318de2145a493e7717c377b9bacb856d8fa4ccc94e43485bbf76e8",
+    "sourceHash": "ddb434cffd0b002b75359f9ca530b0c6a23c9ee6c0958945444433fc0dbc9ab4",
+    "license": "LICENSE",
+    "entrySha256": "de0dd238a5d1640ed9a546096e7bc0cbc90fea98a4ccfb9a1a4bf6bc39e4ed5d"
+  },
+  "weather-min-doubao-seed-2-1-pro": {
+    "questionHash": "6901ad22fb318de2145a493e7717c377b9bacb856d8fa4ccc94e43485bbf76e8",
+    "sourceHash": "2a28c1e2eb37bb7927b86aa3720a697dac559714c7d5ede5d835464a62318c4e",
+    "license": "LICENSE",
+    "entrySha256": "8d60c13be42f2f7f14ca79c50d9ed36b30ffb4bb48ea2cc9f42eea25b1bad2e0"
+  },
+  "weather-min-gemini-3-1-pro-preview": {
+    "questionHash": "6901ad22fb318de2145a493e7717c377b9bacb856d8fa4ccc94e43485bbf76e8",
+    "sourceHash": "816cf8dbfc86a17cba093130e72b25e372503dee743ea198a35ed8f1a4ef4cc4",
+    "license": "LICENSE",
+    "entrySha256": "78aad0c3be278c580c6347dca2e72e3bde0d162758bbdb4c4cbcef5221d1cdfc"
+  },
+  "weather-min-glm-5-2": {
+    "questionHash": "6901ad22fb318de2145a493e7717c377b9bacb856d8fa4ccc94e43485bbf76e8",
+    "sourceHash": "f9a806f5f17ceac8fe51188e4e1af7c4d8166266e5b9512cd641e716dcfa5128",
+    "license": "LICENSE",
+    "entrySha256": "5e851e753a48d6de4a99b31530e21bcb1c323cf10ca93ffb66860102f5cd31f2"
+  },
+  "weather-min-gpt-5-6-sol": {
+    "questionHash": "6901ad22fb318de2145a493e7717c377b9bacb856d8fa4ccc94e43485bbf76e8",
+    "sourceHash": "fcf58242ba6530ae768dbbb73ce993582afc6f15081ad07f9b84afa5e48b413f",
+    "license": "LICENSE",
+    "entrySha256": "081279dc5e03119253269dbc553bdad7bc753958e4ec49c2d43cf58f03228679"
+  },
+  "weather-min-grok-4-5": {
+    "questionHash": "6901ad22fb318de2145a493e7717c377b9bacb856d8fa4ccc94e43485bbf76e8",
+    "sourceHash": "4cf8ec67a769ee0b92bfd2f3363dc12630c140bc89debdd1f81816a3aaaef5eb",
+    "license": "LICENSE",
+    "entrySha256": "5f1eec8b31221c07192558e75710e81a6694d79f3d35a5a84e632bb1081f31fb"
+  },
+  "weather-min-kimi-k3": {
+    "questionHash": "6901ad22fb318de2145a493e7717c377b9bacb856d8fa4ccc94e43485bbf76e8",
+    "sourceHash": "3a93fae88cf19e02d1cd322b7dc2762bcfbaf78595fa9e00db9de481c841ae52",
+    "license": "LICENSE",
+    "entrySha256": "27723858b69df6674c672b9ab6f05508d75863a57fcb1ee46ebf2085499ecb34"
+  },
+  "weather-min-mimo-v2-5-pro": {
+    "questionHash": "6901ad22fb318de2145a493e7717c377b9bacb856d8fa4ccc94e43485bbf76e8",
+    "sourceHash": "bffc32cff8a98f3abbe1b7c8ce8931ce54b0ccb502256fa1da816b710ddbb9c8",
+    "license": "LICENSE",
+    "entrySha256": "a526b77fc111a817451a8cc1b19dc1efcc5a494703f4e8bc433cba25d0622697"
+  },
+  "weather-min-minimax-m3": {
+    "questionHash": "6901ad22fb318de2145a493e7717c377b9bacb856d8fa4ccc94e43485bbf76e8",
+    "sourceHash": "b8c6fe59f326f0960254b12d774b5cd2eab7a98acff67d89120cda01b655f376",
+    "license": "LICENSE",
+    "entrySha256": "22ec23d6bf51dba355688876aecf3f003d9a62fdee84e8cbe26e986e1fe2c324"
+  },
+  "weather-min-qwen3-8-max-preview": {
+    "questionHash": "6901ad22fb318de2145a493e7717c377b9bacb856d8fa4ccc94e43485bbf76e8",
+    "sourceHash": "43672b38186e375690a1d0493e4728b05fc14a7ec91e2dd82103352714c84ba5",
+    "license": "LICENSE",
+    "entrySha256": "ccd6cadf573d24686156b946d6d4b8a59c888c91cc6f693b9d075dfc6713bce8"
+  },
+  "weather-q-claude-opus-4-8": {
+    "questionHash": "bfcce068c415baccbc4ba3a2c17852f472f5a1b0766f38c6201039b476b67430",
+    "sourceHash": "8ed779113027d90cc322f7f2ddd178403fe5055f144f2f449ba180b3ac0a7a45",
+    "license": "LICENSE",
+    "entrySha256": "d5732ea50c0c9bad6cc1383108746d7c2a5e94d5abcb305f37ee44dd11b9bf0b"
+  },
+  "weather-q-deepseek-v4-pro": {
+    "questionHash": "bfcce068c415baccbc4ba3a2c17852f472f5a1b0766f38c6201039b476b67430",
+    "sourceHash": "83aa96a79de7426c3e3ca87f2dc925ab68420655fb8dd856d52c47e802531902",
+    "license": "LICENSE",
+    "entrySha256": "1957bef56bc00464eb8f82c26c7f259944e2fc9c11c398476207679888c787a1"
+  },
+  "weather-q-doubao-seed-2-1-pro": {
+    "questionHash": "bfcce068c415baccbc4ba3a2c17852f472f5a1b0766f38c6201039b476b67430",
+    "sourceHash": "cb8c274dea045809c9695f4fc9488de091f2339a5e215ecc329942d3265a23ee",
+    "license": "LICENSE",
+    "entrySha256": "b2cc0ded60c35b8288d650505c88971b2dd9070427562680db97841478baa9ce"
+  },
+  "weather-q-gemini-3-1-pro-preview": {
+    "questionHash": "bfcce068c415baccbc4ba3a2c17852f472f5a1b0766f38c6201039b476b67430",
+    "sourceHash": "19f9d83ebcd98630a1b9e801df70732692faf8aa8a0b1a3f8c023d80962790da",
+    "license": "LICENSE",
+    "entrySha256": "f01baa6042a39d7dd9818c051cd2630fdb3e99e2db5d0c5f3162333c67cf40bf"
+  },
+  "weather-q-glm-5-2": {
+    "questionHash": "bfcce068c415baccbc4ba3a2c17852f472f5a1b0766f38c6201039b476b67430",
+    "sourceHash": "97c03214599d1ff6150ceb44359c381ab94d5835c33ad0a9bc45b92c295a034c",
+    "license": "LICENSE",
+    "entrySha256": "cb8ae71aa3a9ce98d4d718dd2d44017903f2c0e7178eb5f24f4b9b8873029f2f"
+  },
+  "weather-q-gpt-5-6-sol": {
+    "questionHash": "bfcce068c415baccbc4ba3a2c17852f472f5a1b0766f38c6201039b476b67430",
+    "sourceHash": "ef15975a9c318f471f4cdf94ef1c299461287de56e4fe465ea36edbb41f9066d",
+    "license": "LICENSE",
+    "entrySha256": "3c27d428151717920c8c75434e569b375497e2b771a9c0605cd47f35c18c458f"
+  },
+  "weather-q-grok-4-5": {
+    "questionHash": "bfcce068c415baccbc4ba3a2c17852f472f5a1b0766f38c6201039b476b67430",
+    "sourceHash": "c0e4a1d4ddf0c67e672878885750d413964008b0a16e348c5164e9f0fda3ee14",
+    "license": "LICENSE",
+    "entrySha256": "6ad364b29ebc29ff7b12284ed91680df0a5b7f250160382e08763747196e7eed"
+  },
+  "weather-q-kimi-k3": {
+    "questionHash": "bfcce068c415baccbc4ba3a2c17852f472f5a1b0766f38c6201039b476b67430",
+    "sourceHash": "f6b73920323ee2eed5ce848b1574c0ffd0a79a843eda8edc6cc5f6ee1f9850d1",
+    "license": "LICENSE",
+    "entrySha256": "3cb93a1235ffdaf26eedb5cdf366d6c0420bd61439b9cc0f7c6c5cc5bccec671"
+  },
+  "weather-q-mimo-v2-5-pro": {
+    "questionHash": "bfcce068c415baccbc4ba3a2c17852f472f5a1b0766f38c6201039b476b67430",
+    "sourceHash": "98f042be3cffb9265e06d6251434d93cf6519991ec69ddf130f13e1708b2a6d7",
+    "license": "LICENSE",
+    "entrySha256": "e119611c8356a7d7866ac3e8a2f4b83330b2153192fc9ced588daddced0716e4"
+  },
+  "weather-q-qwen3-8-max-preview": {
+    "questionHash": "bfcce068c415baccbc4ba3a2c17852f472f5a1b0766f38c6201039b476b67430",
+    "sourceHash": "d3db23a909fe2d00e0b534ef323217fa10bf08b05bc5a4106e2859f643f4efa5",
+    "license": "LICENSE",
+    "entrySha256": "75f9f57ed4a80d7b8f1f05e832950796af5377e17de8b2ca1fb8ec2a2013cfa4"
+  }
+}

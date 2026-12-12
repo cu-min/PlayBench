@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src data:; worker-src blob:; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080c19">
+<title>七边形弹球 · Canvas</title>
+<style>
+  :root {
+    color-scheme: dark;
+    font-family: system-ui, "Microsoft YaHei UI", "PingFang SC", sans-serif;
+    --pad: clamp(22px, 3vw, 54px);
+    --top: max(env(safe-area-inset-top), var(--pad));
+    --bottom: max(env(safe-area-inset-bottom), var(--pad));
+    --accent: #acbaff;
+  }
+  * { box-sizing: border-box }
+  body {
+    margin: 0;
+    overflow: hidden;
+    color: #f2f5ff;
+    background: #080b16;
+  }
+  main {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse at 50% 48%, #141d39 0, #0c1124 47%, transparent 79%),
+      linear-gradient(125deg, #080d1d, #070a14 60%, #0d0c1e);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  main::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, #8aa9f922 0.8px, transparent 1.1px) center / 24px 24px;
+    mask-image: radial-gradient(ellipse, #000 25%, #0008 84%, #0004);
+    z-index: -1;
+  }
+  canvas {
+    display: block;
+    width: min(99vw, 99vh);
+    width: min(99vw, 99dvh);
+    aspect-ratio: 1;
+    pointer-events: none;
+  }
+  header, nav, footer, .switch, .angle { display: flex; align-items: center }
+  header, nav, footer { position: absolute }
+  header { left: var(--pad); top: var(--top); gap: 14px }
+  .logo { width: 48px; height: 48px }
+  h1 { margin: 0; font-size: 22px; line-height: 1.25; font-weight: 650; letter-spacing: .075em }
+  p {
+    margin: 6px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #a4afcd;
+    line-height: 1.3;
+    letter-spacing: .04em;
+  }
+  p i { width: 3px; height: 3px; border-radius: 50%; background: #687696 }
+  nav { right: var(--pad); top: var(--top); gap: 12px }
+  button {
+    display: grid;
+    place-items: center;
+    background: #141a30cc;
+    border: 1px solid #a6b9ff38;
+    color: #dee5ff;
+    cursor: pointer;
+    padding: 0;
+    font: inherit;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .16s, border-color .16s, background .16s;
+  }
+  nav button { border-radius: 50%; width: 46px; height: 46px }
+  button:active { transform: scale(.93) }
+  button:focus-visible { outline: 2px solid #d5e5ff; outline-offset: 5px }
+  button svg, .angle svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  #play {
+    border-color: transparent;
+    background: var(--accent);
+    color: #0b1130;
+    box-shadow: 0 3px 22px #7281ff21;
+  }
+  #play svg { fill: currentColor; stroke: none }
+  [hidden], #play.paused .pauseIcon, #play:not(.paused) .resumeIcon, :fullscreen .enterIcon,
+  :not(:fullscreen) > body .exitIcon { display: none }
+  footer {
+    left: var(--pad);
+    right: var(--pad);
+    bottom: var(--bottom);
+    justify-content: space-between;
+    color: #a7b3d2;
+    font-size: 14px;
+    letter-spacing: .05em;
+    pointer-events: none;
+  }
+  .switch {
+    color: inherit;
+    border: none;
+    background: none;
+    height: 40px;
+    gap: 11px;
+    letter-spacing: inherit;
+    pointer-events: auto;
+  }
+  .switch i {
+    width: 35px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    border-radius: 16px;
+    background: #3b4462;
+    transition: background .2s;
+  }
+  .switch i::after {
+    content: "";
+    height: 14px;
+    width: 14px;
+    border-radius: 50%;
+    background: #e2e9ff;
+    transform: translateX(3px);
+    transition: transform .2s;
+  }
+  .switch[aria-checked="true"] i { background: var(--accent) }
+  .switch[aria-checked="true"] i::after { background: #131933; transform: translateX(18px) }
+  .angle { gap: 9px; color: #97a5c9 }
+  .angle svg { width: 18px; height: 18px; stroke-width: 1.6 }
+  #degrees { font: 500 15px/1.1 ui-monospace, Consolas, monospace; letter-spacing: .05em }
+  @media (hover:hover) {
+    nav button:hover { background: #242e50; border-color: #9eaeff9e; transform: translateY(-2px) }
+    #play:hover { background: #c5cfff }
+    .switch:hover { color: #f2f5ff }
+  }
+  @media (max-width: 825px), (max-aspect-ratio: 1/1) {
+    :root { --pad: 20px }
+    header { gap: 9px }
+    h1 { font-size: 18px }
+    p { font-size: 11px; gap: 7px; margin-top: 4px }
+    .logo { width: 38px; height: 38px }
+    nav { gap: 8px }
+    nav button { width: 40px; height: 40px }
+    nav button svg { width: 18px; height: 18px }
+    footer { font-size: 13px }
+  }
+  @media (max-width: 370px) {
+    :root { --pad: 14px }
+    .logo { display: none }
+  }
+  @media (max-aspect-ratio: 6/5) and (min-aspect-ratio: 3/4) {
+    canvas { width: min(99vw, calc(100dvh - 142px)) }
+  }
+  @media (max-height: 545px) and (orientation: landscape) {
+    :root { --pad: 13px }
+    .logo { display: none }
+    nav { flex-direction: column; gap: 8px }
+    nav button { width: 37px; height: 37px }
+    nav button svg { width: 17px; height: 17px }
+    h1 { font-size: 16px }
+    p { font-size: 10px; margin-top: 4px; gap: 5px }
+    footer { font-size: 12px }
+    .switch { gap: 7px }
+    canvas { width: min(calc(100vw - 134px), 99dvh) }
+  }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="arena" role="img" aria-label="20 颗等大的彩色编号球从正七边形中心自由下落，相互碰撞并随旋转的边界反弹。"></canvas>
+  <header>
+    <svg class="logo" viewBox="0 0 50 50" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ink" x1="4" y1="4" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#7ae7ff"/><stop offset="1" stop-color="#a783ff"/>
+        </linearGradient>
+      </defs>
+      <g stroke="url(#ink)" stroke-width="2.4" stroke-linejoin="round">
+        <path d="M25 2 43 10.7 47.4 30.1 35 45.7 15 45.7 2.6 30.1 7 10.7Z"/>
+        <path d="M25 7 39.1 13.8 42.5 29 32.8 41.2 17.2 41.2 7.5 29 10.9 13.8Z" transform="rotate(25.7 25 25)" opacity=".68"/>
+      </g>
+      <circle cx="25" cy="25" r="5" fill="#c0cdff"/>
+    </svg>
+    <div>
+      <h1>七边形弹球</h1>
+      <p>20 颗小球<i></i>5 秒 / 圈</p>
+    </div>
+  </header>
+  <nav aria-label="播放控制">
+    <button id="play" aria-label="暂停" title="暂停（空格）">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <g class="pauseIcon"><rect x="5" y="3.5" width="5" height="17" rx="1.7"/><rect x="14" y="3.5" width="5" height="17" rx="1.7"/></g>
+        <path class="resumeIcon" d="M6 4.8a1.5 1.5 0 0 1 2.3-1.25l12 7.2a1.47 1.47 0 0 1 0 2.5l-12 7.2A1.5 1.5 0 0 1 6 19.2Z"/>
+      </svg>
+    </button>
+    <button id="restart" aria-label="重新释放" title="重新释放（R）">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5V10H8.5 M3.8 10a8.3 8.3 0 1 1 .8 6.1"/></svg>
+    </button>
+    <button id="full" aria-label="全屏" title="全屏（F）">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="enterIcon" d="M9 4H4V9 M15 4H20V9 M4 15V20H9 M20 15V20H15"/>
+        <path class="exitIcon" d="M4 9H9V4 M20 9H15V4 M9 20V15H4 M15 20V15H20"/>
+      </svg>
+    </button>
+  </nav>
+  <footer>
+    <button class="switch" id="trails" role="switch" aria-checked="true" title="显示或隐藏运动轨迹（T）">
+      <i aria-hidden="true"></i>运动轨迹
+    </button>
+    <div class="angle" title="旋转角度">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.5v5H16M20 9a8.5 8.5 0 1 0 .4 5.2"/><path d="M12 7v5l3 1.8"/></svg>
+      <span id="degrees">000°</span>
+    </div>
+  </footer>
+</main>
+<script>
+(() => {
+  'use strict';
+
+  // 物理坐标以容器中心为原点，y 轴向下，时间单位为秒。缩放页面不改变物理状态。
+  const TAU = 2 * Math.PI;
+  const SIDES = 7, COUNT = 20, R = 360, r = 32;
+  const STEP = 1 / 360, PERIOD = 5, OMEGA = TAU / PERIOD;
+  const GRAVITY = 1150, AIR = 0.045, WALL_E = 0.985, MU = 0.13;
+  const FACE = R * Math.cos(Math.PI / SIDES);
+  const LIMIT = FACE - r;
+  const drag = Math.exp(-AIR * STEP);
+  const spinDrag = Math.exp(-0.45 * STEP);
+  const faces = Array.from({length: SIDES}, (_, i) => {
+    const a = (i + 0.5) * TAU / SIDES - Math.PI / 2;
+    return {x0: Math.cos(a), y0: Math.sin(a), x: 0, y: 0};
+  });
+  const balls = Array.from({length: COUNT}, (_, i) => ({id: i + 1}));
+  let tick = 0;
+
+  function release() {
+    tick = 0;
+    for (const b of balls) {
+      b.x = b.y = b.px = b.py = 0;
+      b.vx = b.vy = b.spin = 0;
+    }
+  }
+
+  // 等质量光滑球，恢复系数为 1。位置纠正不参与冲量计算。
+  function collide(a, b, spacing) {
+    let dx = b.x - a.x, dy = b.y - a.y;
+    const d2 = dx * dx + dy * dy;
+    if (d2 >= spacing * spacing) return;
+    const d = Math.sqrt(d2);
+    if (d > 1e-9) {
+      dx /= d;
+      dy /= d;
+    } else {
+      // 重合时法向不唯一。按球号选定方向，防止除零或挤成一条直线。
+      const phi = (a.id * 7 + b.id) * 2.39996322973;
+      dx = Math.cos(phi);
+      dy = Math.sin(phi);
+    }
+    const shift = (spacing - d) * 0.5;
+    a.x -= dx * shift;
+    a.y -= dy * shift;
+    b.x += dx * shift;
+    b.y += dy * shift;
+    const closing = (a.vx - b.vx) * dx + (a.vy - b.vy) * dy;
+    if (closing > 0) {
+      a.vx -= closing * dx;
+      a.vy -= closing * dy;
+      b.vx += closing * dx;
+      b.vy += closing * dy;
+    }
+    return shift > 1e-5;
+  }
+
+  function confine(b) {
+    // 正七边形是七个半平面的交集，内缩一个球半径即可同时处理边和角。
+    let corrected = false;
+    for (const n of faces) {
+      const depth = b.x * n.x + b.y * n.y - LIMIT;
+      if (depth <= 0) continue;
+      if (depth > 1e-5) corrected = true;
+      b.x -= depth * n.x;
+      b.y -= depth * n.y;
+      // 墙面接触点 q 的瞬时速度为 ω × q，法向、切向都用相对速度。
+      const qx = b.x + r * n.x, qy = b.y + r * n.y;
+      const ux = b.vx + OMEGA * qy, uy = b.vy - OMEGA * qx;
+      const vn = ux * n.x + uy * n.y;
+      if (vn <= 0) continue;
+      const jn = (1 + (vn < 10 ? 0 : WALL_E)) * vn;
+      // 单位质量圆盘的转动惯量 I = r²/2。库仑摩擦冲量上限为 μ |Jn|。
+      const slip = -ux * n.y + uy * n.x + b.spin * r;
+      const jt = Math.max(-MU * jn, Math.min(MU * jn, -slip / 3));
+      b.vx -= jn * n.x + jt * n.y;
+      b.vy += jt * n.x - jn * n.y;
+      b.spin += 2 * jt / r;
+    }
+    return corrected;
+  }
+
+  function step() {
+    tick++;
+    const angle = (tick % (PERIOD / STEP)) * STEP * OMEGA;
+    const c = Math.cos(angle), s = Math.sin(angle);
+    for (const n of faces) {
+      n.x = n.x0 * c - n.y0 * s;
+      n.y = n.x0 * s + n.y0 * c;
+    }
+    for (const b of balls) {
+      b.px = b.x;
+      b.py = b.y;
+      b.vx *= drag;
+      b.vy = b.vy * drag + GRAVITY * STEP;
+      b.spin *= spinDrag;
+      b.x += b.vx * STEP;
+      b.y += b.vy * STEP;
+    }
+    // 前 0.14 秒逐步解除初始重叠，球半径不变，分离不附加发射速度。
+    const u = Math.min(1, tick * STEP / 0.14);
+    const spacing = 2 * r * u * (2 - u);
+    // 多球同时挤压时反复求解，误差足够小就提前退出。
+    for (let k = 0; k < 28; k++) {
+      let again = false;
+      for (let i = 0; i < COUNT; i++) {
+        const a = balls[k % 2 ? COUNT - 1 - i : i];
+        for (let j = i + 1; j < COUNT; j++) {
+          if (collide(a, balls[k % 2 ? COUNT - 1 - j : j], spacing)) again = true;
+        }
+      }
+      for (const b of balls) if (confine(b)) again = true;
+      if (!again) break;
+    }
+  }
+
+  const canvas = document.getElementById('arena');
+  const ctx = canvas.getContext('2d');
+  const degrees = document.getElementById('degrees');
+  const SIZE = 824, DIAL = 392, HISTORY = 18;
+  // 每组颜色依次为高光、主色、暗部和边沿。
+  const palette = [
+    ['#fff8be', '#ffd558', '#ed8b25', '#ba551c'],
+    ['#c9fcff', '#5fe2ff', '#269cf4', '#2351bd'],
+    ['#ffe1dc', '#ff8c92', '#f3426e', '#a92452'],
+    ['#e9e1ff', '#b99bff', '#9360f8', '#5628b6'],
+    ['#dafff3', '#62f4c0', '#1dc797', '#07757c'],
+    ['#ffeac0', '#ffaf68', '#f76c3d', '#c43744'],
+    ['#e1efff', '#86b8ff', '#5279fd', '#3444bd'],
+    ['#ffe4f7', '#ff98da', '#ea4fb4', '#ad2f8c'],
+    ['#f2ffce', '#bced70', '#77cb46', '#358358'],
+    ['#d4ffff', '#52efe7', '#1dbac8', '#077997']
+  ];
+  const colors = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 2, 4, 3, 0, 9, 5, 1, 8, 6, 7];
+  const surface = new Path2D();
+  const corners = [];
+  for (let i = 0; i < SIDES; i++) {
+    const a = i * TAU / SIDES - Math.PI / 2;
+    const x = R * Math.cos(a), y = R * Math.sin(a);
+    surface.lineTo(x, y);
+    corners.push({x, y});
+  }
+  surface.closePath();
+
+  function disk(g, x, y, radius, color) {
+    g.fillStyle = color;
+    g.beginPath();
+    g.arc(x, y, radius, 0, TAU);
+    g.fill();
+  }
+
+  function stops(gradient, list) {
+    for (const [pos, color] of list) gradient.addColorStop(pos, color);
+    return gradient;
+  }
+
+  // 球面与数字只生成一次。自旋影响接触点的摩擦，数字始终保持直立。
+  const TILE = 100;
+  function makeTile(resolution, paint) {
+    const tile = document.createElement('canvas');
+    tile.width = tile.height = TILE * resolution;
+    const g = tile.getContext('2d');
+    g.scale(resolution, resolution);
+    g.translate(TILE / 2, TILE / 2);
+    paint(g);
+    return tile;
+  }
+
+  const shadow = makeTile(1, g => {
+    disk(g, 0, 4, 46, stops(g.createRadialGradient(0, 4, 21, 0, 4, 46), [
+      [0, '#010516b3'], [.48, '#0203137a'], [1, '#02031300']
+    ]));
+  });
+  const glow = palette.map(([, base]) => makeTile(1, g => {
+    disk(g, 0, 0, 50, stops(g.createRadialGradient(0, 0, 0, 0, 0, 50), [
+      [0, base], [.58, base + 'da'], [1, base + '00']
+    ]));
+  }));
+
+  function paintBall(g, id, colors) {
+    const [bright, base, dark, rim] = colors;
+    disk(g, 0, 0, r, stops(g.createRadialGradient(-10, -14, 0, -2, -3, 35), [
+      [0, bright], [.42, base], [.7, base], [.91, dark], [1, rim]
+    ]));
+    disk(g, 0, 0, r, stops(g.createRadialGradient(0, 0, 22, 0, 0, r), [
+      [0, '#ffffff00'], [.82, '#ffffff07'], [1, '#ffffff60']
+    ]));
+    const gleam = stops(g.createLinearGradient(0, -31, 0, -10), [
+      [0, '#ffffffad'], [.42, '#ffffff4f'], [1, '#ffffff00']
+    ]);
+    g.fillStyle = gleam;
+    g.beginPath();
+    g.ellipse(-4, -17, 20, 11, -.27, 0, TAU);
+    g.fill();
+    g.lineWidth = 1.15;
+    g.strokeStyle = '#ffffffad';
+    g.beginPath();
+    g.arc(0, 0, r - 2, 3.72, 4.82);
+    g.stroke();
+    g.strokeStyle = '#ffffff57';
+    g.beginPath();
+    g.arc(0, 0, r - 3, .74, 1.87);
+    g.stroke();
+    g.font = 'bold 32px Arial, sans-serif';
+    g.textAlign = 'center';
+    const label = String(id);
+    const m = g.measureText(label);
+    const y = (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2 + .6;
+    g.fillStyle = '#ffffff4d';
+    g.fillText(label, 0, y + .8);
+    g.fillStyle = '#0a1430';
+    g.fillText(label, 0, y);
+  }
+
+  for (const b of balls) {
+    const index = colors[b.id - 1];
+    b.tile = makeTile(3, g => paintBall(g, b.id, palette[index]));
+    b.glow = glow[index];
+    b.trail = new Float32Array(HISTORY * 2);
+  }
+
+  let showTrails = true, head = 0, samples = 0;
+  function sampleTrails() {
+    if (!showTrails || tick * STEP < .14 || tick % 3) return;
+    head = (head + 1) % HISTORY;
+    samples = Math.min(samples + 1, HISTORY);
+    for (const b of balls) {
+      b.trail[head * 2] = b.x;
+      b.trail[head * 2 + 1] = b.y;
+    }
+  }
+
+  function drawTrails() {
+    if (!showTrails) return;
+    for (let i = samples - 1; i >= 0; i--) {
+      const p = 1 - i / HISTORY;
+      const idx = (head - i + HISTORY) % HISTORY * 2;
+      const radius = r * (.47 + .62 * p);
+      ctx.globalAlpha = .072 * p;
+      for (const b of balls) {
+        ctx.drawImage(b.glow, b.trail[idx] - radius, b.trail[idx + 1] - radius, radius * 2, radius * 2);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawDial(angle) {
+    ctx.save();
+    ctx.strokeStyle = '#758fcb35';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(0, 0, DIAL, 0, TAU);
+    ctx.stroke();
+    for (let i = 0; i < 120; i++) {
+      const major = i % 10 === 0, mid = i % 5 === 0;
+      ctx.fillStyle = major ? '#91a6dbaf' : mid ? '#94b2f873' : '#839cda4d';
+      ctx.fillRect(major ? -1 : -.6, -DIAL + 4, major ? 2 : 1.2, major ? 12 : mid ? 8 : 4);
+      ctx.rotate(TAU / 120);
+    }
+    // 蓝色游标与起始时正上方的顶点同步，用它区分完整的一周。
+    ctx.rotate(angle);
+    ctx.strokeStyle = stops(ctx.createLinearGradient(-225, -DIAL, 0, -DIAL), [
+      [0, '#799eff00'], [1, '#9fcbff']
+    ]);
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.arc(0, 0, DIAL, -Math.PI / 2 - .61, -Math.PI / 2);
+    ctx.stroke();
+    disk(ctx, 0, -DIAL, 16, stops(ctx.createRadialGradient(0, -DIAL, 0, 0, -DIAL, 16), [
+      [0, '#61aeffd9'], [1, '#61aeff00']
+    ]));
+    disk(ctx, 0, -DIAL, 4.4, '#d8f5ff');
+    ctx.restore();
+  }
+
+  function drawArena(angle) {
+    const line = stops(ctx.createLinearGradient(-250, -290, 235, 315), [
+      [0, '#6eeaff'], [.36, '#77b7ff'], [.69, '#9885ff'], [1, '#c592ff']
+    ]);
+    ctx.save();
+    ctx.rotate(angle);
+    ctx.lineJoin = 'round';
+    ctx.fillStyle = stops(ctx.createRadialGradient(0, 0, 15, 0, 0, R), [
+      [0, '#0d142af5'], [.8, '#111a36f5'], [1, '#192447f5']
+    ]);
+    ctx.fill(surface);
+    ctx.clip(surface);
+    ctx.rotate(-angle);
+    ctx.fillStyle = '#9ab3ff18';
+    for (let x = -R; x <= R; x += 30) {
+      for (let y = -R; y <= R; y += 30) ctx.fillRect(x - .75, y - .75, 1.5, 1.5);
+    }
+    ctx.fillStyle = '#adc6ff50';
+    ctx.fillRect(-8, -.75, 16, 1.5);
+    ctx.fillRect(-.75, -8, 1.5, 16);
+    drawTrails();
+    ctx.restore();
+
+    ctx.save();
+    ctx.rotate(angle);
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = line;
+    for (const [w, opacity] of [[38,.019], [24,.028], [15,.055], [9,.13], [5.5,.36], [3.6,1]]) {
+      ctx.globalAlpha = opacity;
+      ctx.lineWidth = w;
+      ctx.stroke(surface);
+    }
+    ctx.strokeStyle = '#ffffff8c';
+    ctx.lineWidth = 1.1;
+    ctx.stroke(surface);
+    for (const v of corners) {
+      disk(ctx, v.x, v.y, 9, '#c9dcff1a');
+      disk(ctx, v.x, v.y, 4.6, line);
+      disk(ctx, v.x, v.y, 2.65, '#f3fcff');
+    }
+    ctx.restore();
+  }
+
+  function render(fraction) {
+    const t = Math.max(0, tick - 1 + fraction) * STEP;
+    const angle = (t % PERIOD) * OMEGA;
+    const text = String(Math.floor((t % PERIOD) * 360 / PERIOD)).padStart(3, '0') + '°';
+    if (degrees.textContent !== text) degrees.textContent = text;
+    const scale = canvas.width / SIZE;
+    ctx.setTransform(scale, 0, 0, scale, canvas.width / 2, canvas.height / 2);
+    ctx.clearRect(-SIZE/2, -SIZE/2, SIZE, SIZE);
+    drawDial(angle);
+    drawArena(angle);
+    for (const b of balls) {
+      b.left = b.px + (b.x - b.px) * fraction - TILE / 2;
+      b.top = b.py + (b.y - b.py) * fraction - TILE / 2;
+      ctx.drawImage(shadow, b.left, b.top, TILE, TILE);
+    }
+    for (const b of balls) ctx.drawImage(b.tile, b.left, b.top, TILE, TILE);
+  }
+
+  const play = document.getElementById('play');
+  const restart = document.getElementById('restart');
+  const full = document.getElementById('full');
+  const trails = document.getElementById('trails');
+  let playing = true, frameId = 0, last = null, fraction = 0;
+
+  // 以固定时间步长更新，在前后两个状态间插值绘图，不依赖显示器刷新率。
+  function frame(now) {
+    if (last === null) last = now;
+    const elapsed = Math.max(0, (now - last) / 1000);
+    last = now;
+    if (tick === 0) step();
+    fraction += elapsed / STEP;
+    const count = Math.floor(fraction + 1e-9);
+    for (let i = 0; i < count; i++) {
+      step();
+      sampleTrails();
+    }
+    fraction = Math.max(0, fraction - count);
+    render(fraction);
+    frameId = requestAnimationFrame(frame);
+  }
+
+  function syncPlayback() {
+    cancelAnimationFrame(frameId);
+    last = null;
+    if (playing && !document.hidden) frameId = requestAnimationFrame(frame);
+    play.classList.toggle('paused', !playing);
+    const label = playing ? '暂停' : '继续';
+    play.setAttribute('aria-label', label);
+    play.title = label + '（空格）';
+  }
+
+  function reset() {
+    release();
+    samples = head = fraction = 0;
+    playing = true;
+    render(0);
+    syncPlayback();
+  }
+
+  function resize() {
+    const width = canvas.getBoundingClientRect().width;
+    const side = Math.round(Math.max(Math.min(width * 2, SIZE * 1.3), width * Math.min(3, devicePixelRatio || 1)));
+    if (canvas.width === side && canvas.height === side) return;
+    canvas.width = canvas.height = side;
+    ctx.imageSmoothingQuality = 'high';
+    render(fraction);
+  }
+
+  play.addEventListener('click', () => {
+    playing = !playing;
+    syncPlayback();
+  });
+  restart.addEventListener('click', reset);
+  trails.addEventListener('click', () => {
+    showTrails = !showTrails;
+    samples = 0;
+    trails.setAttribute('aria-checked', String(showTrails));
+    render(fraction);
+  });
+  full.hidden = !document.fullscreenEnabled;
+  full.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch {
+      full.title = '当前浏览器限制了全屏显示';
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    const label = document.fullscreenElement ? '退出全屏' : '全屏';
+    full.setAttribute('aria-label', label);
+    full.title = label + '（F）';
+  });
+  document.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+    if (event.code === 'Space' && event.target instanceof HTMLButtonElement) return;
+    const button = {Space: play, KeyR: restart, KeyF: full, KeyT: trails}[event.code];
+    if (button && !button.hidden) {
+      event.preventDefault();
+      button.click();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (event.detail && event.target instanceof Element) event.target.closest('button')?.blur();
+  });
+  document.addEventListener('visibilitychange', syncPlayback);
+  window.addEventListener('resize', resize);
+  new ResizeObserver(resize).observe(canvas);
+  resize();
+  reset();
+})();
+</script>
+</body>
+</html>

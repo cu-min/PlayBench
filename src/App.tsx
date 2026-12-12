@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import manifestData from './data/works.json';
-import { Gallery } from './components/Gallery';
+import { Gallery, galleryRows, initialFilters } from './components/Gallery';
 import { Header } from './components/Header';
 import { Stage } from './components/Stage';
 import { SubmitModal } from './components/SubmitModal';
-import type { CategoryId, ThemeMode, WorksManifest } from './types';
+import type { ThemeMode, WorksManifest } from './types';
 import {
   applyTheme,
   buildWorkHash,
@@ -14,6 +14,8 @@ import {
   type AppRoute,
 } from './utils';
 
+import { compareEditions } from './topics';
+
 const MANIFEST = manifestData as WorksManifest;
 
 export function App() {
@@ -21,8 +23,7 @@ export function App() {
   const [route, setRoute] = useState<AppRoute>(() =>
     parseRouteFromHash(window.location.hash)
   );
-  const [selectedCategory, setSelectedCategory] = useState<CategoryId | 'all'>('all');
-  const [selectedModel, setSelectedModel] = useState<string>('all');
+  const [filters, setFilters] = useState(initialFilters);
   const [submitOpen, setSubmitOpen] = useState(false);
 
   const savedScrollYRef = useRef<number | null>(null);
@@ -80,24 +81,7 @@ export function App() {
     );
   }, []);
 
-  // Only extract non-empty models so untagged works never produce placeholder options
-  const allModels = useMemo(() => {
-    const set = new Set<string>();
-    for (const w of sortedWorks) {
-      const m = w.model?.trim();
-      if (m) set.add(m);
-    }
-    return Array.from(set);
-  }, [sortedWorks]);
-
-  const filteredWorks = useMemo(() => {
-    return sortedWorks.filter((w) => {
-      if (selectedCategory !== 'all' && w.category !== selectedCategory) return false;
-      if (selectedModel !== 'all' && w.model?.trim() !== selectedModel) return false;
-      return true;
-    });
-  }, [sortedWorks, selectedCategory, selectedModel]);
-
+  const rows = useMemo(() => galleryRows(sortedWorks, filters), [sortedWorks, filters]);
   const activeWork = useMemo(() => {
     if (route.kind !== 'work') return null;
     return sortedWorks.find((w) => w.id === route.id) ?? null;
@@ -106,28 +90,25 @@ export function App() {
   const sameTopicWorks = useMemo(() => {
     const topic = activeWork?.topic?.trim();
     if (!topic) return [];
-    return sortedWorks.filter((w) => w.topic?.trim() === topic);
+    return sortedWorks.filter((w) => w.topic?.trim() === topic).sort(compareEditions);
   }, [sortedWorks, activeWork]);
 
   // Previous / Next exhibit IDs for ← → keyboard browsing inside Stage
   const { prevWorkId, nextWorkId } = useMemo(() => {
     if (!activeWork) return { prevWorkId: null, nextWorkId: null };
-    const browseList = filteredWorks.some((w) => w.id === activeWork.id)
-      ? filteredWorks
-      : sortedWorks;
+    const browseList = sameTopicWorks.length > 1 ? sameTopicWorks : rows.map(r => r.hero);
     const idx = browseList.findIndex((w) => w.id === activeWork.id);
     if (idx < 0 || browseList.length < 2) return { prevWorkId: null, nextWorkId: null };
     return {
       prevWorkId: browseList[(idx - 1 + browseList.length) % browseList.length].id,
       nextWorkId: browseList[(idx + 1) % browseList.length].id,
     };
-  }, [activeWork, filteredWorks, sortedWorks]);
+  }, [activeWork, rows, sameTopicWorks]);
 
   const navigateHome = (resetFilters = false) => {
     if (resetFilters) {
       savedScrollYRef.current = null;
-      setSelectedCategory('all');
-      setSelectedModel('all');
+      setFilters(initialFilters);
       window.scrollTo({
         top: 0,
         behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -173,20 +154,7 @@ export function App() {
         onLogoClick={() => navigateHome(true)}
         onOpenSubmit={() => setSubmitOpen(true)}
       />
-      <Gallery
-        works={filteredWorks}
-        totalWorks={sortedWorks}
-        allModels={allModels}
-        selectedCategory={selectedCategory}
-        selectedModel={selectedModel}
-        onSelectCategory={setSelectedCategory}
-        onSelectModel={setSelectedModel}
-        onOpenWork={navigateWork}
-        onResetFilters={() => {
-          setSelectedCategory('all');
-          setSelectedModel('all');
-        }}
-      />
+      <Gallery works={sortedWorks} rows={rows} filters={filters} change={setFilters} onOpenWork={navigateWork} />
       <SubmitModal open={submitOpen} onClose={() => setSubmitOpen(false)} />
     </div>
   );

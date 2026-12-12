@@ -1,8 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowUpRight, Maximize2, Minimize2, RotateCw } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Columns2,
+  PanelTop,
+  Maximize2,
+  Minimize2,
+  RotateCw,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { Locale, WorkItem } from '../types';
-import { buildWorkHash, resolveAssetUrl } from '../utils';
+import { resolveAssetUrl } from '../utils';
+import { labelFor, topicName, trackName } from '../topics';
 
 interface StageProps {
   work: WorkItem | null;
@@ -30,10 +39,10 @@ export function Stage({
   const [reloadKey, setReloadKey] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [secondId, setSecondId] = useState('');
   const [fsNotice, setFsNotice] = useState(false);
 
-  const canFullscreen =
-    typeof document !== 'undefined' && Boolean(document.fullscreenEnabled);
+  const canFullscreen = typeof document !== 'undefined' && Boolean(document.fullscreenEnabled);
 
   const title = work ? work.title[locale] || work.title.en || work.title.zh : null;
 
@@ -58,6 +67,7 @@ export function Stage({
       if (
         target &&
         (target.tagName === 'INPUT' ||
+          target.tagName === 'SELECT' ||
           target.tagName === 'TEXTAREA' ||
           target.isContentEditable)
       ) {
@@ -71,15 +81,17 @@ export function Stage({
         }
       } else if (e.key === 'ArrowLeft' && prevWorkId) {
         e.preventDefault();
+        if (prevWorkId === secondId) setSecondId(work?.id || '');
         onSwitchWork(prevWorkId);
       } else if (e.key === 'ArrowRight' && nextWorkId) {
         e.preventDefault();
+        if (nextWorkId === secondId) setSecondId(work?.id || '');
         onSwitchWork(nextWorkId);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onBack, onSwitchWork, prevWorkId, nextWorkId]);
+  }, [onBack, onSwitchWork, prevWorkId, nextWorkId, secondId, work?.id]);
 
   useEffect(() => {
     const onFsChange = () => {
@@ -140,11 +152,67 @@ export function Stage({
     );
   }
 
+  const zh = locale === 'zh';
+  const editions = [...new Set(sameTopicWorks.map((w) => w.variant || 'standard'))];
+  const track = work.variant || 'standard';
+  const batch = sameTopicWorks.filter((w) => (w.variant || 'standard') === track);
+  const match = sameTopicWorks.find((w) => w.id === secondId);
+  const second = match?.id === work.id ? undefined : match;
+  const switchMain = (id: string) => {
+    if (id === work.id) return;
+    if (id === second?.id) setSecondId(work.id);
+    onSwitchWork(id);
+  };
+  const togglePair = () => {
+    const alternate =
+      batch.find((w) => w.id !== work.id) || sameTopicWorks.find((w) => w.id !== work.id);
+    setSecondId(second ? '' : alternate?.id || '');
+    if (!second) {
+      setIsLoading(true);
+      setReloadKey((v) => v + 1);
+    }
+  };
+  const selector = (current: WorkItem, isSecond = false) => (
+    <div className="pb-switch">
+      {second && <b>{isSecond ? 'B' : 'A'}</b>}
+      <select
+        aria-label={isSecond ? (zh ? '右侧模型' : 'Right model') : zh ? '当前模型' : 'Current model'}
+        value={current.id}
+        onChange={(e) => (isSecond ? setSecondId(e.target.value) : switchMain(e.target.value))}
+      >
+        {editions.map((edition) => {
+          const options = sameTopicWorks.filter((w) => (w.variant || 'standard') === edition);
+          return (
+            <optgroup key={edition} label={trackName(options[0], locale)}>
+              {options.map((w) => (
+                <option key={w.id} value={w.id} disabled={isSecond && w.id === work.id}>
+                  {labelFor(w, locale)}
+                  {editions.length > 1 ? ' · ' + trackName(w, locale) : ''}
+                </option>
+              ))}
+            </optgroup>
+          );
+        })}
+      </select>
+      {current.authorUrl && (
+        <a
+          href={current.authorUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={(zh ? '来源 ' : 'Source ') + current.author}
+          title={[current.author, current.harness].filter(Boolean).join(' · ')}
+        >
+          <span>{current.author}</span>
+          <ArrowUpRight size={16} />
+        </a>
+      )}
+    </div>
+  );
   const model = work.model?.trim();
   const author = work.author?.trim();
   const authorUrl = work.authorUrl?.trim();
   const showTopicSwitcher = sameTopicWorks.length > 1;
-  const entryUrl = resolveAssetUrl(work.entry);
+  const different = second && (second.variant || 'standard') !== track;
 
   return (
     <div
@@ -165,14 +233,11 @@ export function Stage({
             <span className="hidden sm:inline">{t('stage.back')}</span>
           </button>
 
-          <h1
-            title={title}
-            className="truncate text-sm font-medium tracking-tight text-[var(--ink)]"
-          >
-            {title}
+          <h1 title={title} className="truncate text-sm font-medium tracking-tight text-[var(--ink)]">
+            {showTopicSwitcher ? topicName(work, locale) : title}
           </h1>
 
-          {author ? (
+          {author && !showTopicSwitcher ? (
             authorUrl ? (
               <a
                 href={authorUrl}
@@ -196,49 +261,20 @@ export function Stage({
             )
           ) : null}
 
-          {model ? (
+          {model && !showTopicSwitcher ? (
             <span className="hidden shrink-0 rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2.5 py-0.5 text-xs font-medium text-[var(--ink)] sm:inline-flex">
               {model}
             </span>
           ) : null}
         </div>
 
-        {/* Same-topic quick switcher (desktop inline) */}
-        {showTopicSwitcher && (
-          <nav
-            aria-label={t('stage.sameTopic')}
-            className="no-scrollbar hidden max-w-[40%] items-center gap-1 overflow-x-auto md:flex"
-          >
-            <span className="mr-1 shrink-0 text-xs text-[var(--ink-muted)]">
-              {t('stage.sameTopic')}
-            </span>
-            {sameTopicWorks.map((item) => {
-              const active = item.id === work.id;
-              const label = item.model?.trim() || item.title[locale] || item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={buildWorkHash(item.id)}
-                  onClick={(e) => {
-                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                    e.preventDefault();
-                    if (!active) onSwitchWork(item.id);
-                  }}
-                  aria-current={active ? 'page' : undefined}
-                  className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
-                    active
-                      ? 'bg-[var(--ink)] text-[var(--bg)]'
-                      : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]'
-                  }`}
-                >
-                  {label}
-                </a>
-              );
-            })}
-          </nav>
-        )}
-
         <div className="flex shrink-0 items-center gap-1.5">
+          {showTopicSwitcher && (
+            <button className="pb-dual" aria-pressed={!!second} onClick={togglePair}>
+              {second ? <PanelTop size={15} /> : <Columns2 size={15} />}
+              {second ? (zh ? '单屏' : 'Single') : zh ? '双屏对比' : 'Compare'}
+            </button>
+          )}
           <button
             type="button"
             onClick={() => {
@@ -274,48 +310,67 @@ export function Stage({
         </div>
       </header>
 
-      {/* Same-topic quick switcher (mobile compact strip) */}
       {showTopicSwitcher && (
-        <nav
-          aria-label={t('stage.sameTopic')}
-          className="no-scrollbar flex shrink-0 items-center gap-1.5 overflow-x-auto border-b border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 md:hidden"
-        >
-          <span className="shrink-0 text-xs text-[var(--ink-muted)]">
-            {t('stage.sameTopic')}
-          </span>
-          {sameTopicWorks.map((item) => {
-            const active = item.id === work.id;
-            const label = item.model?.trim() || item.title[locale] || item.id;
-            return (
-              <a
-                key={item.id}
-                href={buildWorkHash(item.id)}
-                onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                  e.preventDefault();
-                  if (!active) onSwitchWork(item.id);
-                }}
-                aria-current={active ? 'page' : undefined}
-                className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors ${
-                  active
-                    ? 'bg-[var(--ink)] text-[var(--bg)]'
-                    : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--ink-muted)]'
-                }`}
-              >
-                {label}
-              </a>
-            );
-          })}
-        </nav>
+        <div className="pb-models">
+          {selector(work)}
+          {second ? (
+            selector(second, true)
+          ) : (
+            <>
+              <div className="pb-tracks no-scrollbar">
+                {editions.length > 1 &&
+                  editions.map((edition) => {
+                    const tracks = sameTopicWorks.filter((w) => (w.variant || 'standard') === edition);
+                    return (
+                      <button
+                        key={edition}
+                        aria-pressed={edition === track}
+                        onClick={() =>
+                          switchMain((tracks.find((w) => w.model === work.model) || tracks[0]).id)
+                        }
+                      >
+                        {trackName(tracks[0], locale)} · {tracks.length}
+                      </button>
+                    );
+                  })}
+              </div>
+              <div className="pb-rail no-scrollbar">
+                {batch.map((item) => (
+                  <button
+                    key={item.id}
+                    aria-pressed={item.id === work.id}
+                    ref={(el) => {
+                      if (el && item.id === work.id)
+                        el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                    }}
+                    onClick={() => switchMain(item.id)}
+                  >
+                    {labelFor(item, locale)}
+                  </button>
+                ))}
+              </div>
+              {work.topic === 'spinning-heptagon' && (
+                <a
+                  className="pb-more"
+                  href="https://oneshotlm.com/compare/bouncing-balls-heptagon/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {zh ? '更多模型 · 站外' : 'More on OneShotLM'}
+                  <ArrowUpRight size={14} />
+                </a>
+              )}
+            </>
+          )}
+          {different && <small>{zh ? '不同题面 · 仅作观感对照' : 'Different prompt versions'}</small>}
+        </div>
       )}
 
       {/* Sandboxed immersive canvas */}
       <div className="relative min-h-0 flex-1 overflow-hidden bg-[var(--surface-muted)]">
         {isLoading && (
           <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-[var(--bg)]/80 backdrop-blur-xs">
-            <span className="text-xs tracking-wide text-[var(--ink-muted)]">
-              {t('stage.loading')}
-            </span>
+            <span className="text-xs tracking-wide text-[var(--ink-muted)]">{t('stage.loading')}</span>
           </div>
         )}
 
@@ -330,16 +385,20 @@ export function Stage({
         )}
 
         {/* Strict sandbox: scripts + pointer lock only (no allow-same-origin, no top-navigation, no popups) */}
-        <iframe
-          ref={iframeRef}
-          key={`${work.id}-${reloadKey}`}
-          src={entryUrl}
-          title={title}
-          sandbox="allow-scripts allow-pointer-lock"
-          referrerPolicy="no-referrer"
-          onLoad={handleIframeLoad}
-          className="block h-full w-full border-0"
-        />
+        <div className={second ? 'pb-pair' : 'h-full'}>
+          {(second ? [work, second] : [work]).map((item, index) => (
+            <iframe
+              key={index + '-' + item.id + '-' + reloadKey}
+              ref={index === 0 ? iframeRef : undefined}
+              src={resolveAssetUrl(item.entry)}
+              title={labelFor(item, locale) + ' · ' + item.title[locale]}
+              sandbox="allow-scripts allow-pointer-lock"
+              referrerPolicy="no-referrer"
+              onLoad={index === 0 ? handleIframeLoad : undefined}
+              className="block h-full w-full min-h-0 min-w-0 border-0"
+            />
+          ))}
+        </div>
       </div>
     </div>
   );

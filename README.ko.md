@@ -25,7 +25,8 @@
 ## 주요 특징
 
 - **3초 만에 바로 플레이** — 계정, 광고, 복잡한 프롬프트 없이 순수하게 웹 인터랙션 작품만 감상하고 즐길 수 있습니다.
-- **6개 카테고리 · 100개 전시 작품** — 클래식 벤치마크, 3D 월드, 물리 & 셰이더, 미니 게임, 크리에이티브 UI, 와일드카드.
+- **6개 카테고리 · 435개 전시 작품** — 클래식 벤치마크, 3D 월드, 물리 & 셰이더, 미니 게임, 크리에이티브 UI, 와일드카드.
+- [두 모델 나란히 비교 및 출처 안내](./docs/benchmarks.md) · [NAGI BENCH](https://bench.nagi.fun/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) · [Rollercoaster Bench](https://github.com/gvastethecreator/rollercoaster-bench) · [NeuroStack](https://github.com/neurostack-lab/llm-hype-tests) · [Weather Card Benchmark](https://github.com/2nd1st/weather-card-benchmark) · [Open-Meteo](https://open-meteo.com/)
 - **모델 필터링 & 동일 주제 비교** — AI 모델별 필터 및 동일 `topic` 작품 간 원클릭 전환 지원.
 - **엄격한 Iframe 샌드박스 & 순수 정적 배포** — 백엔드 없이 GitHub Pages, Cloudflare Pages, Vercel, Nginx 어디서나 즉시 배포 가능.
 

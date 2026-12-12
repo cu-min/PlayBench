@@ -25,7 +25,8 @@
 ## Características
 
 - **Juega en 3 segundos** — Sin cuentas, sin anuncios y sin muros de texto.
-- **100 obras interactivas en 6 categorías** — Benchmarks clásicos, Mundos 3D, Física y FX, Minijuegos, UI creativa e Ideas libres.
+- **435 obras interactivas en 6 categorías** — Benchmarks clásicos, Mundos 3D, Física y FX, Minijuegos, UI creativa e Ideas libres.
+- [Comparación en paralelo, fuentes y créditos](./docs/benchmarks.md) · [NAGI BENCH](https://bench.nagi.fun/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) · [Rollercoaster Bench](https://github.com/gvastethecreator/rollercoaster-bench) · [NeuroStack](https://github.com/neurostack-lab/llm-hype-tests) · [Weather Card Benchmark](https://github.com/2nd1st/weather-card-benchmark) · [Open-Meteo](https://open-meteo.com/)
 - **Filtro por modelo y comparación por tema** — Cambia entre modelos de IA en el mismo reto con un solo clic.
 - **Sandbox estricto y despliegue 100 % estático** — Compatible sin configuración con GitHub Pages, Cloudflare Pages, Vercel o Nginx.
 

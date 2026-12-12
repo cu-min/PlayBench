@@ -20,7 +20,10 @@ function assertCaseExactFile(baseDir, relPath) {
   let current = baseDir;
   for (const segment of relPath.split('/')) {
     const entries = fs.readdirSync(current);
-    assert.ok(entries.includes(segment), `case-exact path segment "${segment}" missing under ${current}`);
+    assert.ok(
+      entries.includes(segment),
+      `case-exact path segment "${segment}" missing under ${current}`
+    );
     current = path.join(current, segment);
   }
   assert.ok(fs.statSync(current).isFile(), `expected regular file, got non-file: ${current}`);
@@ -30,7 +33,10 @@ test('works.json manifest integrity & strict public asset checks', async () => {
   const utils = await import('../src/utils.ts');
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/works.json'), 'utf8'));
   assert.equal(manifest.version, 1);
-  assert.ok(Array.isArray(manifest.works) && manifest.works.length >= 1, 'manifest.works must be non-empty');
+  assert.ok(
+    Array.isArray(manifest.works) && manifest.works.length >= 1,
+    'manifest.works must be non-empty'
+  );
 
   const ids = new Set();
   for (const w of manifest.works) {
@@ -170,4 +176,48 @@ test('dist build artifacts match manifest and resolve cleanly under root & subpa
     const onDisk = path.join(distDir, rel.replace(/^\.\//, ''));
     assert.ok(fs.existsSync(onDisk), `missing built bundle referenced by dist/index.html: ${onDisk}`);
   }
+});
+
+test('Reviewed benchmark packages keep their licenses, local dependencies, hashes and isolation', async () => {
+  const { checkEntry, readJSON } = await import('./bench.mjs');
+  const { works } = readJSON(path.join(ROOT, 'src/data/works.json'));
+  const sources = readJSON(path.join(ROOT, 'docs/bench-sources.json'));
+  const assets = path.join(ROOT, 'public');
+  for (const work of works) {
+    if (work.authorUrl?.includes('/blob/')) assert.ok(sources[work.id], work.id);
+    if (sources[work.id]) checkEntry(work, sources[work.id], assets, assets);
+  }
+});
+
+test('Benchmarks use distinct models per prompt, matching prompt hashes and valid popularity IDs', async () => {
+  const { checkGroups, readJSON } = await import('./bench.mjs');
+  const { works } = readJSON(path.join(ROOT, 'src/data/works.json'));
+  const sources = readJSON(path.join(ROOT, 'docs/bench-sources.json'));
+  checkGroups(works, sources, readJSON(path.join(ROOT, 'src/data/models.json')));
+  const popularity = readJSON(path.join(ROOT, 'src/data/popularity.json'));
+  if (Object.keys(popularity.opens).length) assert.match(popularity.asOf, /^\d{4}-\d{2}-\d{2}$/);
+  for (const [id, n] of Object.entries(popularity.opens)) {
+    assert.ok(works.some((w) => w.id === id) && Number.isSafeInteger(n) && n >= 0, id);
+  }
+});
+
+test('Topic cards respect prompt order, standalone works and model counts', async () => {
+  const { groupWorks, modelCount, compareEditions, categoryFor } = await import('../src/topics.ts');
+  const { works } = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/works.json'), 'utf8'));
+  const groups = groupWorks(works);
+  const family = groups.get('spinning-heptagon').sort(compareEditions);
+  assert.equal(family[0].variant ?? 'standard', 'standard');
+  assert.ok(modelCount(family.filter((w) => !w.variant)) >= 3);
+  assert.ok(modelCount(groups.get('rollercoaster').filter((w) => w.variant === 'A')) >= 30);
+  assert.equal(groups.get('webgl-fluid').length, 1);
+  for (const items of groups.values()) assert.equal(new Set(items.map(categoryFor)).size, 1);
+});
+
+test('Virtual guitar includes all compiled scripts and editor files locally', () => {
+  const dir = path.join(ROOT, 'public/works/virtual-guitar');
+  const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+  const scripts = [...html.matchAll(/<script\s+src="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(scripts.includes('built/app.js') && scripts.includes('lib/ace/mode-ocaml.js'));
+  for (const src of scripts)
+    assertCaseExactFile(path.join(ROOT, 'public'), 'works/virtual-guitar/' + src);
 });

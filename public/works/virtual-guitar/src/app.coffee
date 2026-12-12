@@ -70,6 +70,9 @@ scale_start_select.addEventListener "change", update_scale_highlighting
 
 tablature_presets_select.addEventListener "change", (e)->
 	path = e.target.value
+	if window.playBenchTabs?[path]?
+		load_tablature(window.playBenchTabs[path])
+		return
 	if path is ""
 		tablature_editor.editor.setValue("")
 		return
